@@ -1,0 +1,3122 @@
+
+/* =========================================
+   HUNGRYTO - CLEAN PREMIUM HOME PAGE
+   Theme: Black / Orange / White
+========================================= */
+
+.ht-home {
+  --ht-orange: #ff6a13;
+  --ht-orange-dark: #e95708;
+  --ht-black: #0b0b0b;
+  --ht-dark: #141414;
+  --ht-text: #222;
+  --ht-muted: #777;
+  --ht-light: #faf8f5;
+  --ht-border: #ece8e3;
+
+  width: 100%;
+  overflow: hidden;
+  background: #fff;
+  color: var(--ht-text);
+  font-family: Inter, Arial, sans-serif;
+}
+
+.ht-home *,
+.ht-home *::before,
+.ht-home *::after {
+  box-sizing: border-box;
+}
+
+.ht-home button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.ht-home img {
+  display: block;
+  max-width: 100%;
+}
+
+.ht-container {
+  width: min(94%, 1500px);
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.ht-home em {
+  color: var(--ht-orange);
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+
+/* =========================================
+   COMMON BUTTONS
+========================================= */
+
+.ht-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 52px;
+  padding: 0 25px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: .02em;
+  transition: .25s ease;
+}
+
+.ht-btn span {
+  font-size: 18px;
+  transition: transform .25s ease;
+}
+
+.ht-btn:hover span {
+  transform: translateX(5px);
+}
+
+.ht-btn-orange {
+  background: var(--ht-orange);
+  color: #fff;
+}
+
+.ht-btn-orange:hover {
+  background: var(--ht-orange-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(255,106,19,.25);
+}
+
+.ht-btn-outline {
+  border-color: rgba(255,255,255,.55);
+  background: transparent;
+  color: #fff;
+}
+
+.ht-btn-outline:hover {
+  border-color: var(--ht-orange);
+  background: var(--ht-orange);
+}
+
+.ht-btn-dark {
+  margin-top: 35px;
+  background: var(--ht-black);
+  color: #fff;
+}
+
+.ht-btn-dark:hover {
+  background: var(--ht-orange);
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   EYEBROW
+========================================= */
+
+.ht-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ht-orange);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .17em;
+  line-height: 1.5;
+}
+
+.ht-eyebrow > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ht-orange);
+}
+
+.ht-eyebrow-light {
+  color: #ffb17f;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.ht-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 610px;
+  padding: 75px 0 85px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0b0b0b;
+  color: #fff;
+}
+
+.ht-hero-image {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background:
+    url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=2000&q=90")
+    center 48% / cover no-repeat;
+  transform: scale(1.02);
+  animation: ht-hero-zoom 18s ease-in-out infinite alternate;
+}
+
+.ht-hero-shade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.94), rgba(0,0,0,.25)),
+    linear-gradient(0deg, rgba(0,0,0,.45), transparent 50%);
+}
+
+.ht-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.ht-hero-content h1 {
+  max-width: 760px;
+  margin: 20px 0 0;
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: clamp(65px, 8vw, 105px);
+  font-weight: 500;
+  letter-spacing: -.065em;
+  line-height: .96;
+}
+
+.ht-hero-content h1 em {
+  color: var(--ht-orange);
+}
+
+.ht-hero-description {
+  max-width: 490px;
+  margin-top: 20px;
+  color: #d0d0d0;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.ht-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 25px;
+}
+
+.ht-hero-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 35px;
+  color: #c3c3c3;
+  font-size: 12px;
+}
+
+.ht-hero-bottom {
+  position: absolute;
+  right: 5%;
+  bottom: 35px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #ddd;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .17em;
+}
+
+.ht-scroll-line {
+  width: 45px;
+  height: 1px;
+  background: var(--ht-orange);
+}
+
+/* =========================================
+   GENERAL SECTIONS
+========================================= */
+
+.ht-section {
+  padding: 62px 0;
+}
+
+.ht-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+.ht-section-heading h2,
+.ht-center-heading h2 {
+  margin-top: 10px;
+  font-family: Georgia, serif;
+  font-size: clamp(37px, 4.5vw, 56px);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: 1.12;
+}
+
+.ht-section-heading p,
+.ht-center-heading p {
+  margin-top: 8px;
+  color: var(--ht-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.ht-text-link {
+  flex-shrink: 0;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ht-orange);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ht-text-link span {
+  margin-left: 8px;
+  font-size: 17px;
+}
+
+.ht-text-link:hover {
+  color: var(--ht-orange-dark);
+}
+
+/* =========================================
+   DISCOVER / SEARCH
+========================================= */
+
+.ht-discover {
+  background: #fff;
+}
+
+.ht-search-box {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  max-width: 870px;
+  margin-bottom: 16px;
+  padding: 12px 13px 12px 20px;
+  border: 1px solid var(--ht-border);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 12px 35px rgba(0,0,0,.055);
+}
+
+.ht-search-icon {
+  color: var(--ht-orange);
+  font-size: 25px;
+}
+
+.ht-search-box input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #222;
+  font: inherit;
+  font-size: 13px;
+}
+
+.ht-search-box input::placeholder {
+  color: #999;
+}
+
+.ht-search-box button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-width: 105px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--ht-orange);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  transition: .2s;
+}
+
+.ht-search-box button:hover {
+  background: var(--ht-orange-dark);
+}
+
+/* =========================================
+   CUISINE FILTER CHIPS
+========================================= */
+
+.ht-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.ht-filter {
+  padding: 10px 15px;
+  border: 1px solid #e8e4df;
+  border-radius: 30px;
+  background: #fff;
+  color: #666;
+  font-size: 11px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.ht-filter:hover,
+.ht-filter.active {
+  border-color: var(--ht-orange);
+  background: var(--ht-orange);
+  color: #fff;
+}
+
+/* =========================================
+   SORT AND FILTER CONTROLS
+========================================= */
+
+.ht-landing-controls {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+  margin: 0;
+}
+
+.ht-landing-control-wrap {
+  position: relative;
+  width: 105px;
+  min-width: 0;
+}
+
+.ht-home .ht-landing-control-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 9px;
+  border: 1px solid var(--ht-orange);
+  border-radius: 6px;
+  background: var(--ht-orange);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.ht-home .ht-landing-control-btn:hover,
+.ht-home .ht-landing-control-btn.active {
+  border-color: var(--ht-orange-dark);
+  background: var(--ht-orange-dark);
+  color: #fff;
+}
+
+.ht-control-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  color: #fff;
+  font-size: 16px;
+}
+
+.ht-landing-control-btn > span:nth-child(2) {
+  color: #fff;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.ht-landing-control-btn small,
+.ht-control-arrow {
+  display: none;
+}
+
+.ht-control-count {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ht-orange);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* =========================================
+   SORT / FILTER DROPDOWN
+========================================= */
+
+.ht-landing-popover {
+  position: absolute;
+  z-index: 100;
+  top: calc(100% + 9px);
+  left: 0;
+  width: 100%;
+  min-width: 280px;
+  max-height: 75vh;
+  overflow-y: auto;
+  padding: 20px;
+  border: 1px solid #373737;
+  border-radius: 10px;
+  background: #171717;
+  color: #fff;
+  box-shadow: 0 18px 45px rgba(0,0,0,.3);
+  animation: ht-landing-dropdown .2s ease;
+}
+
+@keyframes ht-landing-dropdown {
+  from {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ht-popover-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.ht-popover-heading strong {
+  color: #fff;
+  font-size: 16px;
+}
+
+.ht-popover-heading p {
+  margin-top: 5px;
+  color: #999;
+  font-size: 12px;
+}
+
+.ht-popover-heading > button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #aaa;
+  font-size: 25px;
+}
+
+.ht-sort-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 43px;
+  padding: 10px 3px;
+  border-bottom: 1px solid #303030;
+  color: #eee;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.ht-sort-option:hover {
+  color: var(--ht-orange);
+}
+
+.ht-sort-option input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--ht-orange);
+  cursor: pointer;
+}
+
+/* FILTER FIELDS */
+
+.ht-home-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.ht-home-filter-field > span {
+  color: #ddd;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ht-home-filter-field input,
+.ht-home-filter-field select {
+  width: 100%;
+  min-height: 43px;
+  padding: 0 12px;
+  border: 1px solid #383838;
+  border-radius: 6px;
+  outline: none;
+  background: #252525;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.ht-home-filter-field select option {
+  background: #252525;
+  color: #fff;
+}
+
+.ht-home-filter-field input::placeholder {
+  color: #888;
+}
+
+.ht-home-filter-field input:focus,
+.ht-home-filter-field select:focus {
+  border-color: var(--ht-orange);
+}
+
+.ht-home-filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.ht-home-reset {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background: #292929;
+  color: #fff;
+}
+
+.ht-home-reset:hover {
+  border-color: var(--ht-orange);
+}
+
+.ht-popover-apply {
+  flex: 1;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--ht-orange);
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  transition: .2s ease;
+}
+
+.ht-popover-apply:hover {
+  background: var(--ht-orange-dark);
+}
+
+/* =========================================
+   RESTAURANT RESULTS
+========================================= */
+
+.ht-home-results {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 16px;
+  color: #777;
+  font-size: 13px;
+}
+
+.ht-home-results strong {
+  color: #222;
+}
+
+.ht-home-results button {
+  border: 0;
+  background: transparent;
+  color: var(--ht-orange);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.ht-restaurant-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.ht-empty {
+  padding: 45px 20px;
+  border: 1px dashed #ddd;
+  border-radius: 12px;
+  color: #777;
+  text-align: center;
+  font-size: 14px;
+}
+
+.ht-empty button {
+  display: block;
+  margin: 15px auto 0;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--ht-orange);
+  color: #fff;
+}
+
+.ht-home-see-all {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+/* =========================================
+   CUISINES
+========================================= */
+
+.ht-cuisines {
+  background: #f9f7f4;
+}
+
+.ht-cuisine-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.ht-cuisine-card {
+  position: relative;
+  min-height: 235px;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: #222;
+  color: #fff;
+  text-align: left;
+  isolation: isolate;
+}
+
+.ht-cuisine-card img {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+
+.ht-cuisine-shade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0,0,0,.85), transparent 75%);
+}
+
+.ht-cuisine-card:hover img {
+  transform: scale(1.09);
+}
+
+.ht-cuisine-copy {
+  position: absolute;
+  right: 20px;
+  bottom: 22px;
+  left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ht-cuisine-copy strong {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.ht-cuisine-copy small {
+  color: #ddd;
+  font-size: 11px;
+}
+
+.ht-cuisine-arrow {
+  position: absolute;
+  top: 17px;
+  right: 19px;
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 18px;
+  transition: .25s;
+}
+
+.ht-cuisine-card:hover .ht-cuisine-arrow {
+  border-color: var(--ht-orange);
+  background: var(--ht-orange);
+  transform: rotate(45deg);
+}
+
+/* =========================================
+   POPULAR DISHES
+========================================= */
+
+.ht-dishes {
+  background: #fff;
+}
+
+.ht-dish-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.ht-dish-card {
+  overflow: hidden;
+  border: 1px solid var(--ht-border);
+  border-radius: 10px;
+  background: #fff;
+  transition: .3s ease;
+}
+
+.ht-dish-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0,0,0,.09);
+}
+
+.ht-dish-image {
+  position: relative;
+  height: 205px;
+  overflow: hidden;
+  background: #f4eee8;
+}
+
+.ht-dish-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+
+.ht-dish-card:hover .ht-dish-image img {
+  transform: scale(1.07);
+}
+
+.ht-veg-mark {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 17px;
+  height: 17px;
+  border: 1px solid #168b45;
+  border-radius: 3px;
+  background: #fff;
+}
+
+.ht-veg-mark::after {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #168b45;
+  content: "";
+}
+
+.ht-dish-info {
+  padding: 18px;
+}
+
+.ht-dish-info > span {
+  color: var(--ht-orange);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.ht-dish-info h3 {
+  margin-top: 8px;
+  color: #222;
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.ht-dish-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+.ht-dish-bottom strong {
+  color: #222;
+  font-size: 18px;
+}
+
+.ht-dish-bottom button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff0e6;
+  color: var(--ht-orange);
+  font-size: 22px;
+  transition: .2s;
+}
+
+.ht-dish-bottom button:hover {
+  background: var(--ht-orange);
+  color: #fff;
+}
+
+/* =========================================
+   HOW IT WORKS
+========================================= */
+
+.ht-how {
+  background: #f8f6f3;
+  text-align: center;
+}
+
+.ht-center-heading {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.ht-center-heading h2 {
+  margin-top: 13px;
+}
+
+.ht-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 38px;
+  text-align: left;
+}
+
+.ht-step {
+  position: relative;
+  padding: 20px 17px;
+  border-top: 2px solid #e3ded8;
+  transition: .25s;
+}
+
+.ht-step:hover {
+  border-color: var(--ht-orange);
+  transform: translateY(-5px);
+}
+
+.ht-step-number {
+  color: var(--ht-orange);
+  font-family: Georgia, serif;
+  font-size: 47px;
+  font-weight: 600;
+}
+
+.ht-step-line {
+  width: 38px;
+  height: 2px;
+  margin: 14px 0;
+  background: var(--ht-orange);
+}
+
+.ht-step h3 {
+  color: #222;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.ht-step p {
+  margin-top: 11px;
+  color: var(--ht-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   BENEFITS
+========================================= */
+
+.ht-benefits {
+  background: #0b0b0b;
+  color: #fff;
+}
+
+.ht-benefit-layout {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  align-items: center;
+  gap: 42px;
+}
+
+.ht-benefit-intro h2 {
+  max-width: 470px;
+  margin-top: 17px;
+  font-family: Georgia, serif;
+  font-size: clamp(43px, 5vw, 62px);
+  font-weight: 500;
+  letter-spacing: -.05em;
+  line-height: 1.08;
+}
+
+.ht-benefit-intro > p {
+  max-width: 440px;
+  margin: 15px 0 22px;
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.ht-benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ht-benefit-card {
+  min-height: 175px;
+  padding: 21px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 10px;
+  background: rgba(255,255,255,.045);
+  transition: .3s ease;
+}
+
+.ht-benefit-card:hover {
+  border-color: var(--ht-orange);
+  background: rgba(255,106,19,.09);
+  transform: translateY(-5px);
+}
+
+.ht-benefit-icon {
+  display: block;
+  color: var(--ht-orange);
+  font-size: 27px;
+}
+
+.ht-benefit-card h3 {
+  margin-top: 16px;
+  color: #fff;
+  font-size: 17px;
+}
+
+.ht-benefit-card p {
+  margin-top: 9px;
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   IMAGE STORY - HIDDEN
+========================================= */
+
+.ht-image-story {
+  display: none !important;
+}
+
+/* =========================================
+   PARTNER SECTION
+========================================= */
+
+.ht-partner-section {
+  position: relative;
+  padding: 55px 0;
+  overflow: hidden;
+  background: #f8f5f1;
+}
+
+.ht-partner-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 42px 48px;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255,106,19,.18), transparent 40%),
+    #17110e;
+  color: #fff;
+}
+
+.ht-partner-content h2 {
+  max-width: 600px;
+  margin-top: 18px;
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+
+.ht-partner-content p {
+  max-width: 520px;
+  margin-top: 17px;
+  color: #c4bcb7;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.ht-partner-content .ht-btn {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   FAQ
+========================================= */
+
+.ht-faq-section {
+  display: block;
+  position: relative;
+  width: 100%;
+  padding: 62px 0;
+  overflow: visible;
+  background: #fff;
+}
+
+.ht-faq-layout {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  align-items: start;
+  gap: 45px;
+}
+
+.ht-faq-heading {
+  min-width: 0;
+}
+
+.ht-faq-heading h2 {
+  margin-top: 16px;
+  color: #17110e;
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 4.5vw, 58px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+
+.ht-faq-heading p {
+  max-width: 380px;
+  margin-top: 15px;
+  color: #777;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.ht-faq-list {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border-top: 1px solid #e9e4df;
+}
+
+.ht-faq-item {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  border-bottom: 1px solid #e9e4df;
+  background: #fff;
+}
+
+.ht-faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  min-height: 65px;
+  padding: 18px 5px;
+  border: 0;
+  background: #fff;
+  color: #17110e;
+  text-align: left;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: background-color .25s ease, color .25s ease;
+}
+
+/* Question text does not change on hover */
+.ht-home .ht-faq-question:hover {
+  background: #fff !important;
+  color: #17110e !important;
+  padding-left: 5px !important;
+  box-shadow: none !important;
+}
+
+.ht-faq-icon {
+  display: grid;
+  flex: 0 0 34px;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff0e6;
+  color: var(--ht-orange);
+  font-size: 21px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .25s ease, color .25s ease, transform .25s ease;
+}
+
+/* Only plus button hover */
+.ht-home .ht-faq-icon:hover {
+  background: #000 !important;
+  color: #fff !important;
+  border-color: #000 !important;
+  transform: scale(1.12);
+  box-shadow: 0 4px 12px rgba(0,0,0,.2);
+}
+
+/* Open FAQ icon */
+.ht-faq-item.active .ht-faq-icon {
+  background: var(--ht-orange);
+  color: #fff;
+}
+
+.ht-faq-item.active .ht-faq-icon:hover {
+  background: #000 !important;
+  color: #fff !important;
+}
+
+.ht-faq-answer {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0 45px 22px 5px;
+  color: #686868;
+  font-size: 13px;
+  line-height: 1.9;
+  overflow: visible;
+  overflow-wrap: break-word;
+}
+
+.ht-faq-answer[hidden] {
+  display: none !important;
+}
+
+.ht-faq-answer p {
+  display: block;
+  margin: 0;
+  color: #686868;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.ht-footer {
+  padding: 48px 0 0;
+  background: #090909;
+  color: #fff;
+}
+
+.ht-footer-main {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 30px;
+  padding-bottom: 35px;
+}
+
+.ht-footer-brand img {
+  width: min(250px, 100%);
+  height: 86px;
+  margin-bottom: 20px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.ht-footer-brand p {
+  max-width: 300px;
+  color: #999;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.ht-footer-column h3 {
+  margin-bottom: 22px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.ht-footer-column a,
+.ht-footer-column button {
+  display: block;
+  width: fit-content;
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #999;
+  text-align: left;
+  text-decoration: none;
+  font-size: 12px;
+  transition: .2s ease;
+}
+
+.ht-footer-column a:hover,
+.ht-footer-column button:hover {
+  color: var(--ht-orange);
+  transform: translateX(3px);
+}
+
+.ht-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 0;
+  border-top: 1px solid rgba(255,255,255,.12);
+  color: #777;
+  font-size: 11px;
+}
+
+.ht-footer-bottom p {
+  margin: 0;
+}
+
+.ht-footer-bottom a {
+  color: var(--ht-orange);
+  text-decoration: none;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes ht-hero-zoom {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.09);
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .ht-hero {
+    min-height: 570px;
+  }
+
+  .ht-restaurant-grid,
+  .ht-cuisine-grid,
+  .ht-dish-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ht-benefit-layout {
+    gap: 28px;
+  }
+
+  .ht-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ht-footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+  }
+}
+
+@media (max-width: 900px) {
+  .ht-faq-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .ht-faq-heading h2 {
+    max-width: 550px;
+  }
+
+  .ht-faq-heading p {
+    max-width: 500px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+  .ht-container {
+    width: 93%;
+  }
+
+  .ht-section {
+    padding: 42px 0;
+  }
+
+  .ht-hero {
+    min-height: 590px;
+    padding: 70px 0 75px;
+  }
+
+  .ht-hero-shade {
+    background:
+      linear-gradient(90deg, rgba(0,0,0,.88), rgba(0,0,0,.55)),
+      linear-gradient(0deg, rgba(0,0,0,.55), transparent);
+  }
+
+  .ht-hero-content h1 {
+    font-size: clamp(56px, 13vw, 78px);
+  }
+
+  .ht-hero-description {
+    max-width: 430px;
+    font-size: 14px;
+  }
+
+  .ht-hero-actions {
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .ht-hero-bottom {
+    right: auto;
+    bottom: 25px;
+    left: 20px;
+    font-size: 8px;
+  }
+
+  .ht-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+
+  .ht-section-heading h2,
+  .ht-center-heading h2 {
+    font-size: clamp(36px, 9vw, 47px);
+  }
+
+  /* Search */
+
+  .ht-search-box {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 12px;
+  }
+
+  .ht-search-icon {
+    padding-left: 5px;
+  }
+
+  .ht-search-box input {
+    flex-basis: calc(100% - 55px);
+  }
+
+  .ht-search-box button {
+    width: 100%;
+  }
+
+  /* Cuisine filters */
+
+  .ht-filter-row {
+    gap: 7px;
+  }
+
+  .ht-filter {
+    padding: 9px 12px;
+    font-size: 10px;
+  }
+
+  /* Sort and filter */
+
+  .ht-landing-controls {
+    flex: 1;
+    gap: 6px;
+  }
+
+  .ht-landing-control-wrap {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+
+  .ht-home .ht-landing-control-btn {
+    min-height: 42px;
+    height: 42px;
+    padding: 0 5px;
+    gap: 5px;
+  }
+
+  /* Dropdown */
+
+  .ht-landing-popover {
+    position: fixed;
+    top: auto;
+    right: 12px;
+    bottom: 15px;
+    left: 12px;
+    width: auto;
+    min-width: 0;
+    max-height: 80vh;
+    overflow-y: auto;
+    border-radius: 14px;
+    box-shadow:
+      0 0 0 100vh rgba(0,0,0,.65),
+      0 10px 35px rgba(0,0,0,.4);
+  }
+
+  .ht-home-results {
+    margin: 12px 0;
+    font-size: 12px;
+  }
+
+  /* Restaurant grid */
+
+  .ht-restaurant-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  /* Cuisines */
+
+  .ht-cuisine-grid {
+    gap: 11px;
+    margin-top: 18px;
+  }
+
+  .ht-cuisine-card {
+    min-height: 175px;
+  }
+
+  .ht-cuisine-copy {
+    right: 12px;
+    bottom: 15px;
+    left: 12px;
+  }
+
+  .ht-cuisine-copy strong {
+    font-size: 19px;
+  }
+
+  .ht-cuisine-copy small {
+    font-size: 9px;
+  }
+
+  /* Dishes */
+
+  .ht-dish-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .ht-dish-image {
+    height: 145px;
+  }
+
+  .ht-dish-info {
+    padding: 13px;
+  }
+
+  .ht-dish-info h3 {
+    font-size: 14px;
+  }
+
+  .ht-dish-bottom strong {
+    font-size: 15px;
+  }
+
+  /* Steps */
+
+  .ht-steps-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 25px;
+  }
+
+  .ht-step {
+    padding: 15px;
+  }
+
+  .ht-step-number {
+    font-size: 39px;
+  }
+
+  .ht-step-line {
+    margin: 12px 0;
+  }
+
+  .ht-btn-dark {
+    margin-top: 30px;
+  }
+
+  /* Benefits */
+
+  .ht-benefit-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .ht-benefit-intro h2 {
+    font-size: 46px;
+  }
+
+  .ht-benefit-grid {
+    gap: 10px;
+  }
+
+  .ht-benefit-card {
+    min-height: 150px;
+    padding: 16px;
+  }
+
+  .ht-benefit-card h3 {
+    font-size: 15px;
+  }
+
+  .ht-benefit-card p {
+    font-size: 11px;
+  }
+
+  /* Partner */
+
+  .ht-partner-section {
+    padding: 38px 0;
+  }
+
+  .ht-partner-content {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+    padding: 30px 23px;
+  }
+
+  .ht-partner-content h2 {
+    font-size: 42px;
+  }
+
+  /* FAQ */
+
+  .ht-faq-section {
+    padding: 42px 0;
+  }
+
+  .ht-faq-layout {
+    grid-template-columns: 1fr;
+    gap: 23px;
+  }
+
+  .ht-faq-heading h2 {
+    font-size: 42px;
+  }
+
+  .ht-faq-heading p {
+    font-size: 13px;
+  }
+
+  .ht-faq-question {
+    min-height: 58px;
+    padding: 15px 2px;
+    font-size: 13px;
+  }
+
+  .ht-faq-answer {
+    padding: 0 30px 18px 2px;
+    font-size: 12px;
+  }
+
+  /* Footer */
+
+  .ht-footer {
+    padding-top: 38px;
+  }
+
+  .ht-footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 18px;
+    padding-bottom: 25px;
+  }
+
+  .ht-footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .ht-footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 420px) {
+  .ht-container {
+    width: 92%;
+  }
+
+  .ht-hero {
+    min-height: 550px;
+  }
+
+  .ht-hero-content h1 {
+    font-size: 53px;
+  }
+
+  .ht-hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ht-hero-actions .ht-btn {
+    width: 100%;
+  }
+
+  .ht-hero-note {
+    align-items: flex-start;
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  .ht-cuisine-card {
+    min-height: 155px;
+  }
+
+  .ht-dish-image {
+    height: 120px;
+  }
+
+  .ht-dish-info {
+    padding: 10px;
+  }
+
+  .ht-dish-info h3 {
+    font-size: 12px;
+  }
+
+  .ht-dish-bottom button {
+    width: 30px;
+    height: 30px;
+  }
+
+  .ht-benefit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ht-benefit-card {
+    min-height: auto;
+  }
+
+  .ht-partner-content {
+    padding: 25px 19px;
+  }
+
+  .ht-partner-content h2,
+  .ht-faq-heading h2 {
+    font-size: 36px;
+  }
+
+  .ht-footer-main {
+    gap: 30px 15px;
+  }
+}
+
+@media (max-width: 350px) {
+  .ht-home .ht-landing-control-btn {
+    gap: 5px;
+    padding: 8px 4px;
+  }
+
+  .ht-landing-control-btn > span:nth-child(2) {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   TRANSPARENT HEADER
+========================================= */
+
+.ht-header,
+.ht-navbar,
+.ht-nav {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+
+/* =========================================
+   GENERAL BUTTON HOVER
+========================================= */
+
+.ht-home button:hover,
+.ht-header button:hover,
+.ht-navbar button:hover {
+  background: #000 !important;
+  color: #fff !important;
+  border-color: #000 !important;
+  transition: all .25s ease;
+}
+
+.ht-home button:hover svg,
+.ht-header button:hover svg,
+.ht-navbar button:hover svg {
+  color: #fff !important;
+  stroke: #fff !important;
+}
+
+/* =========================================
+   HEADER LINK HOVER
+========================================= */
+
+.ht-header a:hover,
+.ht-navbar a:hover,
+.ht-nav a:hover {
+  color: #000 !important;
+}
+
+/* =========================================
+   FAQ HOVER OVERRIDE
+   Only plus button changes on hover
+========================================= */
+
+.ht-home .ht-faq-question:hover,
+.ht-home .ht-faq-question:focus-visible {
+  background: #fff !important;
+  color: #17110e !important;
+  border-color: transparent !important;
+  padding-left: 5px !important;
+  box-shadow: none !important;
+  outline: none;
+}
+
+.ht-home .ht-faq-question:hover > span:first-child {
+  color: #17110e !important;
+}
+
+.ht-home .ht-faq-icon:hover {
+  background: #000 !important;
+  color: #fff !important;
+  border-color: #000 !important;
+  transform: scale(1.12);
+}
+
+.ht-home .ht-faq-question:focus-visible {
+  outline: 2px solid var(--ht-orange);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.ht-home button:focus-visible,
+.ht-home input:focus-visible {
+  outline: 2px solid var(--ht-orange);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ht-home *,
+  .ht-home *::before,
+  .ht-home *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* =========================================
+   HOME SEARCH TOOLBAR - SEARCH + ICON CONTROLS
+========================================= */
+.ht-home .ht-search-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 0 0 16px;
+}
+
+.ht-home .ht-search-toolbar .ht-search-box {
+  flex: 1 1 auto;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+}
+
+.ht-home .ht-search-toolbar .ht-landing-controls {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.ht-home .ht-search-toolbar .ht-landing-control-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+}
+
+.ht-home .ht-search-toolbar .ht-icon-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  min-width: 48px;
+  height: 100%;
+  min-height: 48px;
+  padding: 0;
+  border: 1px solid var(--ht-orange);
+  border-radius: 8px;
+  background: #111;
+  color: #fff;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.ht-home .ht-search-toolbar .ht-icon-control:hover,
+.ht-home .ht-search-toolbar .ht-icon-control.active {
+  background: var(--ht-orange);
+  border-color: var(--ht-orange);
+  color: #fff;
+}
+
+.ht-home .ht-search-toolbar .ht-icon-control svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ht-home .ht-search-toolbar .ht-landing-popover {
+  z-index: 50;
+}
+
+@media (max-width: 640px) {
+  .ht-home .ht-search-toolbar {
+    gap: 7px;
+  }
+
+  .ht-home .ht-search-toolbar .ht-search-box {
+    gap: 7px;
+    padding: 7px 8px 7px 11px;
+  }
+
+  .ht-home .ht-search-toolbar .ht-search-box input {
+    font-size: 11px;
+  }
+
+  .ht-home .ht-search-toolbar .ht-search-box button {
+    min-width: 58px;
+    min-height: 40px;
+    padding: 0 9px;
+    font-size: 10px;
+  }
+
+  .ht-home .ht-search-toolbar .ht-landing-controls {
+    gap: 6px;
+  }
+
+  .ht-home .ht-search-toolbar .ht-landing-control-wrap,
+  .ht-home .ht-search-toolbar .ht-icon-control {
+    width: 42px;
+    min-width: 42px;
+  }
+
+  .ht-home .ht-search-toolbar .ht-icon-control {
+    min-height: 42px;
+  }
+}
+
+@media (max-width: 380px) {
+  .ht-home .ht-search-toolbar {
+    gap: 5px;
+  }
+
+  .ht-home .ht-search-toolbar .ht-search-box {
+    gap: 5px;
+    padding-left: 8px;
+  }
+
+  .ht-home .ht-search-toolbar .ht-search-icon {
+    display: none;
+  }
+
+  .ht-home .ht-search-toolbar .ht-search-box button {
+    min-width: 48px;
+    padding: 0 6px;
+  }
+
+  .ht-home .ht-search-toolbar .ht-landing-controls {
+    gap: 4px;
+  }
+
+  .ht-home .ht-search-toolbar .ht-landing-control-wrap,
+  .ht-home .ht-search-toolbar .ht-icon-control {
+    width: 38px;
+    min-width: 38px;
+  }
+
+  .ht-home .ht-search-toolbar .ht-icon-control {
+    min-height: 40px;
+  }
+}
+
+/* =========================================
+   SEARCH TOOLBAR - COMPACT ICONS + LIGHT DROPDOWNS
+========================================= */
+.ht-home .ht-search-toolbar .ht-landing-control-wrap {
+  width: 42px;
+  min-width: 42px;
+}
+
+.ht-home .ht-search-toolbar .ht-icon-control {
+  width: 42px;
+  min-width: 42px;
+  min-height: 42px;
+  height: 42px;
+  border-radius: 8px;
+}
+
+.ht-home .ht-search-toolbar .ht-icon-control svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* White dropdown panel */
+.ht-home .ht-search-toolbar .ht-landing-popover {
+  width: 260px;
+  min-width: 260px;
+  padding: 16px;
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  background: #fff;
+  color: #222;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, .16);
+}
+
+.ht-home .ht-search-toolbar .ht-popover-heading strong {
+  color: #171717;
+  font-size: 15px;
+}
+
+.ht-home .ht-search-toolbar .ht-popover-heading p {
+  color: #777;
+}
+
+.ht-home .ht-search-toolbar .ht-popover-heading > button {
+  color: #666;
+}
+
+.ht-home .ht-search-toolbar .ht-sort-option {
+  min-height: 40px;
+  border-bottom-color: #e8e8e8;
+  color: #333;
+  font-size: 12px;
+}
+
+.ht-home .ht-search-toolbar .ht-sort-option:hover {
+  color: var(--ht-orange-dark);
+}
+
+.ht-home .ht-search-toolbar .ht-sort-option input {
+  width: 16px;
+  height: 16px;
+}
+
+.ht-home .ht-search-toolbar .ht-home-filter-field > span {
+  color: #333;
+}
+
+.ht-home .ht-search-toolbar .ht-home-filter-field input,
+.ht-home .ht-search-toolbar .ht-home-filter-field select {
+  border-color: #dedede;
+  background: #fff;
+  color: #222;
+}
+
+.ht-home .ht-search-toolbar .ht-home-filter-field select option {
+  background: #fff;
+  color: #222;
+}
+
+.ht-home .ht-search-toolbar .ht-home-filter-field input::placeholder {
+  color: #999;
+}
+
+.ht-home .ht-search-toolbar .ht-home-reset {
+  border-color: #ddd;
+  background: #fff;
+  color: #333;
+}
+
+@media (max-width: 640px) {
+  .ht-home .ht-search-toolbar .ht-landing-control-wrap,
+  .ht-home .ht-search-toolbar .ht-icon-control {
+    width: 38px;
+    min-width: 38px;
+  }
+
+  .ht-home .ht-search-toolbar .ht-icon-control {
+    height: 38px;
+    min-height: 38px;
+  }
+
+  .ht-home .ht-search-toolbar .ht-landing-popover {
+    width: min(260px, calc(100vw - 32px));
+    min-width: min(260px, calc(100vw - 32px));
+    padding: 14px;
+  }
+}
+
+
+/* Align Sort and Filter icons vertically with the Search button */
+.ht-home .ht-search-toolbar {
+  align-items: center;
+}
+
+.ht-home .ht-search-toolbar .ht-landing-controls {
+  align-items: center;
+}
+
+.ht-home .ht-search-toolbar .ht-landing-control-wrap {
+  display: flex;
+  align-items: center;
+  height: 42px;
+}
+/* =========================================
+   FINAL SEARCH + SORT + FILTER ALIGNMENT
+========================================= */
+
+.ht-home .ht-search-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.ht-home .ht-search-toolbar .ht-search-box {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  flex-wrap: nowrap;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 8px 10px 8px 15px;
+}
+
+.ht-home .ht-search-toolbar .ht-search-box input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.ht-home .ht-search-toolbar .ht-search-box button {
+  flex: 0 0 85px;
+  min-width: 85px;
+  min-height: 40px;
+  height: 40px;
+  padding: 0 12px;
+}
+
+.ht-home .ht-search-toolbar .ht-landing-controls {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+}
+
+.ht-home .ht-search-toolbar .ht-landing-control-wrap {
+  display: flex;
+  align-items: center;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+}
+
+.ht-home .ht-search-toolbar .ht-icon-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+}
+
+.ht-home .ht-search-toolbar .ht-icon-control svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .ht-home .ht-search-toolbar {
+    gap: 6px;
+  }
+
+  .ht-home .ht-search-toolbar .ht-search-box {
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    gap: 5px;
+    padding: 6px 7px;
+  }
+
+  .ht-home .ht-search-toolbar .ht-search-box input {
+    font-size: 11px;
+  }
+
+  .ht-home .ht-search-toolbar .ht-search-box button {
+    flex: 0 0 52px;
+    min-width: 52px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0 5px;
+    font-size: 10px;
+  }
+
+  .ht-home .ht-search-toolbar .ht-landing-controls {
+    gap: 5px;
+  }
+
+  .ht-home .ht-search-toolbar .ht-landing-control-wrap,
+  .ht-home .ht-search-toolbar .ht-icon-control {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+  }
+}
+
+/* Very small mobile */
+@media (max-width: 380px) {
+  .ht-home .ht-search-toolbar {
+    gap: 4px;
+  }
+
+  .ht-home .ht-search-toolbar .ht-search-icon {
+    display: none;
+  }
+
+  .ht-home .ht-search-toolbar .ht-search-box button {
+    flex-basis: 45px;
+    min-width: 45px;
+  }
+
+  .ht-home .ht-search-toolbar .ht-landing-controls {
+    gap: 4px;
+  }
+
+  .ht-home .ht-search-toolbar .ht-landing-control-wrap,
+  .ht-home .ht-search-toolbar .ht-icon-control {
+    width: 33px;
+    min-width: 33px;
+  }
+}
+/* Browse section width */
+.ht-home .ht-container {
+  width: calc(100% - 80px);
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Browse section spacing */
+.ht-home .ht-cuisine-section {
+  padding-top: 55px;
+  padding-bottom: 55px;
+}
+
+/* Cuisine cards */
+.ht-home .ht-cuisine-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ht-home .ht-cuisine-card {
+  min-height: 115px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ht-home .ht-container {
+    width: calc(100% - 30px);
+  }
+
+  .ht-home .ht-cuisine-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  
+}
+/* Reduce space between Browse and How it works */
+.ht-home .ht-cuisine-section {
+  padding-top: 35px !important;
+  padding-bottom: 15px !important;
+  margin-bottom: 0 !important;
+}
+
+.ht-home .ht-how-section {
+  padding-top: 20px !important;
+  margin-top: 0 !important;
+}
+
+/* Keep content compact */
+.ht-home .ht-how-section h2 {
+  margin-top: 0 !important;
+  margin-bottom: 18px !important;
+}
+/* =========================================
+   HUNGRYTO HOME - PREMIUM BLACK / ORANGE / WHITE
+   Complete Home.css replacement
+========================================= */
+
+.ht-home {
+  --ht-orange: #ff6a13;
+  --ht-orange-dark: #e95708;
+  --ht-black: #0b0b0b;
+  --ht-dark: #141414;
+  --ht-text: #222;
+  --ht-muted: #777;
+  --ht-light: #faf8f5;
+  --ht-border: #ece8e3;
+  width: 100%;
+  overflow: hidden;
+  background: #fff;
+  color: var(--ht-text);
+  font-family: Inter, Arial, sans-serif;
+}
+.ht-home *, .ht-home *::before, .ht-home *::after { box-sizing: border-box; }
+.ht-home button { font: inherit; cursor: pointer; }
+.ht-home img { display: block; max-width: 100%; }
+.ht-container { width: min(94%, 1500px); max-width: 1500px; margin: 0 auto; }
+.ht-home em { color: var(--ht-orange); font-family: Georgia, serif; font-weight: 500; }
+
+.ht-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 13px;
+  min-height: 52px; padding: 0 25px; border: 1px solid transparent;
+  border-radius: 6px; font-size: 13px; font-weight: 750; letter-spacing: .02em;
+  transition: .25s ease;
+}
+.ht-btn span { font-size: 18px; transition: transform .25s ease; }
+.ht-btn:hover span { transform: translateX(5px); }
+.ht-btn-orange { background: var(--ht-orange); color: #fff; }
+.ht-btn-orange:hover { background: var(--ht-orange-dark); transform: translateY(-3px); box-shadow: 0 12px 28px rgba(255,106,19,.25); }
+.ht-btn-outline { border-color: rgba(255,255,255,.55); background: transparent; color: #fff; }
+.ht-btn-outline:hover { border-color: var(--ht-orange); background: var(--ht-orange); }
+.ht-btn-dark { margin-top: 35px; background: var(--ht-black); color: #fff; }
+.ht-btn-dark:hover { background: var(--ht-orange); transform: translateY(-3px); }
+
+.ht-eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--ht-orange); font-size: 10px; font-weight: 800; letter-spacing: .17em; line-height: 1.5; }
+.ht-eyebrow > span { width: 7px; height: 7px; border-radius: 50%; background: var(--ht-orange); }
+.ht-eyebrow-light { color: #ffb17f; }
+
+/* HERO */
+.ht-hero { position: relative; display: flex; align-items: center; min-height: 610px; padding: 75px 0 85px; overflow: hidden; isolation: isolate; background: #0b0b0b; color: #fff; }
+.ht-hero-image { position: absolute; z-index: -2; inset: 0; background: url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=2000&q=90") center 48% / cover no-repeat; transform: scale(1.02); animation: ht-hero-zoom 18s ease-in-out infinite alternate; }
+.ht-hero-shade { position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.94), rgba(0,0,0,.25)), linear-gradient(0deg, rgba(0,0,0,.45), transparent 50%); }
+.ht-hero-content { position: relative; z-index: 2; }
+.ht-hero-content h1 { max-width: 760px; margin: 20px 0 0; color: #fff; font-family: Georgia,serif; font-size: clamp(65px,8vw,105px); font-weight: 500; letter-spacing: -.065em; line-height: .96; }
+.ht-hero-content h1 em { color: var(--ht-orange); }
+.ht-hero-description { max-width: 490px; margin-top: 20px; color: #d0d0d0; font-size: 15px; line-height: 1.9; }
+.ht-hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 25px; }
+.ht-hero-bottom { position: absolute; right: 5%; bottom: 35px; display: flex; align-items: center; gap: 13px; color: #ddd; font-size: 9px; font-weight: 700; letter-spacing: .17em; }
+.ht-scroll-line { width: 45px; height: 1px; background: var(--ht-orange); }
+
+/* SECTIONS / HEADINGS */
+.ht-section { padding: 62px 0; }
+.ht-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 25px; }
+.ht-section-heading h2, .ht-center-heading h2 { margin-top: 10px; font-family: Georgia,serif; font-size: clamp(37px,4.5vw,56px); font-weight: 500; letter-spacing: -.045em; line-height: 1.12; }
+.ht-section-heading p, .ht-center-heading p { margin-top: 8px; color: var(--ht-muted); font-size: 14px; line-height: 1.8; }
+.ht-text-link { flex-shrink: 0; padding: 10px 0; border: 0; background: transparent; color: var(--ht-orange); font-size: 12px; font-weight: 800; }
+.ht-text-link span { margin-left: 8px; font-size: 17px; }
+.ht-text-link:hover { color: var(--ht-orange-dark); }
+
+/* DISCOVER + SEARCH TOOLBAR */
+.ht-discover { background: #fff; }
+.ht-search-toolbar { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0 0 16px; }
+.ht-search-box { display: flex; flex: 1 1 auto; align-items: center; gap: 15px; min-width: 0; max-width: none; margin: 0; padding: 8px 10px 8px 15px; border: 1px solid var(--ht-border); border-radius: 10px; background: #fff; box-shadow: 0 12px 35px rgba(0,0,0,.055); }
+.ht-search-icon { color: var(--ht-orange); font-size: 25px; }
+.ht-search-box input { flex: 1 1 auto; width: 100%; min-width: 0; height: 44px; border: 0; outline: 0; background: transparent; color: #222; font: inherit; font-size: 13px; }
+.ht-search-box input::placeholder { color: #999; }
+.ht-search-box button { display: inline-flex; flex: 0 0 85px; align-items: center; justify-content: center; min-width: 85px; min-height: 40px; height: 40px; padding: 0 12px; border: 0; border-radius: 6px; background: var(--ht-orange); color: #fff; font-size: 12px; font-weight: 800; transition: .2s; }
+.ht-search-box button:hover { background: var(--ht-orange-dark); }
+
+.ht-landing-controls { display: flex; flex: 0 0 auto; align-items: center; gap: 7px; margin: 0; }
+.ht-landing-control-wrap { position: relative; display: flex; align-items: center; justify-content: center; width: 40px; min-width: 40px; height: 40px; }
+.ht-home .ht-landing-control-btn { display: flex; align-items: center; justify-content: center; width: 40px; min-width: 40px; height: 40px; min-height: 40px; padding: 0; border: 1px solid var(--ht-orange); border-radius: 8px; background: #111; color: #fff; transition: .2s ease; }
+.ht-home .ht-landing-control-btn:hover, .ht-home .ht-landing-control-btn.active { border-color: var(--ht-orange-dark); background: var(--ht-orange-dark); color: #fff; }
+.ht-icon-control svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* SORT / FILTER POPOVERS */
+.ht-landing-popover { position: absolute; z-index: 100; top: calc(100% + 9px); left: 0; width: 260px; min-width: 260px; max-height: 75vh; overflow-y: auto; padding: 16px; border: 1px solid #e8e8e8; border-radius: 10px; background: #fff; color: #222; box-shadow: 0 14px 35px rgba(0,0,0,.16); animation: ht-landing-dropdown .2s ease; }
+@keyframes ht-landing-dropdown { from { opacity: 0; transform: translateY(-7px); } to { opacity: 1; transform: translateY(0); } }
+.ht-popover-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.ht-popover-heading strong { color: #171717; font-size: 15px; }
+.ht-popover-heading p { margin-top: 5px; color: #777; font-size: 12px; }
+.ht-popover-heading > button { padding: 0; border: 0; background: transparent; color: #666; font-size: 25px; }
+.ht-sort-option { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 10px 3px; border-bottom: 1px solid #e8e8e8; color: #333; font-size: 12px; cursor: pointer; }
+.ht-sort-option:hover { color: var(--ht-orange-dark); }
+.ht-sort-option input { width: 16px; height: 16px; accent-color: var(--ht-orange); cursor: pointer; }
+.ht-home-filter-field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.ht-home-filter-field > span { color: #333; font-size: 12px; font-weight: 700; }
+.ht-home-filter-field input, .ht-home-filter-field select { width: 100%; min-height: 43px; padding: 0 12px; border: 1px solid #dedede; border-radius: 6px; outline: none; background: #fff; color: #222; font-family: inherit; font-size: 13px; }
+.ht-home-filter-field select option { background: #fff; color: #222; }
+.ht-home-filter-field input::placeholder { color: #999; }
+.ht-home-filter-field input:focus, .ht-home-filter-field select:focus { border-color: var(--ht-orange); }
+.ht-home-filter-actions { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.ht-home-reset { min-height: 42px; padding: 0 16px; border: 1px solid #ddd; border-radius: 6px; background: #fff; color: #333; }
+.ht-home-reset:hover { border-color: var(--ht-orange); }
+.ht-popover-apply { flex: 1; min-height: 42px; padding: 0 14px; border: 0; border-radius: 6px; background: var(--ht-orange); color: #fff; font-size: 12px; font-weight: 700; }
+.ht-popover-apply:hover { background: var(--ht-orange-dark); }
+
+/* RESULTS */
+.ht-home-results { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0 16px; color: #777; font-size: 13px; }
+.ht-home-results strong { color: #222; }
+.ht-home-results button { border: 0; background: transparent; color: var(--ht-orange); font-size: 12px; }
+.ht-restaurant-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 17px; }
+.ht-empty { padding: 45px 20px; border: 1px dashed #ddd; border-radius: 12px; color: #777; text-align: center; font-size: 14px; }
+.ht-empty button { display: block; margin: 15px auto 0; padding: 10px 18px; border: 0; border-radius: 5px; background: var(--ht-orange); color: #fff; }
+.ht-home-see-all { display: flex; justify-content: center; margin-top: 30px; }
+
+/* CUISINE CARDS */
+.ht-cuisines { padding: 48px 0 28px; background: #f9f7f4; }
+.ht-cuisines .ht-section-heading { margin-bottom: 18px; }
+.ht-cuisine-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-top: 18px; }
+.ht-cuisine-card { position: relative; min-height: 235px; overflow: hidden; padding: 0; border: 0; border-radius: 10px; background: #222; color: #fff; text-align: left; isolation: isolate; }
+.ht-cuisine-card img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .6s ease; }
+.ht-cuisine-shade { position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg,rgba(0,0,0,.85),transparent 75%); }
+.ht-cuisine-card:hover img { transform: scale(1.07); }
+.ht-cuisine-copy { position: absolute; right: 20px; bottom: 22px; left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.ht-cuisine-copy strong { font-family: Georgia,serif; font-size: 25px; font-weight: 500; }
+.ht-cuisine-copy small { color: #ddd; font-size: 11px; }
+.ht-cuisine-arrow { position: absolute; top: 17px; right: 19px; display: grid; place-items: center; width: 35px; height: 35px; border: 1px solid rgba(255,255,255,.6); border-radius: 50%; color: #fff; font-size: 18px; transition: .25s; }
+.ht-cuisine-card:hover .ht-cuisine-arrow { border-color: var(--ht-orange); background: var(--ht-orange); transform: rotate(45deg); }
+
+/* HOW IT WORKS - reduced gap after cuisine section */
+.ht-how { padding: 30px 0 62px; background: #f8f6f3; text-align: center; }
+.ht-center-heading { max-width: 680px; margin: 0 auto; text-align: center; }
+.ht-center-heading h2 { margin-top: 13px; }
+.ht-steps-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; margin-top: 38px; text-align: left; }
+.ht-step { position: relative; padding: 20px 17px; border-top: 2px solid #e3ded8; transition: .25s; }
+.ht-step:hover { border-color: var(--ht-orange); transform: translateY(-5px); }
+.ht-step-number { color: var(--ht-orange); font-family: Georgia,serif; font-size: 47px; font-weight: 600; }
+.ht-step-line { width: 38px; height: 2px; margin: 14px 0; background: var(--ht-orange); }
+.ht-step h3 { color: #222; font-family: Georgia,serif; font-size: 25px; font-weight: 600; }
+.ht-step p { margin-top: 11px; color: var(--ht-muted); font-size: 13px; line-height: 1.8; }
+
+/* BENEFITS */
+.ht-benefits { background: #0b0b0b; color: #fff; }
+.ht-benefit-layout { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 42px; }
+.ht-benefit-intro h2 { max-width: 470px; margin-top: 17px; font-family: Georgia,serif; font-size: clamp(43px,5vw,62px); font-weight: 500; letter-spacing: -.05em; line-height: 1.08; }
+.ht-benefit-intro > p { max-width: 440px; margin: 15px 0 22px; color: #aaa; font-size: 14px; line-height: 1.9; }
+.ht-benefit-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.ht-benefit-card { min-height: 175px; padding: 21px; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; background: rgba(255,255,255,.045); transition: .3s ease; }
+.ht-benefit-card:hover { border-color: var(--ht-orange); background: rgba(255,106,19,.09); transform: translateY(-5px); }
+.ht-benefit-icon { display: block; color: var(--ht-orange); font-size: 27px; }
+.ht-benefit-card h3 { margin-top: 16px; color: #fff; font-size: 17px; }
+.ht-benefit-card p { margin-top: 9px; color: #aaa; font-size: 12px; line-height: 1.8; }
+
+/* PARTNER */
+.ht-partner-section { position: relative; padding: 45px 0; overflow: hidden; background: #f8f5f1; }
+.ht-partner-content { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 42px 48px; border-radius: 14px; background: radial-gradient(circle at 100% 0%,rgba(255,106,19,.18),transparent 40%),#17110e; color: #fff; }
+.ht-partner-content h2 { max-width: 600px; margin-top: 18px; font-family: Georgia,serif; font-size: clamp(38px,5vw,58px); font-weight: 500; line-height: 1.1; letter-spacing: -.04em; }
+.ht-partner-content p { max-width: 520px; margin-top: 17px; color: #c4bcb7; font-size: 14px; line-height: 1.9; }
+.ht-partner-content .ht-btn { flex-shrink: 0; }
+
+/* FAQ */
+.ht-faq-section { display: block; width: 100%; padding: 62px 0; background: #fff; }
+.ht-faq-layout { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: 45px; }
+.ht-faq-heading h2 { margin-top: 16px; color: #17110e; font-family: Georgia,serif; font-size: clamp(38px,4.5vw,58px); font-weight: 500; line-height: 1.12; letter-spacing: -.04em; }
+.ht-faq-heading p { max-width: 380px; margin-top: 15px; color: #777; font-size: 14px; line-height: 1.8; }
+.ht-faq-list { display: block; width: 100%; min-width: 0; border-top: 1px solid #e9e4df; }
+.ht-faq-item { width: 100%; border-bottom: 1px solid #e9e4df; background: #fff; }
+.ht-faq-question { display: flex; align-items: center; justify-content: space-between; gap: 18px; width: 100%; min-height: 65px; padding: 18px 5px; border: 0; background: #fff; color: #17110e; text-align: left; font-size: 15px; font-weight: 700; line-height: 1.5; }
+.ht-home .ht-faq-question:hover { background: #fff !important; color: #17110e !important; padding-left: 5px !important; box-shadow: none !important; }
+.ht-faq-icon { display: grid; flex: 0 0 34px; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: #fff0e6; color: var(--ht-orange); font-size: 21px; line-height: 1; transition: .25s; }
+.ht-home .ht-faq-icon:hover { background: #000 !important; color: #fff !important; border-color: #000 !important; transform: scale(1.12); }
+.ht-faq-item.active .ht-faq-icon { background: var(--ht-orange); color: #fff; }
+.ht-faq-answer { width: 100%; padding: 0 45px 22px 5px; color: #686868; font-size: 13px; line-height: 1.9; overflow-wrap: break-word; }
+.ht-faq-answer p { margin: 0; color: #686868; }
+
+/* FOOTER */
+.ht-footer { padding: 48px 0 0; background: #090909; color: #fff; }
+.ht-footer-main { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 30px; padding-bottom: 35px; }
+.ht-footer-brand img { width: min(250px,100%); height: 86px; margin-bottom: 20px; object-fit: contain; object-position: left center; }
+.ht-footer-brand p { max-width: 300px; color: #999; font-size: 13px; line-height: 1.9; }
+.ht-footer-column h3 { margin-bottom: 22px; color: #fff; font-size: 13px; font-weight: 800; }
+.ht-footer-column button { display: block; width: fit-content; margin: 0 0 14px; padding: 0; border: 0; background: transparent; color: #999; text-align: left; font-size: 12px; transition: .2s ease; }
+.ht-footer-column button:hover { color: var(--ht-orange); transform: translateX(3px); }
+.ht-footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; border-top: 1px solid rgba(255,255,255,.12); color: #777; font-size: 11px; }
+
+/* MOTION */
+@keyframes ht-hero-zoom { from { transform: scale(1.02); } to { transform: scale(1.09); } }
+.ht-home [data-reveal] { opacity: 1; transform: none; }
+.ht-home.reveal-ready [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .65s ease,transform .65s ease; transition-delay: var(--d,0ms); }
+.ht-home.reveal-ready [data-reveal].is-in { opacity: 1; transform: translateY(0); }
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .ht-hero { min-height: 570px; }
+  .ht-restaurant-grid, .ht-cuisine-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ht-benefit-layout { gap: 28px; }
+  .ht-steps-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ht-footer-main { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 900px) {
+  .ht-faq-layout { grid-template-columns: 1fr; gap: 25px; }
+  .ht-faq-heading h2 { max-width: 550px; }
+  .ht-faq-heading p { max-width: 500px; }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+  .ht-container { width: 93%; }
+  .ht-section { padding: 42px 0; }
+  .ht-hero { min-height: 590px; padding: 70px 0 75px; }
+  .ht-hero-shade { background: linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.55)),linear-gradient(0deg,rgba(0,0,0,.55),transparent); }
+  .ht-hero-content h1 { font-size: clamp(56px,13vw,78px); }
+  .ht-hero-description { max-width: 430px; font-size: 14px; }
+  .ht-hero-actions { gap: 10px; margin-top: 22px; }
+  .ht-hero-bottom { right: auto; bottom: 25px; left: 20px; font-size: 8px; }
+  .ht-section-heading { align-items: flex-start; flex-direction: column; gap: 15px; margin-bottom: 20px; }
+  .ht-section-heading h2, .ht-center-heading h2 { font-size: clamp(36px,9vw,47px); }
+
+  .ht-search-toolbar { gap: 6px; }
+  .ht-search-box { flex-wrap: nowrap; gap: 5px; padding: 6px 7px; }
+  .ht-search-box input { flex: 1 1 auto; min-width: 0; height: 36px; font-size: 11px; }
+  .ht-search-box button { flex: 0 0 52px; min-width: 52px; min-height: 36px; height: 36px; padding: 0 5px; font-size: 10px; }
+  .ht-search-icon { font-size: 20px; }
+  .ht-landing-controls { gap: 5px; }
+  .ht-landing-control-wrap, .ht-home .ht-landing-control-btn { width: 36px; min-width: 36px; height: 36px; min-height: 36px; }
+  .ht-landing-popover { position: fixed; top: auto; right: 12px; bottom: 15px; left: 12px; width: auto; min-width: 0; max-height: 80vh; overflow-y: auto; border-radius: 14px; box-shadow: 0 0 0 100vh rgba(0,0,0,.65),0 10px 35px rgba(0,0,0,.4); }
+
+  .ht-home-results { margin: 12px 0; font-size: 12px; }
+  .ht-restaurant-grid { grid-template-columns: 1fr; gap: 14px; }
+
+  .ht-cuisines { padding: 34px 0 18px; }
+  .ht-cuisine-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px; margin-top: 14px; }
+  .ht-cuisine-card { min-height: 155px; }
+  .ht-cuisine-copy { right: 12px; bottom: 15px; left: 12px; }
+  .ht-cuisine-copy strong { font-size: 19px; }
+  .ht-cuisine-copy small { font-size: 9px; }
+
+  .ht-how { padding: 22px 0 42px; }
+  .ht-steps-grid { grid-template-columns: 1fr; gap: 8px; margin-top: 25px; }
+  .ht-step { padding: 15px; }
+  .ht-step-number { font-size: 39px; }
+  .ht-step-line { margin: 12px 0; }
+  .ht-btn-dark { margin-top: 30px; }
+
+  .ht-benefit-layout { grid-template-columns: 1fr; gap: 25px; }
+  .ht-benefit-intro h2 { font-size: 46px; }
+  .ht-benefit-grid { gap: 10px; }
+  .ht-benefit-card { min-height: 150px; padding: 16px; }
+  .ht-benefit-card h3 { font-size: 15px; }
+  .ht-benefit-card p { font-size: 11px; }
+
+  .ht-partner-section { padding: 32px 0; }
+  .ht-partner-content { align-items: flex-start; flex-direction: column; gap: 20px; padding: 30px 23px; }
+  .ht-partner-content h2 { font-size: 42px; }
+
+  .ht-faq-section { padding: 42px 0; }
+  .ht-faq-layout { grid-template-columns: 1fr; gap: 23px; }
+  .ht-faq-heading h2 { font-size: 42px; }
+  .ht-faq-heading p { font-size: 13px; }
+  .ht-faq-question { min-height: 58px; padding: 15px 2px; font-size: 13px; }
+  .ht-faq-answer { padding: 0 30px 18px 2px; font-size: 12px; }
+
+  .ht-footer { padding-top: 38px; }
+  .ht-footer-main { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 25px 18px; padding-bottom: 25px; }
+  .ht-footer-brand { grid-column: 1 / -1; }
+  .ht-footer-bottom { align-items: flex-start; flex-direction: column; gap: 10px; }
+}
+@media (max-width: 420px) {
+  .ht-container { width: 92%; }
+  .ht-hero { min-height: 550px; }
+  .ht-hero-content h1 { font-size: 53px; }
+  .ht-hero-actions { align-items: stretch; flex-direction: column; }
+  .ht-hero-actions .ht-btn { width: 100%; }
+  .ht-cuisine-card { min-height: 145px; }
+  .ht-benefit-grid { grid-template-columns: 1fr; }
+  .ht-benefit-card { min-height: auto; }
+  .ht-partner-content { padding: 25px 19px; }
+  .ht-partner-content h2, .ht-faq-heading h2 { font-size: 36px; }
+  .ht-footer-main { gap: 30px 15px; }
+}
+@media (max-width: 380px) {
+  .ht-search-toolbar { gap: 4px; }
+  .ht-search-icon { display: none; }
+  .ht-search-box button { flex-basis: 45px; min-width: 45px; }
+  .ht-landing-controls { gap: 4px; }
+  .ht-landing-control-wrap, .ht-home .ht-landing-control-btn { width: 33px; min-width: 33px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ht-home *, .ht-home *::before, .ht-home *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+.ht-home button:focus-visible, .ht-home input:focus-visible { outline: 2px solid var(--ht-orange); outline-offset: 4px; }
+/* =========================================
+   HUNGRYTO HOME - PREMIUM BLACK / ORANGE / WHITE
+   Complete Home.css replacement
+========================================= */
+
+.ht-home {
+  --ht-orange: #ff6a13;
+  --ht-orange-dark: #e95708;
+  --ht-black: #0b0b0b;
+  --ht-dark: #141414;
+  --ht-text: #222;
+  --ht-muted: #777;
+  --ht-light: #faf8f5;
+  --ht-border: #ece8e3;
+  width: 100%;
+  overflow: hidden;
+  background: #fff;
+  color: var(--ht-text);
+  font-family: Inter, Arial, sans-serif;
+}
+.ht-home *, .ht-home *::before, .ht-home *::after { box-sizing: border-box; }
+.ht-home button { font: inherit; cursor: pointer; }
+.ht-home img { display: block; max-width: 100%; }
+.ht-container { width: min(94%, 1500px); max-width: 1500px; margin: 0 auto; }
+.ht-home em { color: var(--ht-orange); font-family: Georgia, serif; font-weight: 500; }
+
+.ht-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 13px;
+  min-height: 52px; padding: 0 25px; border: 1px solid transparent;
+  border-radius: 6px; font-size: 13px; font-weight: 750; letter-spacing: .02em;
+  transition: .25s ease;
+}
+.ht-btn span { font-size: 18px; transition: transform .25s ease; }
+.ht-btn:hover span { transform: translateX(5px); }
+.ht-btn-orange { background: var(--ht-orange); color: #fff; }
+.ht-btn-orange:hover { background: var(--ht-orange-dark); transform: translateY(-3px); box-shadow: 0 12px 28px rgba(255,106,19,.25); }
+.ht-btn-outline { border-color: rgba(255,255,255,.55); background: transparent; color: #fff; }
+.ht-btn-outline:hover { border-color: var(--ht-orange); background: var(--ht-orange); }
+.ht-btn-dark { margin-top: 35px; background: var(--ht-black); color: #fff; }
+.ht-btn-dark:hover { background: var(--ht-orange); transform: translateY(-3px); }
+
+.ht-eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--ht-orange); font-size: 10px; font-weight: 800; letter-spacing: .17em; line-height: 1.5; }
+.ht-eyebrow > span { width: 7px; height: 7px; border-radius: 50%; background: var(--ht-orange); }
+.ht-eyebrow-light { color: #ffb17f; }
+
+/* HERO */
+.ht-hero { position: relative; display: flex; align-items: center; min-height: 610px; padding: 75px 0 85px; overflow: hidden; isolation: isolate; background: #0b0b0b; color: #fff; }
+.ht-hero-image { position: absolute; z-index: -2; inset: 0; background: url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=2000&q=90") center 48% / cover no-repeat; transform: scale(1.02); animation: ht-hero-zoom 18s ease-in-out infinite alternate; }
+.ht-hero-shade { position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.94), rgba(0,0,0,.25)), linear-gradient(0deg, rgba(0,0,0,.45), transparent 50%); }
+.ht-hero-content { position: relative; z-index: 2; }
+.ht-hero-content h1 { max-width: 760px; margin: 20px 0 0; color: #fff; font-family: Georgia,serif; font-size: clamp(65px,8vw,105px); font-weight: 500; letter-spacing: -.065em; line-height: .96; }
+.ht-hero-content h1 em { color: var(--ht-orange); }
+.ht-hero-description { max-width: 490px; margin-top: 20px; color: #d0d0d0; font-size: 15px; line-height: 1.9; }
+.ht-hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 25px; }
+.ht-hero-bottom { position: absolute; right: 5%; bottom: 35px; display: flex; align-items: center; gap: 13px; color: #ddd; font-size: 9px; font-weight: 700; letter-spacing: .17em; }
+.ht-scroll-line { width: 45px; height: 1px; background: var(--ht-orange); }
+
+/* SECTIONS / HEADINGS */
+.ht-section { padding: 62px 0; }
+.ht-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 25px; }
+.ht-section-heading h2, .ht-center-heading h2 { margin-top: 10px; font-family: Georgia,serif; font-size: clamp(37px,4.5vw,56px); font-weight: 500; letter-spacing: -.045em; line-height: 1.12; }
+.ht-section-heading p, .ht-center-heading p { margin-top: 8px; color: var(--ht-muted); font-size: 14px; line-height: 1.8; }
+.ht-text-link { flex-shrink: 0; padding: 10px 0; border: 0; background: transparent; color: var(--ht-orange); font-size: 12px; font-weight: 800; }
+.ht-text-link span { margin-left: 8px; font-size: 17px; }
+.ht-text-link:hover { color: var(--ht-orange-dark); }
+
+/* DISCOVER + SEARCH TOOLBAR */
+.ht-discover { background: #fff; }
+.ht-search-toolbar { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0 0 16px; }
+.ht-search-box { display: flex; flex: 1 1 auto; align-items: center; gap: 15px; min-width: 0; max-width: none; margin: 0; padding: 8px 10px 8px 15px; border: 1px solid var(--ht-border); border-radius: 10px; background: #fff; box-shadow: 0 12px 35px rgba(0,0,0,.055); }
+.ht-search-icon { color: var(--ht-orange); font-size: 25px; }
+.ht-search-box input { flex: 1 1 auto; width: 100%; min-width: 0; height: 44px; border: 0; outline: 0; background: transparent; color: #222; font: inherit; font-size: 13px; }
+.ht-search-box input::placeholder { color: #999; }
+.ht-search-box button { display: inline-flex; flex: 0 0 85px; align-items: center; justify-content: center; min-width: 85px; min-height: 40px; height: 40px; padding: 0 12px; border: 0; border-radius: 6px; background: var(--ht-orange); color: #fff; font-size: 12px; font-weight: 800; transition: .2s; }
+.ht-search-box button:hover { background: var(--ht-orange-dark); }
+
+.ht-landing-controls { display: flex; flex: 0 0 auto; align-items: center; gap: 7px; margin: 0; }
+.ht-landing-control-wrap { position: relative; display: flex; align-items: center; justify-content: center; width: 40px; min-width: 40px; height: 40px; }
+.ht-home .ht-landing-control-btn { display: flex; align-items: center; justify-content: center; width: 40px; min-width: 40px; height: 40px; min-height: 40px; padding: 0; border: 1px solid var(--ht-orange); border-radius: 8px; background: #111; color: #fff; transition: .2s ease; }
+.ht-home .ht-landing-control-btn:hover, .ht-home .ht-landing-control-btn.active { border-color: var(--ht-orange-dark); background: var(--ht-orange-dark); color: #fff; }
+.ht-icon-control svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* SORT / FILTER POPOVERS */
+.ht-landing-popover { position: absolute; z-index: 100; top: calc(100% + 9px); left: 0; width: 260px; min-width: 260px; max-height: 75vh; overflow-y: auto; padding: 16px; border: 1px solid #e8e8e8; border-radius: 10px; background: #fff; color: #222; box-shadow: 0 14px 35px rgba(0,0,0,.16); animation: ht-landing-dropdown .2s ease; }
+@keyframes ht-landing-dropdown { from { opacity: 0; transform: translateY(-7px); } to { opacity: 1; transform: translateY(0); } }
+.ht-popover-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.ht-popover-heading strong { color: #171717; font-size: 15px; }
+.ht-popover-heading p { margin-top: 5px; color: #777; font-size: 12px; }
+.ht-popover-heading > button { padding: 0; border: 0; background: transparent; color: #666; font-size: 25px; }
+.ht-sort-option { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 10px 3px; border-bottom: 1px solid #e8e8e8; color: #333; font-size: 12px; cursor: pointer; }
+.ht-sort-option:hover { color: var(--ht-orange-dark); }
+.ht-sort-option input { width: 16px; height: 16px; accent-color: var(--ht-orange); cursor: pointer; }
+.ht-home-filter-field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.ht-home-filter-field > span { color: #333; font-size: 12px; font-weight: 700; }
+.ht-home-filter-field input, .ht-home-filter-field select { width: 100%; min-height: 43px; padding: 0 12px; border: 1px solid #dedede; border-radius: 6px; outline: none; background: #fff; color: #222; font-family: inherit; font-size: 13px; }
+.ht-home-filter-field select option { background: #fff; color: #222; }
+.ht-home-filter-field input::placeholder { color: #999; }
+.ht-home-filter-field input:focus, .ht-home-filter-field select:focus { border-color: var(--ht-orange); }
+.ht-home-filter-actions { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.ht-home-reset { min-height: 42px; padding: 0 16px; border: 1px solid #ddd; border-radius: 6px; background: #fff; color: #333; }
+.ht-home-reset:hover { border-color: var(--ht-orange); }
+.ht-popover-apply { flex: 1; min-height: 42px; padding: 0 14px; border: 0; border-radius: 6px; background: var(--ht-orange); color: #fff; font-size: 12px; font-weight: 700; }
+.ht-popover-apply:hover { background: var(--ht-orange-dark); }
+
+/* RESULTS */
+.ht-home-results { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0 16px; color: #777; font-size: 13px; }
+.ht-home-results strong { color: #222; }
+.ht-home-results button { border: 0; background: transparent; color: var(--ht-orange); font-size: 12px; }
+.ht-restaurant-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 17px; }
+.ht-empty { padding: 45px 20px; border: 1px dashed #ddd; border-radius: 12px; color: #777; text-align: center; font-size: 14px; }
+.ht-empty button { display: block; margin: 15px auto 0; padding: 10px 18px; border: 0; border-radius: 5px; background: var(--ht-orange); color: #fff; }
+.ht-home-see-all { display: flex; justify-content: center; margin-top: 30px; }
+
+/* CUISINE CARDS */
+.ht-cuisines { padding: 62px 0 48px; background: #f8f6f2; }
+.ht-cuisines .ht-section-heading { margin-bottom: 24px; }
+.ht-cuisine-heading h2 { margin: 0; color: #24211f; font-family: Georgia,serif; font-size: clamp(42px,5vw,66px); font-weight: 500; letter-spacing: -.055em; line-height: 1.08; }
+.ht-cuisine-heading h2 em { color: #c7a66d; font-style: italic; }
+.ht-cuisine-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px 20px; margin-top: 0; }
+.ht-cuisine-card { position: relative; display: block; width: 100%; aspect-ratio: 1.37 / 1; min-height: 0; overflow: hidden; padding: 0; border: 0; border-radius: 9px; background: #211b16; color: #fff; text-align: left; isolation: isolate; }
+.ht-cuisine-card img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .6s ease; }
+.ht-cuisine-shade { position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg,rgba(0,0,0,.02) 20%,rgba(0,0,0,.18) 48%,rgba(0,0,0,.88) 100%); }
+.ht-cuisine-card:hover img { transform: scale(1.07); }
+.ht-cuisine-copy { position: absolute; right: 22px; bottom: 25px; left: 22px; display: flex; flex-direction: column; gap: 7px; }
+.ht-cuisine-copy strong { font-family: Georgia,serif; font-size: clamp(22px,2.4vw,34px); font-weight: 500; line-height: 1.08; text-shadow: 0 2px 12px rgba(0,0,0,.35); }
+.ht-cuisine-copy small { color: #f0ece8; font-size: clamp(11px,1.05vw,16px); line-height: 1.35; text-shadow: 0 1px 8px rgba(0,0,0,.55); }
+.ht-cuisine-arrow { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid rgba(255,255,255,.9); border-radius: 50%; background: rgba(15,13,11,.42); color: #ff941f; font-size: 25px; font-weight: 700; transition: .25s; }
+.ht-cuisine-card:hover .ht-cuisine-arrow { border-color: var(--ht-orange); background: var(--ht-orange); transform: rotate(45deg); }
+
+/* HOW IT WORKS - reduced gap after cuisine section */
+.ht-how { padding: 30px 0 62px; background: #f8f6f3; text-align: center; }
+.ht-center-heading { max-width: 680px; margin: 0 auto; text-align: center; }
+.ht-center-heading h2 { margin-top: 13px; }
+.ht-steps-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; margin-top: 38px; text-align: left; }
+.ht-step { position: relative; padding: 20px 17px; border-top: 2px solid #e3ded8; transition: .25s; }
+.ht-step:hover { border-color: var(--ht-orange); transform: translateY(-5px); }
+.ht-step-number { color: var(--ht-orange); font-family: Georgia,serif; font-size: 47px; font-weight: 600; }
+.ht-step-line { width: 38px; height: 2px; margin: 14px 0; background: var(--ht-orange); }
+.ht-step h3 { color: #222; font-family: Georgia,serif; font-size: 25px; font-weight: 600; }
+.ht-step p { margin-top: 11px; color: var(--ht-muted); font-size: 13px; line-height: 1.8; }
+
+/* BENEFITS */
+.ht-benefits { background: #0b0b0b; color: #fff; }
+.ht-benefit-layout { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 42px; }
+.ht-benefit-intro h2 { max-width: 470px; margin-top: 17px; font-family: Georgia,serif; font-size: clamp(43px,5vw,62px); font-weight: 500; letter-spacing: -.05em; line-height: 1.08; }
+.ht-benefit-intro > p { max-width: 440px; margin: 15px 0 22px; color: #aaa; font-size: 14px; line-height: 1.9; }
+.ht-benefit-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.ht-benefit-card { min-height: 175px; padding: 21px; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; background: rgba(255,255,255,.045); transition: .3s ease; }
+.ht-benefit-card:hover { border-color: var(--ht-orange); background: rgba(255,106,19,.09); transform: translateY(-5px); }
+.ht-benefit-icon { display: block; color: var(--ht-orange); font-size: 27px; }
+.ht-benefit-card h3 { margin-top: 16px; color: #fff; font-size: 17px; }
+.ht-benefit-card p { margin-top: 9px; color: #aaa; font-size: 12px; line-height: 1.8; }
+
+/* PARTNER */
+.ht-partner-section { position: relative; padding: 45px 0; overflow: hidden; background: #f8f5f1; }
+.ht-partner-content { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 42px 48px; border-radius: 14px; background: radial-gradient(circle at 100% 0%,rgba(255,106,19,.18),transparent 40%),#17110e; color: #fff; }
+.ht-partner-content h2 { max-width: 600px; margin-top: 18px; font-family: Georgia,serif; font-size: clamp(38px,5vw,58px); font-weight: 500; line-height: 1.1; letter-spacing: -.04em; }
+.ht-partner-content p { max-width: 520px; margin-top: 17px; color: #c4bcb7; font-size: 14px; line-height: 1.9; }
+.ht-partner-content .ht-btn { flex-shrink: 0; }
+
+/* FAQ */
+.ht-faq-section { display: block; width: 100%; padding: 62px 0; background: #fff; }
+.ht-faq-layout { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: 45px; }
+.ht-faq-heading h2 { margin-top: 16px; color: #17110e; font-family: Georgia,serif; font-size: clamp(38px,4.5vw,58px); font-weight: 500; line-height: 1.12; letter-spacing: -.04em; }
+.ht-faq-heading p { max-width: 380px; margin-top: 15px; color: #777; font-size: 14px; line-height: 1.8; }
+.ht-faq-list { display: block; width: 100%; min-width: 0; border-top: 1px solid #e9e4df; }
+.ht-faq-item { width: 100%; border-bottom: 1px solid #e9e4df; background: #fff; }
+.ht-faq-question { display: flex; align-items: center; justify-content: space-between; gap: 18px; width: 100%; min-height: 65px; padding: 18px 5px; border: 0; background: #fff; color: #17110e; text-align: left; font-size: 15px; font-weight: 700; line-height: 1.5; }
+.ht-home .ht-faq-question:hover { background: #fff !important; color: #17110e !important; padding-left: 5px !important; box-shadow: none !important; }
+.ht-faq-icon { display: grid; flex: 0 0 34px; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: #fff0e6; color: var(--ht-orange); font-size: 21px; line-height: 1; transition: .25s; }
+.ht-home .ht-faq-icon:hover { background: #000 !important; color: #fff !important; border-color: #000 !important; transform: scale(1.12); }
+.ht-faq-item.active .ht-faq-icon { background: var(--ht-orange); color: #fff; }
+.ht-faq-answer { width: 100%; padding: 0 45px 22px 5px; color: #686868; font-size: 13px; line-height: 1.9; overflow-wrap: break-word; }
+.ht-faq-answer p { margin: 0; color: #686868; }
+
+/* FOOTER */
+.ht-footer { padding: 48px 0 0; background: #090909; color: #fff; }
+.ht-footer-main { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 30px; padding-bottom: 35px; }
+.ht-footer-brand img { width: min(250px,100%); height: 86px; margin-bottom: 20px; object-fit: contain; object-position: left center; }
+.ht-footer-brand p { max-width: 300px; color: #999; font-size: 13px; line-height: 1.9; }
+.ht-footer-column h3 { margin-bottom: 22px; color: #fff; font-size: 13px; font-weight: 800; }
+.ht-footer-column button { display: block; width: fit-content; margin: 0 0 14px; padding: 0; border: 0; background: transparent; color: #999; text-align: left; font-size: 12px; transition: .2s ease; }
+.ht-footer-column button:hover { color: var(--ht-orange); transform: translateX(3px); }
+.ht-footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; border-top: 1px solid rgba(255,255,255,.12); color: #777; font-size: 11px; }
+
+/* MOTION */
+@keyframes ht-hero-zoom { from { transform: scale(1.02); } to { transform: scale(1.09); } }
+.ht-home [data-reveal] { opacity: 1; transform: none; }
+.ht-home.reveal-ready [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .65s ease,transform .65s ease; transition-delay: var(--d,0ms); }
+.ht-home.reveal-ready [data-reveal].is-in { opacity: 1; transform: translateY(0); }
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .ht-hero { min-height: 570px; }
+  .ht-restaurant-grid, .ht-cuisine-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ht-benefit-layout { gap: 28px; }
+  .ht-steps-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ht-footer-main { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 900px) {
+  .ht-faq-layout { grid-template-columns: 1fr; gap: 25px; }
+  .ht-faq-heading h2 { max-width: 550px; }
+  .ht-faq-heading p { max-width: 500px; }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+  .ht-container { width: 93%; }
+  .ht-section { padding: 42px 0; }
+  .ht-hero { min-height: 590px; padding: 70px 0 75px; }
+  .ht-hero-shade { background: linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.55)),linear-gradient(0deg,rgba(0,0,0,.55),transparent); }
+  .ht-hero-content h1 { font-size: clamp(56px,13vw,78px); }
+  .ht-hero-description { max-width: 430px; font-size: 14px; }
+  .ht-hero-actions { gap: 10px; margin-top: 22px; }
+  .ht-hero-bottom { right: auto; bottom: 25px; left: 20px; font-size: 8px; }
+  .ht-section-heading { align-items: flex-start; flex-direction: column; gap: 15px; margin-bottom: 20px; }
+  .ht-section-heading h2, .ht-center-heading h2 { font-size: clamp(36px,9vw,47px); }
+
+  .ht-search-toolbar { gap: 6px; }
+  .ht-search-box { flex-wrap: nowrap; gap: 5px; padding: 6px 7px; }
+  .ht-search-box input { flex: 1 1 auto; min-width: 0; height: 36px; font-size: 11px; }
+  .ht-search-box button { flex: 0 0 52px; min-width: 52px; min-height: 36px; height: 36px; padding: 0 5px; font-size: 10px; }
+  .ht-search-icon { font-size: 20px; }
+  .ht-landing-controls { gap: 5px; }
+  .ht-landing-control-wrap, .ht-home .ht-landing-control-btn { width: 36px; min-width: 36px; height: 36px; min-height: 36px; }
+  .ht-landing-popover { position: fixed; top: auto; right: 12px; bottom: 15px; left: 12px; width: auto; min-width: 0; max-height: 80vh; overflow-y: auto; border-radius: 14px; box-shadow: 0 0 0 100vh rgba(0,0,0,.65),0 10px 35px rgba(0,0,0,.4); }
+
+  .ht-home-results { margin: 12px 0; font-size: 12px; }
+  .ht-restaurant-grid { grid-template-columns: 1fr; gap: 14px; }
+
+  .ht-cuisines { padding: 42px 0 28px; }
+  .ht-cuisine-heading h2 { font-size: clamp(38px,9vw,48px); }
+  .ht-cuisine-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px; margin-top: 14px; }
+  .ht-cuisine-card { aspect-ratio: 1.08 / 1; min-height: 0; }
+  .ht-cuisine-copy { right: 12px; bottom: 15px; left: 12px; }
+  .ht-cuisine-copy strong { font-size: clamp(17px,4vw,22px); }
+  .ht-cuisine-copy small { font-size: 10px; }
+  .ht-cuisine-arrow { top: 10px; right: 10px; width: 34px; height: 34px; font-size: 18px; }
+
+  .ht-how { padding: 22px 0 42px; }
+  .ht-steps-grid { grid-template-columns: 1fr; gap: 8px; margin-top: 25px; }
+  .ht-step { padding: 15px; }
+  .ht-step-number { font-size: 39px; }
+  .ht-step-line { margin: 12px 0; }
+  .ht-btn-dark { margin-top: 30px; }
+
+  .ht-benefit-layout { grid-template-columns: 1fr; gap: 25px; }
+  .ht-benefit-intro h2 { font-size: 46px; }
+  .ht-benefit-grid { gap: 10px; }
+  .ht-benefit-card { min-height: 150px; padding: 16px; }
+  .ht-benefit-card h3 { font-size: 15px; }
+  .ht-benefit-card p { font-size: 11px; }
+
+  .ht-partner-section { padding: 32px 0; }
+  .ht-partner-content { align-items: flex-start; flex-direction: column; gap: 20px; padding: 30px 23px; }
+  .ht-partner-content h2 { font-size: 42px; }
+
+  .ht-faq-section { padding: 42px 0; }
+  .ht-faq-layout { grid-template-columns: 1fr; gap: 23px; }
+  .ht-faq-heading h2 { font-size: 42px; }
+  .ht-faq-heading p { font-size: 13px; }
+  .ht-faq-question { min-height: 58px; padding: 15px 2px; font-size: 13px; }
+  .ht-faq-answer { padding: 0 30px 18px 2px; font-size: 12px; }
+
+  .ht-footer { padding-top: 38px; }
+  .ht-footer-main { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 25px 18px; padding-bottom: 25px; }
+  .ht-footer-brand { grid-column: 1 / -1; }
+  .ht-footer-bottom { align-items: flex-start; flex-direction: column; gap: 10px; }
+}
+@media (max-width: 420px) {
+  .ht-container { width: 92%; }
+  .ht-hero { min-height: 550px; }
+  .ht-hero-content h1 { font-size: 53px; }
+  .ht-hero-actions { align-items: stretch; flex-direction: column; }
+  .ht-hero-actions .ht-btn { width: 100%; }
+  .ht-cuisine-card { aspect-ratio: 1 / 1; min-height: 0; }
+  .ht-benefit-grid { grid-template-columns: 1fr; }
+  .ht-benefit-card { min-height: auto; }
+  .ht-partner-content { padding: 25px 19px; }
+  .ht-partner-content h2, .ht-faq-heading h2 { font-size: 36px; }
+  .ht-footer-main { gap: 30px 15px; }
+}
+@media (max-width: 380px) {
+  .ht-search-toolbar { gap: 4px; }
+  .ht-search-icon { display: none; }
+  .ht-search-box button { flex-basis: 45px; min-width: 45px; }
+  .ht-landing-controls { gap: 4px; }
+  .ht-landing-control-wrap, .ht-home .ht-landing-control-btn { width: 33px; min-width: 33px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ht-home *, .ht-home *::before, .ht-home *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+.ht-home button:focus-visible, .ht-home input:focus-visible { outline: 2px solid var(--ht-orange); outline-offset: 4px; }
+
+
+/* CUISINE PHOTOS - reliable visible image layer and square cards */
+.ht-home .ht-cuisine-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.ht-home .ht-cuisine-card {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1 / 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #211b16;
+}
+.ht-home .ht-cuisine-card .ht-cuisine-image {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .55s ease;
+}
+.ht-home .ht-cuisine-card .ht-cuisine-shade {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,.02) 20%, rgba(0,0,0,.12) 48%, rgba(0,0,0,.88) 100%);
+}
+.ht-home .ht-cuisine-card .ht-cuisine-copy,
+.ht-home .ht-cuisine-card .ht-cuisine-arrow { z-index: 2; }
+.ht-home .ht-cuisine-card:hover .ht-cuisine-image { transform: scale(1.045); }
+@media (max-width: 760px) {
+  .ht-home .ht-cuisine-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+@media (max-width: 420px) {
+  .ht-home .ht-cuisine-card { aspect-ratio: 1 / 1; }
+  .ht-home .ht-cuisine-copy { right: 11px; bottom: 13px; left: 11px; }
+  .ht-home .ht-cuisine-copy strong { font-size: 17px; }
+  .ht-home .ht-cuisine-copy small { font-size: 10px; }
+}
+
+/* BROWSE BY CRAVING — reference-inspired regional cuisine cards */
+.ht-home .ht-cuisines {
+  padding: 54px 0 58px;
+  background: #fbf7f0;
+}
+.ht-home .ht-cuisine-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+.ht-home .ht-cuisine-card {
+  aspect-ratio: .79 / 1;
+  min-height: 0;
+  border-radius: 17px;
+  background: #5a3924;
+  box-shadow: 0 5px 18px rgba(67, 43, 23, .08);
+}
+.ht-home .ht-cuisine-card .ht-cuisine-image {
+  object-position: center;
+}
+.ht-home .ht-cuisine-card .ht-cuisine-shade {
+  background: linear-gradient(180deg, rgba(36, 22, 12, .02) 25%, rgba(28, 17, 10, .10) 48%, rgba(22, 13, 8, .88) 100%);
+}
+.ht-home .ht-cuisine-copy {
+  right: 17px;
+  bottom: 20px;
+  left: 17px;
+  gap: 0;
+}
+.ht-home .ht-cuisine-copy strong {
+  max-width: 100%;
+  font-family: Inter, Arial, sans-serif;
+  font-size: clamp(18px, 1.65vw, 25px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  text-shadow: 0 2px 9px rgba(0,0,0,.35);
+}
+.ht-home .ht-cuisine-copy strong::after {
+  display: block;
+  width: 42px;
+  height: 4px;
+  margin-top: 9px;
+  border-radius: 5px;
+  background: #ff941f;
+  content: '';
+}
+.ht-home .ht-cuisine-copy small { display: none; }
+.ht-home .ht-cuisine-arrow { display: none; }
+.ht-home .ht-cuisine-card:hover .ht-cuisine-image { transform: scale(1.06); }
+
+@media (max-width: 1050px) {
+  .ht-home .ht-cuisine-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ht-home .ht-cuisine-copy strong { font-size: clamp(18px, 2.2vw, 24px); }
+}
+@media (max-width: 760px) {
+  .ht-home .ht-cuisines { padding: 42px 0 38px; }
+  .ht-home .ht-cuisine-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+  .ht-home .ht-cuisine-card { aspect-ratio: .84 / 1; border-radius: 14px; }
+  .ht-home .ht-cuisine-copy { right: 13px; bottom: 15px; left: 13px; }
+  .ht-home .ht-cuisine-copy strong { font-size: clamp(17px, 3.5vw, 22px); }
+}
+@media (max-width: 380px) {
+  .ht-home .ht-cuisine-grid { gap: 9px; }
+  .ht-home .ht-cuisine-card { border-radius: 11px; }
+  .ht-home .ht-cuisine-copy { right: 10px; bottom: 12px; left: 10px; }
+  .ht-home .ht-cuisine-copy strong { font-size: 16px; }
+  .ht-home .ht-cuisine-copy strong::after { width: 34px; height: 3px; margin-top: 7px; }
+}
+
+
+/* FAQ FIX: keep the heading on the left and show readable answers */
+.ht-home .ht-faq-layout {
+  grid-template-columns: minmax(260px, .72fr) minmax(0, 1.28fr) !important;
+  gap: clamp(48px, 7vw, 100px) !important;
+  align-items: start !important;
+}
+.ht-home .ht-faq-heading { text-align: left !important; justify-self: start; }
+.ht-home .ht-faq-list { margin-left: 28px; width: calc(100% - 28px); }
+.ht-home .ht-faq-item { height: auto !important; min-height: 0 !important; overflow: visible !important; }
+.ht-home .ht-faq-answer {
+  display: block !important;
+  position: static !important;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  padding: 2px 52px 18px 5px !important;
+  color: #686868 !important;
+  font-size: 14px !important;
+  line-height: 1.7 !important;
+  background: #fff !important;
+}
+.ht-home .ht-faq-answer p {
+  display: block !important; margin: 0 !important;
+  color: #686868 !important; font-size: inherit !important;
+  line-height: inherit !important;
+}
+@media (max-width: 900px) {
+  .ht-home .ht-faq-layout { grid-template-columns: 1fr !important; gap: 24px !important; }
+  .ht-home .ht-faq-list { margin-left: 0; width: 100%; }
+}
+
+/* Keep the See all text link transparent on hover, click and keyboard focus */
+.ht-home .ht-text-link,
+.ht-home .ht-text-link:hover,
+.ht-home .ht-text-link:active,
+.ht-home .ht-text-link:focus {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.ht-home .ht-text-link:active {
+  color: var(--ht-orange-dark);
+}
+
+.ht-home .ht-text-link:focus:not(:focus-visible) {
+  outline: none !important;
+}
+
+.ht-home .ht-text-link:focus-visible {
+  outline: 2px solid var(--ht-orange);
+  outline-offset: 4px;
+}
+
+/* SEE ALL LINK: stay visible and transparent after clicking */
+.ht-home .ht-text-link,
+.ht-home .ht-text-link:visited,
+.ht-home .ht-text-link:hover,
+.ht-home .ht-text-link:active,
+.ht-home .ht-text-link:focus {
+  display: inline-flex !important;
+  align-items: center;
+  background: transparent !important;
+  color: var(--ht-orange) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ht-home .ht-text-link:active {
+  transform: none !important;
+}
+
+.ht-home .ht-text-link span {
+  color: inherit !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.ht-home #ht-restaurant-grid {
+  scroll-margin-top: 24px;
+}
+/* Browse by craving - 3 images per row */
+.ht-home .ht-cuisine-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 18px 20px;
+  width: 100%;
+}
+
+.ht-home .ht-cuisine-card {
+  width: 100%;
+  aspect-ratio: 1.25 / 1;
+  min-height: 0;
+}
+
+/* Mobile: 2 columns for better visibility */
+@media (max-width: 600px) {
+  .ht-home .ht-cuisine-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px;
+  }
+}

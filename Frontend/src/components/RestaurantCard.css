@@ -1,0 +1,499 @@
+
+/* =====================================
+   HUNGRYTO RESTAURANT CARD
+===================================== */
+
+.ht-restaurant-card {
+  height: 100%;
+  padding: 0 !important;
+  overflow: hidden;
+  border-radius: 15px;
+  background: #fffaf1;
+  border: 1px solid rgba(40, 30, 15, .10);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, .05);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Equal image dimensions */
+.ht-restaurant-card-image {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 210px;
+  min-height: 210px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  cursor: pointer;
+  background: #eee5d8;
+  text-align: left;
+}
+
+.ht-restaurant-card-image > * {
+  width: 100%;
+  height: 100%;
+}
+
+.ht-restaurant-card-image img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+}
+
+.ht-image-view-label {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 8px 13px;
+  border-radius: 30px;
+  color: #fff;
+  background: rgba(0, 0, 0, .72);
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0;
+  transition: .2s ease;
+}
+
+.ht-restaurant-card-image:hover .ht-image-view-label {
+  opacity: 1;
+}
+
+/* Card content */
+.ht-restaurant-card-content {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.ht-restaurant-category {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #a38c66;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.ht-restaurant-category span {
+  height: 1px;
+  width: 28px;
+  background: #e96a28;
+}
+
+.ht-restaurant-card-content h3 {
+  margin: 10px 0 8px;
+  font-family: Georgia, serif;
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.2;
+  font-weight: 500;
+  color: #17130f;
+}
+
+.ht-restaurant-description {
+  min-height: 44px;
+  margin: 0 0 14px;
+  color: #77716b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ht-restaurant-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+
+.ht-restaurant-meta span {
+  padding: 6px 10px;
+  border-radius: 30px;
+  background: #f4f0e9;
+  color: #57514b;
+  font-size: 12px;
+}
+
+.ht-restaurant-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 0;
+  margin-top: auto;
+  border-top: 1px solid #e9e0d3;
+  border-bottom: 1px solid #e9e0d3;
+  color: #77716b;
+  font-size: 13px;
+}
+
+.ht-restaurant-price strong {
+  color: #ed641a;
+  font-size: 19px;
+}
+
+.ht-view-restaurant-btn {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 18px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 0;
+  border-radius: 40px;
+  background: #111;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.ht-view-restaurant-btn:hover {
+  background: #f36b18;
+}
+
+/* =====================================
+   RESTAURANT DETAIL MODAL
+===================================== */
+
+.ht-restaurant-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, .76);
+  backdrop-filter: blur(5px);
+}
+
+.ht-restaurant-modal {
+  width: 100%;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  border-radius: 18px;
+  background: #fffaf1;
+  color: #17130f;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, .3);
+}
+
+/* Modal heading */
+.ht-modal-header {
+  padding: 25px 28px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  border-bottom: 1px solid #e9e0d3;
+}
+
+.ht-modal-eyebrow {
+  color: #e96a28;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.ht-modal-header h2 {
+  margin: 8px 0;
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 4vw, 36px);
+  font-weight: 500;
+}
+
+.ht-modal-header p {
+  margin: 0;
+  color: #77716b;
+  font-size: 13px;
+}
+
+.ht-modal-close {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #eee5d8;
+  color: #17130f;
+  font-size: 27px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Gallery */
+.ht-modal-gallery-section,
+.ht-modal-menu-section {
+  padding: 22px 28px;
+}
+
+.ht-modal-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.ht-modal-section-heading h3 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.ht-modal-section-heading > span {
+  color: #82786b;
+  font-size: 12px;
+}
+
+.ht-modal-main-image {
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #eee5d8;
+}
+
+.ht-modal-main-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.ht-modal-thumbnails {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 13px 0 3px;
+}
+
+.ht-modal-thumbnails button {
+  width: 90px;
+  height: 65px;
+  flex: 0 0 90px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #eee5d8;
+}
+
+.ht-modal-thumbnails button.active {
+  border-color: #f36b18;
+}
+
+.ht-modal-thumbnails img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Menu */
+.ht-modal-menu-section {
+  border-top: 1px solid #e9e0d3;
+}
+
+.ht-modal-menu-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ht-modal-menu-item {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px;
+  border: 1px solid #e9e0d3;
+  border-radius: 12px;
+  background: #fffdf8;
+}
+
+.ht-menu-dish-image {
+  width: 75px;
+  height: 75px;
+  flex: 0 0 75px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #eee5d8;
+}
+
+.ht-menu-dish-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ht-menu-dish-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.ht-menu-dish-category {
+  color: #a38c66;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.ht-menu-dish-info h4 {
+  margin: 5px 0;
+  font-size: 14px;
+  color: #211b15;
+}
+
+.ht-menu-veg {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #77716b;
+  font-size: 10px;
+}
+
+.ht-menu-veg i {
+  width: 9px;
+  height: 9px;
+  border: 1px solid;
+  display: inline-block;
+}
+
+.ht-menu-veg i.veg {
+  border-color: #168b45;
+}
+
+.ht-menu-veg i.veg::after {
+  content: '';
+  display: block;
+  width: 5px;
+  height: 5px;
+  margin: 1px;
+  border-radius: 50%;
+  background: #168b45;
+}
+
+.ht-menu-veg i.non-veg {
+  border-color: #c43c2d;
+}
+
+.ht-menu-veg i.non-veg::after {
+  content: '';
+  display: block;
+  width: 5px;
+  height: 5px;
+  margin: 1px;
+  border-radius: 50%;
+  background: #c43c2d;
+}
+
+.ht-menu-price {
+  flex-shrink: 0;
+  color: #ed641a;
+  font-size: 15px;
+}
+
+.ht-menu-empty {
+  padding: 20px;
+  text-align: center;
+  color: #77716b;
+}
+
+/* Modal footer */
+.ht-modal-footer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 28px;
+  border-top: 1px solid #e9e0d3;
+  background: #fffaf1;
+}
+
+.ht-modal-footer div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ht-modal-footer div span {
+  color: #77716b;
+  font-size: 12px;
+}
+
+.ht-modal-footer div strong {
+  color: #ed641a;
+  font-size: 20px;
+}
+
+.ht-modal-footer > button {
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 40px;
+  background: #f36b18;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ht-modal-footer > button:hover {
+  background: #df570e;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+  .ht-restaurant-card-image,
+  .ht-restaurant-card-image img {
+    height: 190px;
+  }
+
+  .ht-restaurant-card-image {
+    min-height: 190px;
+  }
+
+  .ht-modal-menu-list {
+    grid-template-columns: 1fr;
+  }
+
+  .ht-restaurant-modal-overlay {
+    padding: 8px;
+  }
+
+  .ht-restaurant-modal {
+    max-height: 95vh;
+    border-radius: 13px;
+  }
+
+  .ht-modal-header,
+  .ht-modal-gallery-section,
+  .ht-modal-menu-section {
+    padding: 18px;
+  }
+
+  .ht-modal-main-image {
+    height: 220px;
+  }
+
+  .ht-modal-footer {
+    padding: 14px 18px;
+  }
+
+  .ht-modal-footer > button {
+    padding: 12px 15px;
+    font-size: 12px;
+  }
+}
