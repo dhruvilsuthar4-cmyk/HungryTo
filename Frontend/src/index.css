@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 /* ==========================================================
+=======
+﻿/* ==========================================================
+>>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
    HungryTo styles
    ========================================================== */
 
@@ -5258,6 +5262,7 @@ p { text-wrap: pretty; }
     background: #ff6a13;
   }
 }
+<<<<<<< HEAD
 
 /* HungryTo brand mark */
 .nav .logo { flex-shrink: 0; }
@@ -5416,3 +5421,5 @@ p { text-wrap: pretty; }
 .ht-header a:hover {
   background-color: inherit;
 }
+=======
+>>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a

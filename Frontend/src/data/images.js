@@ -8,8 +8,13 @@ export const REST_IMG = {
   "Punjabi": FOOD_PHOTO,
   "Gujarati Thali": FOOD_PHOTO,
   "Hyderabadi": FOOD_PHOTO,
+<<<<<<< HEAD
   "Himachali Tandoor & Kebab": FOOD_PHOTO,
   "Maharashtrian Chaat": FOOD_PHOTO,
+=======
+  "Tandoor & Kebab": FOOD_PHOTO,
+  "Chaat & Snacks": FOOD_PHOTO,
+>>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
   "South Indian": FOOD_PHOTO,
 };
 
