@@ -13,6 +13,7 @@
   --ht-muted: #777;
   --ht-light: #faf8f5;
   --ht-border: #ece8e3;
+
   width: 100%;
   overflow: hidden;
   background: #fff;
@@ -1605,6 +1606,23 @@
     padding: 38px 0;
   }
 
+  .ht-partner-content {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+    padding: 30px 23px;
+  }
+
+  .ht-partner-content h2 {
+    font-size: 42px;
+  }
+
+  /* FAQ */
+
+  .ht-faq-section {
+    padding: 42px 0;
+  }
+
   .ht-faq-layout {
     grid-template-columns: 1fr;
     gap: 23px;
@@ -1720,10 +1738,6 @@
   .ht-partner-content h2,
   .ht-faq-heading h2 {
     font-size: 36px;
-  }
-
-  .ht-final-cta h2 {
-    font-size: 39px;
   }
 
   .ht-footer-main {
