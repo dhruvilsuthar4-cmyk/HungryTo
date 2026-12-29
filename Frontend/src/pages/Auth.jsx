@@ -265,10 +265,7 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
               <div className="chips" style={{ marginBottom: 20 }}>
                 {[
                   ['customer', 'Customer'],
-<<<<<<< HEAD
                   ['restaurant', 'Restaurant'],
-=======
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
                   ['admin', 'Admin']
                 ].map(([key, label]) => (
                   <button

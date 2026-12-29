@@ -43,11 +43,7 @@ const CUSTOMER_TABS = [
 
 const INITIAL_RESTAURANTS = RESTS.map((r, i) => ({
   ...r,
-<<<<<<< HEAD
   status: 'Approved',
-=======
-  status: i < 4 ? 'Approved' : 'Pending',
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
   category: r.cat
 }));
 
@@ -57,12 +53,8 @@ const INITIAL_TABLES = TABLES.map(([name, seats, type]) => ({
   name,
   seats,
   type,
-<<<<<<< HEAD
   active: true,
   restaurantId: 2001
-=======
-  active: true
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
 }));
 
 const panel = { padding: 24, borderRadius: 18 };
@@ -243,11 +235,7 @@ export function Dashboard({
   });
 
   const [faq, setFaq] = useSavedState(
-<<<<<<< HEAD
     `restaurant-faq-${user?.email || 'guest'}`,
-=======
-    'restaurant-faq',
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
     [
       {
         q: 'How can a customer cancel a booking?',
@@ -262,15 +250,10 @@ export function Dashboard({
   });
 
   // Find the restaurant associated with the logged-in restaurant account.
-<<<<<<< HEAD
   const restaurant = isRestaurant
     ? restaurants.find(r => Number(r.id) === Number(user?.restaurantId)) ||
       restaurants.find(r => r.ownerEmail?.toLowerCase() === user?.email?.toLowerCase())
     : null;
-=======
-  const restaurant =
-    restaurants.find(r => r.name === user?.name) || restaurants[0];
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
 
   // Each role sees only its own relevant bookings.
   const ownBookings = isAdmin
@@ -279,11 +262,7 @@ export function Dashboard({
       ? bookings.filter(
           b => b.owner === user?.email || b.email === user?.email
         )
-<<<<<<< HEAD
       : bookings.filter(b => restaurant && Number(b.rid) === Number(restaurant.id));
-=======
-      : bookings.filter(b => b.rid === restaurant?.id);
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
 
   const revenue = ownBookings
     .filter(b => !['Rejected', 'Cancelled'].includes(b.status))
@@ -349,7 +328,6 @@ export function Dashboard({
     );
   }
 
-<<<<<<< HEAD
   if (isRestaurant && (!restaurant || restaurant.status !== 'Approved')) {
     const status = restaurant?.status || 'Application not found';
     return (
@@ -389,8 +367,6 @@ export function Dashboard({
     );
   }
 
-=======
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
   const tabs = isAdmin
     ? ADMIN_TABS
     : isCustomer
@@ -407,13 +383,9 @@ export function Dashboard({
     item => isAdmin || item.rid === restaurant?.id
   );
 
-<<<<<<< HEAD
   const visibleTables = isAdmin
     ? tables
     : tables.filter(t => Number(t.restaurantId) === Number(restaurant?.id));
-=======
-  const visibleTables = tables;
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
 
   // Common booking list. Customers can view but cannot manage restaurant bookings.
   const bookingRows = (
@@ -887,10 +859,7 @@ export function Dashboard({
                   <b>{r.name}</b>
                   <p className="muted" style={{ fontSize: 13 }}>
                     {r.category} · {r.area} · ID {r.id}
-<<<<<<< HEAD
                     {r.ownerEmail && <><br />Owner: {r.ownerName || 'Restaurant owner'} · {r.ownerEmail}</>}
-=======
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
                   </p>
                 </div>
 
@@ -1654,11 +1623,8 @@ export function Dashboard({
                   ...items,
                   {
                     ...newTable,
-<<<<<<< HEAD
                     id: Date.now(),
                     restaurantId: restaurant.id,
-=======
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
                     seats: Number(newTable.seats),
                     active: true
                   }
@@ -1736,11 +1702,7 @@ export function Dashboard({
             </form>
 
             {visibleTables.map(t => (
-<<<<<<< HEAD
               <div className="dish" key={t.id || `${restaurant?.id}-${t.name}`}>
-=======
-              <div className="dish" key={t.name}>
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
                 <div style={{ flex: 1 }}>
                   <b>{t.name}</b>
 
@@ -1758,11 +1720,7 @@ export function Dashboard({
                   onClick={() =>
                     setTables(items =>
                       items.map(x =>
-<<<<<<< HEAD
                         (t.id ? x.id === t.id : x.name === t.name)
-=======
-                        x.name === t.name
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
                           ? { ...x, active: !x.active }
                           : x
                       )

@@ -13,14 +13,7 @@ export function Nav({ page, go, user, logout }) {
   let items = [];
 
   if (!user) {
-<<<<<<< HEAD
     items = [...publicItems, ['book', 'Book a Table']];
-=======
-    items = [
-      ...publicItems,
-      ['book', 'Book a Table']
-    ];
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
   } else if (user.role === 'customer') {
     items = [
       ...publicItems,
@@ -32,21 +25,9 @@ export function Nav({ page, go, user, logout }) {
       ['profile', 'Profile']
     ];
   } else if (user.role === 'restaurant') {
-<<<<<<< HEAD
     items = [['dash', 'Restaurant Dashboard'], ['alerts', 'Notifications']];
   } else if (user.role === 'admin') {
     items = [['dash', 'Admin Dashboard'], ['alerts', 'Notifications']];
-=======
-    items = [
-      ['dash', 'Restaurant Dashboard'],
-      ['alerts', 'Notifications']
-    ];
-  } else if (user.role === 'admin') {
-    items = [
-      ['dash', 'Admin Dashboard'],
-      ['alerts', 'Notifications']
-    ];
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
   }
 
   const firstName = user?.name?.split(' ')[0] || 'User';
@@ -61,7 +42,6 @@ export function Nav({ page, go, user, logout }) {
     logout();
   };
 
-<<<<<<< HEAD
   const logoStyle = {
     display: 'block',
     width: '170px',
@@ -74,21 +54,14 @@ export function Nav({ page, go, user, logout }) {
     padding: 0
   };
 
-=======
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
   return (
     <header className="nav glass-dark">
       <div className="nav-in">
 
-<<<<<<< HEAD
-=======
-        {/* Logo */}
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
         <button
           className="logo"
           onClick={() => navigate('home')}
           aria-label="HungryTo Home"
-<<<<<<< HEAD
           style={{
             background: 'transparent',
             border: 'none',
@@ -107,17 +80,6 @@ export function Nav({ page, go, user, logout }) {
           />
         </button>
 
-=======
-        >
-          <img
-            className="logo-img"
-            src="/hungryto-logo.png"
-            alt="HungryTo logo"
-          />
-        </button>
-
-        {/* Desktop Navigation */}
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
         <nav className="nav-links">
           {items.map(([key, label]) => (
             <button
@@ -130,13 +92,7 @@ export function Nav({ page, go, user, logout }) {
           ))}
         </nav>
 
-<<<<<<< HEAD
         <div className="nav-actions">
-=======
-        {/* Desktop Actions */}
-        <div className="nav-actions">
-
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
           {!user && (
             <button
               className="btn btn-o sm nav-partner"
@@ -149,48 +105,19 @@ export function Nav({ page, go, user, logout }) {
           <div className="auth-group">
             {user ? (
               <>
-<<<<<<< HEAD
                 <span className="auth-hi">Hi, {firstName}</span>
                 <span className="auth-sep" />
                 <button className="auth-btn" onClick={logout}>
-=======
-                <span className="auth-hi">
-                  Hi, {firstName}
-                </span>
-
-                <span className="auth-sep" />
-
-                <button
-                  className="auth-btn"
-                  onClick={logout}
-                >
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
                   Log out
                 </button>
               </>
             ) : (
               <>
-<<<<<<< HEAD
                 <button className="auth-btn" onClick={() => go('login')}>
                   Log in
                 </button>
                 <span className="auth-sep" />
                 <button className="auth-btn" onClick={() => go('register')}>
-=======
-                <button
-                  className="auth-btn"
-                  onClick={() => go('login')}
-                >
-                  Log in
-                </button>
-
-                <span className="auth-sep" />
-
-                <button
-                  className="auth-btn"
-                  onClick={() => go('register')}
-                >
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
                   Sign up
                 </button>
               </>
@@ -198,10 +125,6 @@ export function Nav({ page, go, user, logout }) {
           </div>
         </div>
 
-<<<<<<< HEAD
-=======
-        {/* Mobile Hamburger */}
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
         <button
           className={`nav-mobile-toggle ${menuOpen ? 'active' : ''}`}
           onClick={() => setMenuOpen(!menuOpen)}
@@ -215,10 +138,6 @@ export function Nav({ page, go, user, logout }) {
         </button>
       </div>
 
-<<<<<<< HEAD
-=======
-      {/* Mobile Navigation Panel */}
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
       <div
         id="mobile-navigation"
         className={`nav-mobile-panel ${menuOpen ? 'is-open' : ''}`}
@@ -253,10 +172,6 @@ export function Nav({ page, go, user, logout }) {
                 >
                   Log in
                 </button>
-<<<<<<< HEAD
-=======
-
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
                 <button
                   className="nav-mobile-auth-btn signup"
                   onClick={() => navigate('register')}
@@ -268,10 +183,6 @@ export function Nav({ page, go, user, logout }) {
           ) : (
             <div className="nav-mobile-user">
               <span>Hi, {firstName}</span>
-<<<<<<< HEAD
-=======
-
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
               <button
                 className="nav-mobile-auth-btn logout"
                 onClick={handleLogout}

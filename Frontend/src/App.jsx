@@ -22,10 +22,6 @@ export function App() {
   const [page, setPage] = useState('home');
   const [pick, setPick] = useState(null);
 
-<<<<<<< HEAD
-=======
-  // Read saved data from browser storage.
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
   const readSaved = (key, fallback) => {
     try {
       const value = localStorage.getItem(`hungryto:${key}`);
@@ -35,10 +31,6 @@ export function App() {
     }
   };
 
-<<<<<<< HEAD
-=======
-  // Main application states.
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
   const [bookings, setBookings] = useState(
     () => readSaved('bookings', [])
   );
@@ -49,11 +41,7 @@ export function App() {
 
   const [toast, setToast] = useState('');
   const [user, setUser] = useState(null);
-<<<<<<< HEAD
   const [users, setUsers] = useState(() => readSaved('users', []));
-=======
-  const [users, setUsers] = useState([]);
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
 
   const [notes, setNotes] = useState(
     () => readSaved('notifications', [])
@@ -67,7 +55,6 @@ export function App() {
     () => readSaved('favorites', [])
   );
 
-<<<<<<< HEAD
   useEffect(() => {
     localStorage.setItem('hungryto:bookings', JSON.stringify(bookings));
   }, [bookings]);
@@ -90,50 +77,10 @@ export function App() {
 
   useEffect(() => {
     localStorage.setItem('hungryto:favorites', JSON.stringify(favorites));
-=======
-  // Save application data automatically.
-  useEffect(() => {
-    localStorage.setItem(
-      'hungryto:bookings',
-      JSON.stringify(bookings)
-    );
-  }, [bookings]);
-
-  useEffect(() => {
-    localStorage.setItem(
-      'hungryto:availability',
-      JSON.stringify(avail)
-    );
-  }, [avail]);
-
-  useEffect(() => {
-    localStorage.setItem(
-      'hungryto:notifications',
-      JSON.stringify(notes)
-    );
-  }, [notes]);
-
-  useEffect(() => {
-    localStorage.setItem(
-      'hungryto:reviews',
-      JSON.stringify(reviews)
-    );
-  }, [reviews]);
-
-  useEffect(() => {
-    localStorage.setItem(
-      'hungryto:favorites',
-      JSON.stringify(favorites)
-    );
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
   }, [favorites]);
 
   const timer = useRef(null);
 
-<<<<<<< HEAD
-=======
-  // Show notification message.
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
   const notify = (message) => {
     setToast(message);
 
@@ -152,15 +99,10 @@ export function App() {
     }, 2600);
   };
 
-<<<<<<< HEAD
-=======
-  // Handle expired login session.
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
   useEffect(() => {
     const expired = () => {
       setUser(null);
       setPage('home');
-<<<<<<< HEAD
       notify('Your session has ended. Please log in again.');
     };
 
@@ -168,29 +110,12 @@ export function App() {
 
     return () => {
       window.removeEventListener('hungryto:session-expired', expired);
-=======
-
-      notify('Your session has ended. Please log in again.');
-    };
-
-    window.addEventListener(
-      'hungryto:session-expired',
-      expired
-    );
-
-    return () => {
-      window.removeEventListener(
-        'hungryto:session-expired',
-        expired
-      );
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
     };
   }, []);
 
   useMotion(page);
   useSite();
 
-<<<<<<< HEAD
   // Role-based dashboard destination
   const getDashboardRole = (loggedInUser) => {
     const role = String(
@@ -214,9 +139,6 @@ export function App() {
     return 'user';
   };
 
-=======
-  // Logout user.
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
   const logout = () => {
     if (AUTH_MODE === 'api') {
       apiSignOut();
@@ -228,27 +150,15 @@ export function App() {
     notify('You have been logged out');
   };
 
-<<<<<<< HEAD
-=======
-  // Navigate between pages.
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
   const go = (p, rid = null) => {
     if (p === page && rid === null) {
       window.scrollTo({
         top: 0,
         behavior: 'smooth',
       });
-<<<<<<< HEAD
       return;
     }
 
-=======
-
-      return;
-    }
-
-    // Navigation is instant. The new page fades in via CSS (main.fade).
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
     setPage(p);
 
     if (rid !== null) {
@@ -258,10 +168,6 @@ export function App() {
     window.scrollTo({ top: 0 });
   };
 
-<<<<<<< HEAD
-=======
-  // Add customer review.
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
   const addReview = (review) => {
     setReviews((items) => [
       {
@@ -274,22 +180,12 @@ export function App() {
     notify('Thanks for your review');
   };
 
-<<<<<<< HEAD
   const onAuth = (loggedInUser) => {
     setUser(loggedInUser);
 
     const role = getDashboardRole(loggedInUser);
 
     setPage('dash');
-=======
-  // Handle successful login or registration.
-  const onAuth = (loggedInUser) => {
-    setUser(loggedInUser);
-
-    // All three roles open their own dashboard.
-    setPage('dash');
-
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
     window.scrollTo({ top: 0 });
 
     notify(
@@ -309,26 +205,14 @@ export function App() {
 
       <main key={page} className="fade">
 
-<<<<<<< HEAD
-=======
-        {/* HOME */}
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
         {page === 'home' && (
           <Home go={go} />
         )}
 
-<<<<<<< HEAD
-=======
-        {/* MENU */}
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
         {page === 'menu' && (
           <Menu go={go} />
         )}
 
-<<<<<<< HEAD
-=======
-        {/* RESTAURANTS */}
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
         {page === 'restaurants' && (
           <Restaurants
             go={go}
@@ -338,10 +222,6 @@ export function App() {
           />
         )}
 
-<<<<<<< HEAD
-=======
-        {/* TABLE BOOKING */}
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
         {page === 'book' && (
           <Booking
             user={user}
@@ -354,10 +234,6 @@ export function App() {
           />
         )}
 
-<<<<<<< HEAD
-=======
-        {/* MY BOOKINGS */}
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
         {page === 'bookings' && (
           <Bookings
             user={user}
@@ -370,10 +246,6 @@ export function App() {
           />
         )}
 
-<<<<<<< HEAD
-=======
-        {/* ADMIN, RESTAURANT AND CUSTOMER DASHBOARD */}
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
         {page === 'dash' && (
           <Dashboard
             go={go}
@@ -390,18 +262,10 @@ export function App() {
           />
         )}
 
-<<<<<<< HEAD
-=======
-        {/* NOTIFICATIONS */}
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
         {page === 'alerts' && (
           <Alerts notes={notes} />
         )}
 
-<<<<<<< HEAD
-=======
-        {/* FAVOURITES */}
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
         {page === 'favorites' && (
           <CustomerArea
             mode="favorites"
@@ -412,10 +276,6 @@ export function App() {
           />
         )}
 
-<<<<<<< HEAD
-=======
-        {/* CUSTOMER PROFILE */}
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
         {page === 'profile' && (
           <CustomerArea
             mode="profile"
@@ -428,27 +288,16 @@ export function App() {
           />
         )}
 
-<<<<<<< HEAD
-=======
-        {/* RESTAURANT PARTNER */}
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
         {page === 'partner' && (
           <Partner
             go={go}
             notify={notify}
             onAuth={onAuth}
-<<<<<<< HEAD
             users={users}
             setUsers={setUsers}
           />
         )}
 
-=======
-          />
-        )}
-
-        {/* LOGIN AND REGISTER */}
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
         {(page === 'login' || page === 'register') && (
           <Auth
             key={page}
@@ -462,21 +311,12 @@ export function App() {
 
       </main>
 
-<<<<<<< HEAD
-=======
-      {/* Show the common footer on every page except Home.
-          Home already contains its own complete footer. */}
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
       {page !== 'home' && (
         <FooterMin go={go} />
       )}
 
       <Chat />
 
-<<<<<<< HEAD
-=======
-      {/* TOAST MESSAGE */}
->>>>>>> 2142fdaedf82b537b5e998d0e1d225a08eafcd1a
       <div className={'toast ' + (toast ? 'show' : '')}>
         {toast}
       </div>
