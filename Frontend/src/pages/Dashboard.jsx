@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { FOOD, RESTS, TABLES } from '../data/restaurants.js';
 import { LoginGate } from '../components/LoginGate.jsx';
 import { fmt } from '../utils/helpers.js';
+import { DashboardSidebar } from '../components/DashboardSidebar.jsx';
 
 // Dashboard tabs for all three HungryTo roles.
 const ADMIN_TABS = [
@@ -573,7 +574,7 @@ export function Dashboard({
   );
 
   return (
-    <section className="sec">
+    <section className={isAdmin ? 'sec admin-sec' : 'sec'}>
       <div className="wrap">
 
         <div className="eyebrow">
@@ -591,21 +592,28 @@ export function Dashboard({
           {title}
         </h2>
 
+        <div className={isAdmin ? 'admin-layout' : undefined}>
         {/* Role-specific dashboard navigation */}
-        <div
-          className="chips"
-          style={{ marginBottom: 26, gap: 8 }}
-        >
-          {tabs.map(([key, label]) => (
-            <button
-              key={key}
-              className={'chip ' + (tab === key ? 'on' : '')}
-              onClick={() => setTab(key)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        {isAdmin ? (
+          <DashboardSidebar tabs={tabs} tab={tab} onSelect={setTab} name={user.name} pending={pending.length} />
+        ) : (
+          <div
+            className="chips"
+            style={{ marginBottom: 26, gap: 8 }}
+          >
+            {tabs.map(([key, label]) => (
+              <button
+                key={key}
+                className={'chip ' + (tab === key ? 'on' : '')}
+                onClick={() => setTab(key)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div className="admin-main">
 
         {/* CUSTOMER DASHBOARD */}
         {isCustomer && tab === 'overview' && (
@@ -2042,6 +2050,9 @@ export function Dashboard({
           image storage and payment verification require the
           matching backend services.
         </p>
+
+        </div>
+        </div>
 
       </div>
     </section>
