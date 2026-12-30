@@ -19,6 +19,7 @@ import { Field } from '../components/Field.jsx';
 
 export function Auth({ start, go, users, setUsers, onAuth }) {
   const [mode, setMode] = useState(start);
+
   const [f, setF] = useState({
     name: '',
     email: '',
@@ -199,6 +200,7 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
       <div className="wrap">
         <div className="auth">
 
+          {/* LEFT IMAGE SECTION */}
           <div
             className="auth-side glass-dark"
             style={{
@@ -219,11 +221,13 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
               style={{ height: 56, width: 'auto' }}
             />
 
-            <h2 style={{
-              color: '#fff',
-              fontSize: 46,
-              marginTop: 32
-            }}>
+            <h2
+              style={{
+                color: '#fff',
+                fontSize: 46,
+                marginTop: 32
+              }}
+            >
               {mode === 'login'
                 ? 'Welcome back.'
                 : mode === 'forgot'
@@ -231,18 +235,22 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
                   : 'Join HungryTo.'}
             </h2>
 
-            <p style={{
-              color: '#b9b9b9',
-              marginTop: 16,
-              lineHeight: 1.7
-            }}>
+            <p
+              style={{
+                color: '#b9b9b9',
+                marginTop: 16,
+                lineHeight: 1.7
+              }}
+            >
               Log in to book tables, pre-order your favourite dishes,
               and manage your reservations.
             </p>
           </div>
 
+          {/* RIGHT AUTH FORM */}
           <div className="auth-form glass">
 
+            {/* LOGIN / REGISTER */}
             <div className="chips" style={{ marginBottom: 28 }}>
               <button
                 type="button"
@@ -261,11 +269,11 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
               </button>
             </div>
 
-            {mode !== 'forgot' && mode === 'login' && (
+            {/* CUSTOMER / ADMIN ONLY */}
+            {mode === 'login' && (
               <div className="chips" style={{ marginBottom: 20 }}>
                 {[
                   ['customer', 'Customer'],
-                  ['restaurant', 'Restaurant'],
                   ['admin', 'Admin']
                 ].map(([key, label]) => (
                   <button
@@ -280,6 +288,7 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
               </div>
             )}
 
+            {/* REGISTER MESSAGE */}
             {mode === 'register' && (
               <p className="muted" style={{ marginBottom: 16 }}>
                 Restaurant registration is available through Partner with us.
@@ -288,6 +297,7 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
 
             <form onSubmit={submit}>
 
+              {/* NAME */}
               {mode === 'register' && (
                 <Field
                   label="Full name"
@@ -299,6 +309,7 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
                 />
               )}
 
+              {/* EMAIL */}
               <Field
                 label="Email"
                 type="email"
@@ -309,6 +320,7 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
                 onChange={set('email')}
               />
 
+              {/* PHONE */}
               {mode === 'register' && (
                 <Field
                   label="Mobile number"
@@ -322,6 +334,7 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
                 />
               )}
 
+              {/* PASSWORD */}
               {mode !== 'forgot' && (
                 <Field
                   label="Password"
@@ -342,6 +355,7 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
                 />
               )}
 
+              {/* CONFIRM PASSWORD */}
               {mode === 'register' && (
                 <Field
                   label="Confirm password"
@@ -354,6 +368,7 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
                 />
               )}
 
+              {/* FORGOT PASSWORD */}
               {mode === 'login' && (
                 <div style={{ textAlign: 'right', marginBottom: 12 }}>
                   <button
@@ -366,26 +381,33 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
                 </div>
               )}
 
+              {/* ERROR */}
               {err && (
-                <p style={{
-                  color: '#c0392b',
-                  fontSize: 14,
-                  marginBottom: 10
-                }}>
+                <p
+                  style={{
+                    color: '#c0392b',
+                    fontSize: 14,
+                    marginBottom: 10
+                  }}
+                >
                   {err}
                 </p>
               )}
 
+              {/* SUCCESS */}
               {success && (
-                <p style={{
-                  color: '#237a43',
-                  fontSize: 14,
-                  marginBottom: 10
-                }}>
+                <p
+                  style={{
+                    color: '#237a43',
+                    fontSize: 14,
+                    marginBottom: 10
+                  }}
+                >
                   {success}
                 </p>
               )}
 
+              {/* SUBMIT BUTTON */}
               <button
                 type="submit"
                 className="btn btn-o"
@@ -412,6 +434,7 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
                       : 'Create account'}
               </button>
 
+              {/* BACK TO LOGIN */}
               {mode === 'forgot' && (
                 <button
                   type="button"
@@ -425,12 +448,16 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
 
             </form>
 
+            {/* ADMIN DEMO INFORMATION */}
             {mode === 'login' && role === 'admin' && (
-              <p className="muted" style={{
-                fontSize: 13,
-                marginTop: 18,
-                textAlign: 'center'
-              }}>
+              <p
+                className="muted"
+                style={{
+                  fontSize: 13,
+                  marginTop: 18,
+                  textAlign: 'center'
+                }}
+              >
                 Local demo admin: admin@hungryto.demo
               </p>
             )}
