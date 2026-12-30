@@ -1,4 +1,3 @@
-
 import { AUTH_MODE, apiSignOut } from './security/auth.js';
 import React, { useState, useRef, useEffect } from 'react';
 import { useMotion } from './utils/useMotion.jsx';
@@ -16,12 +15,17 @@ import { Partner } from './pages/Partner.jsx';
 import { Auth } from './pages/Auth.jsx';
 import { FooterMin } from './pages/FooterMin.jsx';
 import { Chat } from './components/Chat.jsx';
+import { CustomerDashboard, Payments, Help } from './pages/CustomerPages.jsx';
+import { CustomerNav } from './components/CustomerNav.jsx';
 import { CustomerArea } from './pages/CustomerArea.jsx';
 
+// ===== MAIN FILE: kaunsa page dikhana hai, yahan tay hota hai =====
 export function App() {
   const [page, setPage] = useState('home');
   const [pick, setPick] = useState(null);
+  const [mini, setMini] = useState(false);
 
+  // ===== BROWSER ME SAVED DATA padhna =====
   const readSaved = (key, fallback) => {
     try {
       const value = localStorage.getItem(`hungryto:${key}`);
@@ -31,30 +35,21 @@ export function App() {
     }
   };
 
-  const [bookings, setBookings] = useState(
-    () => readSaved('bookings', [])
-  );
+  const [bookings, setBookings] = useState(() => readSaved('bookings', []));
 
-  const [avail, setAvail] = useState(
-    () => readSaved('availability', {})
-  );
+  const [avail, setAvail] = useState(() => readSaved('availability', {}));
 
   const [toast, setToast] = useState('');
   const [user, setUser] = useState(null);
   const [users, setUsers] = useState(() => readSaved('users', []));
 
-  const [notes, setNotes] = useState(
-    () => readSaved('notifications', [])
-  );
+  const [notes, setNotes] = useState(() => readSaved('notifications', []));
 
-  const [reviews, setReviews] = useState(
-    () => readSaved('reviews', [])
-  );
+  const [reviews, setReviews] = useState(() => readSaved('reviews', []));
 
-  const [favorites, setFavorites] = useState(
-    () => readSaved('favorites', [])
-  );
+  const [favorites, setFavorites] = useState(() => readSaved('favorites', []));
 
+  // ===== DATA ko browser me save karna =====
   useEffect(() => {
     localStorage.setItem('hungryto:bookings', JSON.stringify(bookings));
   }, [bookings]);
@@ -81,16 +76,21 @@ export function App() {
 
   const timer = useRef(null);
 
+  // ===== NOTIFICATION banana =====
   const notify = (message) => {
     setToast(message);
 
-    setNotes((items) => [
-      {
-        t: message,
-        at: new Date().toLocaleTimeString('en-IN'),
-      },
-      ...items,
-    ].slice(0, 30));
+    setNotes((items) =>
+      [
+        {
+          t: message,
+          id: `${Date.now()}-${Math.random()}`,
+          read: false,
+          at: new Date().toLocaleString('en-IN'),
+        },
+        ...items,
+      ].slice(0, 30),
+    );
 
     clearTimeout(timer.current);
 
@@ -117,28 +117,24 @@ export function App() {
   useSite();
 
   // Role-based dashboard destination
+  // ===== ROLE: admin, restaurant ya user =====
   const getDashboardRole = (loggedInUser) => {
     const role = String(
-      loggedInUser?.role ||
-      loggedInUser?.account_type ||
-      ''
+      loggedInUser?.role || loggedInUser?.account_type || '',
     ).toLowerCase();
 
     if (role === 'admin' || loggedInUser?.is_staff) {
       return 'admin';
     }
 
-    if (
-      role === 'restaurant' ||
-      role === 'owner' ||
-      role === 'partner'
-    ) {
+    if (role === 'restaurant' || role === 'owner' || role === 'partner') {
       return 'restaurant';
     }
 
     return 'user';
   };
 
+  // ===== LOGOUT =====
   const logout = () => {
     if (AUTH_MODE === 'api') {
       apiSignOut();
@@ -150,6 +146,7 @@ export function App() {
     notify('You have been logged out');
   };
 
+  // ===== PAGE BADALNA =====
   const go = (p, rid = null) => {
     if (p === page && rid === null) {
       window.scrollTo({
@@ -168,6 +165,7 @@ export function App() {
     window.scrollTo({ top: 0 });
   };
 
+  // ===== REVIEW add karna =====
   const addReview = (review) => {
     setReviews((items) => [
       {
@@ -180,6 +178,7 @@ export function App() {
     notify('Thanks for your review');
   };
 
+  // ===== LOGIN ke baad =====
   const onAuth = (loggedInUser) => {
     setUser(loggedInUser);
 
@@ -188,138 +187,149 @@ export function App() {
     setPage('dash');
     window.scrollTo({ top: 0 });
 
-    notify(
-      'Welcome, ' +
-      (loggedInUser.name?.split(' ')[0] || 'User')
-    );
+    notify('Welcome, ' + (loggedInUser.name?.split(' ')[0] || 'User'));
   };
 
   return (
     <>
-      <Nav
-        page={page}
-        go={go}
-        user={user}
-        logout={logout}
-      />
-
-      <main key={page} className="fade">
-
-        {page === 'home' && (
-          <Home go={go} />
-        )}
-
-        {page === 'menu' && (
-          <Menu go={go} />
-        )}
-
-        {page === 'restaurants' && (
-          <Restaurants
+      <div
+        className={
+          user?.role === 'customer'
+            ? 'shell' + (mini ? ' mini' : '')
+            : undefined
+        }
+      >
+        {user?.role === 'customer' ? (
+          <CustomerNav
+            page={page}
             go={go}
-            reviews={reviews}
-            favorites={favorites}
-            setFavorites={setFavorites}
-          />
-        )}
-
-        {page === 'book' && (
-          <Booking
             user={user}
-            pick={pick}
-            go={go}
-            bookings={bookings}
-            setBookings={setBookings}
-            avail={avail}
-            notify={notify}
+            logout={logout}
+            mini={mini}
+            setMini={setMini}
+            unread={notes.filter((n) => !n.read).length}
           />
+        ) : (
+          <Nav page={page} go={go} user={user} logout={logout} />
         )}
 
-        {page === 'bookings' && (
-          <Bookings
-            user={user}
-            bookings={bookings}
-            setBookings={setBookings}
-            go={go}
-            notify={notify}
-            reviews={reviews}
-            addReview={addReview}
-          />
-        )}
+        {/* ===== PAGES ===== */}
+        <main key={page} className="fade">
+          {page === 'home' && <Home go={go} reviews={reviews} />}
 
-        {page === 'dash' && (
-          <Dashboard
-            go={go}
-            avail={avail}
-            setAvail={setAvail}
-            bookings={bookings}
-            setBookings={setBookings}
-            notify={notify}
-            reviews={reviews}
-            setReviews={setReviews}
-            user={user}
-            users={users}
-            setUsers={setUsers}
-          />
-        )}
+          {page === 'menu' && <Menu go={go} />}
 
-        {page === 'alerts' && (
-          <Alerts notes={notes} />
-        )}
+          {page === 'restaurants' && (
+            <Restaurants
+              go={go}
+              reviews={reviews}
+              favorites={favorites}
+              setFavorites={setFavorites}
+            />
+          )}
 
-        {page === 'favorites' && (
-          <CustomerArea
-            mode="favorites"
-            user={user}
-            favorites={favorites}
-            setFavorites={setFavorites}
-            go={go}
-          />
-        )}
+          {page === 'book' && (
+            <Booking
+              user={user}
+              pick={pick}
+              go={go}
+              bookings={bookings}
+              setBookings={setBookings}
+              avail={avail}
+              notify={notify}
+            />
+          )}
 
-        {page === 'profile' && (
-          <CustomerArea
-            mode="profile"
-            user={user}
-            setUser={setUser}
-            favorites={favorites}
-            setFavorites={setFavorites}
-            go={go}
-            notify={notify}
-          />
-        )}
+          {page === 'bookings' && (
+            <Bookings
+              user={user}
+              bookings={bookings}
+              setBookings={setBookings}
+              go={go}
+              notify={notify}
+              reviews={reviews}
+              addReview={addReview}
+            />
+          )}
 
-        {page === 'partner' && (
-          <Partner
-            go={go}
-            notify={notify}
-            onAuth={onAuth}
-            users={users}
-            setUsers={setUsers}
-          />
-        )}
+          {page === 'dash' && user?.role === 'customer' && (
+            <CustomerDashboard user={user} bookings={bookings} go={go} />
+          )}
+          {page === 'payments' && (
+            <Payments user={user} bookings={bookings} go={go} />
+          )}
+          {page === 'help' && <Help go={go} />}
 
-        {(page === 'login' || page === 'register') && (
-          <Auth
-            key={page}
-            start={page}
-            go={go}
-            users={users}
-            setUsers={setUsers}
-            onAuth={onAuth}
-          />
-        )}
+          {page === 'dash' && user?.role !== 'customer' && (
+            <Dashboard
+              go={go}
+              avail={avail}
+              setAvail={setAvail}
+              bookings={bookings}
+              setBookings={setBookings}
+              notify={notify}
+              reviews={reviews}
+              setReviews={setReviews}
+              user={user}
+              users={users}
+              setUsers={setUsers}
+            />
+          )}
 
-      </main>
+          {page === 'alerts' && <Alerts notes={notes} setNotes={setNotes} />}
 
-      {page !== 'home' && (
-        <FooterMin go={go} />
-      )}
+          {page === 'favorites' && (
+            <CustomerArea
+              mode="favorites"
+              user={user}
+              favorites={favorites}
+              setFavorites={setFavorites}
+              go={go}
+            />
+          )}
 
+          {page === 'profile' && (
+            <CustomerArea
+              mode="profile"
+              logout={logout}
+              user={user}
+              setUser={setUser}
+              favorites={favorites}
+              setFavorites={setFavorites}
+              go={go}
+              notify={notify}
+            />
+          )}
+
+          {page === 'partner' && (
+            <Partner
+              go={go}
+              notify={notify}
+              onAuth={onAuth}
+              users={users}
+              setUsers={setUsers}
+            />
+          )}
+
+          {(page === 'login' || page === 'register') && (
+            <Auth
+              key={page}
+              start={page}
+              go={go}
+              users={users}
+              setUsers={setUsers}
+              onAuth={onAuth}
+            />
+          )}
+        </main>
+
+        {page !== 'home' && <FooterMin go={go} />}
+      </div>
+
+      {/* ===== CHAT button aur chhota popup message ===== */}
       <Chat />
 
-      <div className={'toast ' + (toast ? 'show' : '')}>
-        {toast}
-      </div>
+      <div className={'toast ' + (toast ? 'show' : '')}>{toast}</div>
     </>
   );
 }
