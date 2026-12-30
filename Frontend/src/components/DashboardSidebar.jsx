@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import '../dashboards/Dashboard.css';
 
 const GROUPS = [
@@ -24,10 +25,45 @@ const ICONS = {
 
 export function DashboardSidebar({ tabs, tab, onSelect, name = 'Admin', pending = 0 }) {
   const [open, setOpen] = useState(false);
+  const [top, setTop] = useState(0);
   const labels = Object.fromEntries(tabs);
 
-  return (
-    <aside className="dash-side">
+  useEffect(() => {
+    const toggle = () => setOpen(value => !value);
+    const onKey = e => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('toggle-admin-sidebar', toggle);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('toggle-admin-sidebar', toggle);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, []);
+
+  // Sidebar ko navbar ke neeche rakhta hai aur content ko side me khiskata hai
+  useEffect(() => {
+    const place = () => {
+      const header = document.querySelector('header.nav');
+      setTop(header ? Math.max(0, header.getBoundingClientRect().bottom) : 0);
+    };
+    document.body.classList.toggle('side-open', open);
+    place();
+    window.addEventListener('scroll', place);
+    window.addEventListener('resize', place);
+    return () => {
+      document.body.classList.remove('side-open');
+      window.removeEventListener('scroll', place);
+      window.removeEventListener('resize', place);
+    };
+  }, [open]);
+
+  const select = key => {
+    onSelect(key);
+    // Sirf mobile par band hoga, taaki content dikh sake
+    if (window.innerWidth <= 860) setOpen(false);
+  };
+
+  return createPortal(
+    <aside className={'dash-side' + (open ? ' open' : '')} style={{ top }}>
       <div className="dash-user">
         <span className="dash-avatar" aria-hidden="true">
           {name.charAt(0).toUpperCase()}
@@ -36,21 +72,19 @@ export function DashboardSidebar({ tabs, tab, onSelect, name = 'Admin', pending 
           <b>{name}</b>
           <small>Administrator</small>
         </div>
+        <button
+          type="button"
+          className="dash-close"
+          aria-label="Close menu"
+          onClick={() => setOpen(false)}
+        >
+          ✕
+        </button>
       </div>
 
-      <button
-        type="button"
-        className="dash-toggle"
-        aria-expanded={open}
-        onClick={() => setOpen(!open)}
-      >
-        <span>{labels[tab]}</span>
-        <span aria-hidden="true">{open ? '✕' : '☰'}</span>
-      </button>
-
-      <nav className={'dash-menu' + (open ? ' open' : '')} aria-label="Admin menu">
+      <nav aria-label="Admin menu">
         {GROUPS.map(([heading, keys]) => (
-          <div className="dash-group" key={heading || 'top'}>
+          <div key={heading || 'top'}>
             {heading && <p className="dash-heading">{heading}</p>}
             {keys.map(key => (
               <button
@@ -58,10 +92,7 @@ export function DashboardSidebar({ tabs, tab, onSelect, name = 'Admin', pending 
                 key={key}
                 className={'dash-link' + (tab === key ? ' on' : '')}
                 aria-current={tab === key ? 'page' : undefined}
-                onClick={() => {
-                  onSelect(key);
-                  setOpen(false);
-                }}
+                onClick={() => select(key)}
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d={ICONS[key]} />
@@ -75,6 +106,7 @@ export function DashboardSidebar({ tabs, tab, onSelect, name = 'Admin', pending 
           </div>
         ))}
       </nav>
-    </aside>
+    </aside>,
+    document.body
   );
 }

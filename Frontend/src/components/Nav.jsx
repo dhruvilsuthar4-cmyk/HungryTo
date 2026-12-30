@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 
 export function Nav({ page, go, user, logout }) {
@@ -42,6 +41,15 @@ export function Nav({ page, go, user, logout }) {
     logout();
   };
 
+  const toggleSidebar = () => {
+    setMenuOpen(false);
+    if (page !== 'dash') go('dash');
+    setTimeout(
+      () => window.dispatchEvent(new Event('toggle-admin-sidebar')),
+      50
+    );
+  };
+
   const logoStyle = {
     display: 'block',
     width: '170px',
@@ -58,27 +66,40 @@ export function Nav({ page, go, user, logout }) {
     <header className="nav glass-dark">
       <div className="nav-in">
 
-        <button
-          className="logo"
-          onClick={() => navigate('home')}
-          aria-label="HungryTo Home"
-          style={{
-            background: 'transparent',
-            border: 'none',
-            borderRadius: 0,
-            padding: 0,
-            boxShadow: 'none',
-            display: 'flex',
-            alignItems: 'center',
-            cursor: 'pointer'
-          }}
-        >
-          <img
-            src="/hungryto-logo-white.webp"
-            alt="HungryTo"
-            style={logoStyle}
-          />
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          {user?.role === 'admin' && (
+            <button
+              type="button"
+              className="side-btn"
+              aria-label="Admin menu"
+              onClick={toggleSidebar}
+            >
+              ☰
+            </button>
+          )}
+
+          <button
+            className="logo"
+            onClick={() => navigate('home')}
+            aria-label="HungryTo Home"
+            style={{
+              background: 'transparent',
+              border: 'none',
+              borderRadius: 0,
+              padding: 0,
+              boxShadow: 'none',
+              display: 'flex',
+              alignItems: 'center',
+              cursor: 'pointer'
+            }}
+          >
+            <img
+              src="/hungryto-logo-white.webp"
+              alt="HungryTo"
+              style={logoStyle}
+            />
+          </button>
+        </div>
 
         <nav className="nav-links">
           {items.map(([key, label]) => (

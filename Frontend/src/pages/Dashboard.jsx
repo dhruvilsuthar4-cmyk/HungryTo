@@ -375,7 +375,7 @@ export function Dashboard({
       : REST_TABS;
 
   const title = isAdmin
-    ? 'Admin control centre'
+    ? 'HungryTo Admin Panel'
     : isCustomer
       ? `Welcome, ${user.name?.split(' ')[0] || 'Customer'}`
       : restaurant?.name || 'Restaurant dashboard';
