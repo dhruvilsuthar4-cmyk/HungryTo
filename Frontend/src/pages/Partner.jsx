@@ -1,180 +1,302 @@
+
 import React, { useState } from 'react';
-import { FOOD, RESTS } from '../data/restaurants.js';
+import './Partner.css';
 
-const initialRestaurants = () => RESTS.map((r) => ({ ...r, category: r.cat, status: 'Approved' }));
+const GOOGLE_FORM_URL = 'PASTE_YOUR_GOOGLE_FORM_LINK_HERE';
 
-export function Partner({ go, notify, onAuth, users = [], setUsers }) {
-  const [form, setForm] = useState({
-    owner: '', name: '', email: '', phone: '', password: '',
-    category: 'Gujarati Thali', area: '', address: '', blurb: '',
-    images: '', menu: ''
-  });
+export function Partner({ go }) {
+  const [restaurantId, setRestaurantId] = useState('');
   const [error, setError] = useState('');
-  const [uploadedPhotos, setUploadedPhotos] = useState([]);
 
-  const handlePhotoUpload = async (event) => {
-    const files = Array.from(event.target.files || []).slice(0, 3);
-    try {
-      const compressed = await Promise.all(files.map((file) => new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error('A photo could not be read.'));
-        reader.onload = () => {
-          const image = new Image();
-          image.onerror = () => reject(new Error('Please choose valid image files.'));
-          image.onload = () => {
-            const scale = Math.min(1, 1000 / Math.max(image.width, image.height));
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.max(1, Math.round(image.width * scale));
-            canvas.height = Math.max(1, Math.round(image.height * scale));
-            canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', 0.68));
-          };
-          image.src = reader.result;
-        };
-        reader.readAsDataURL(file);
-      })));
-      setUploadedPhotos(compressed);
-      setError('');
-    } catch (uploadError) {
-      setError(uploadError.message || 'Unable to process the selected photos.');
+  const handleLogin = (e) => {
+    e.preventDefault();
+
+    if (!restaurantId.trim()) {
+      setError('Please enter your Restaurant ID or mobile number.');
+      return;
     }
-  };
 
-  const update = (key) => (event) => {
-    setForm((old) => ({ ...old, [key]: event.target.value }));
     setError('');
+    go?.('login');
   };
 
-  const submit = (event) => {
-    event.preventDefault();
-    const email = form.email.trim().toLowerCase();
-    if (!form.owner.trim() || !form.name.trim() || !email || !form.phone.trim() ||
-        !form.password || !form.area.trim() || !form.address.trim()) {
-      setError('Please complete all required fields.');
-      return;
+  const steps = [
+    {
+      number: '01',
+      icon: '✎',
+      title: 'Share your restaurant details',
+      description: 'Tell us about your restaurant, location and speciality.'
+    },
+    {
+      number: '02',
+      icon: '▧',
+      title: 'Submit your menu and photos',
+      description: 'Showcase your food, menu and restaurant experience.'
+    },
+    {
+      number: '03',
+      icon: '✓',
+      title: 'Get verified and go live',
+      description: 'Complete verification and welcome your customers.'
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setError('Enter a valid email address.');
-      return;
-    }
-    if (!/^\d{10}$/.test(form.phone.trim())) {
-      setError('Enter a valid 10-digit mobile number.');
-      return;
-    }
-    if (form.password.length < 8) {
-      setError('Password must contain at least 8 characters.');
-      return;
-    }
-    if (users.some((u) => u.email?.toLowerCase() === email)) {
-      setError('An account with this email already exists. Please log in.');
-      return;
-    }
-
-    const id = Date.now();
-    const imageLinks = form.images.split(/\n|,/).map((x) => x.trim()).filter(Boolean);
-    const images = [...uploadedPhotos, ...imageLinks].slice(0, 6);
-    const menu = form.menu.split('\n').map((line, index) => {
-      const [name, price, category = 'Main course'] = line.split('|').map((x) => x.trim());
-      return name && Number(price) > 0
-        ? { id: `${id}-${index}`, name, price: Number(price), cat: category, veg: true }
-        : null;
-    }).filter(Boolean);
-
-    let saved = [];
-    try {
-      const raw = localStorage.getItem('hungryto:dashboard:restaurants');
-      saved = raw ? JSON.parse(raw) : initialRestaurants();
-    } catch {
-      saved = initialRestaurants();
-    }
-
-    const restaurant = {
-      id, name: form.name.trim(), cat: form.category, category: form.category,
-      area: form.area.trim(), address: form.address.trim(),
-      rating: 0, din: 90, emoji: '🍽️', blurb: form.blurb.trim(),
-      status: 'Pending', ownerEmail: email, ownerName: form.owner.trim(),
-      phone: form.phone.trim(), gallery: images, menu
-    };
-    localStorage.setItem(
-      'hungryto:dashboard:restaurants',
-      JSON.stringify([...saved.filter((r) => r.ownerEmail !== email), restaurant])
-    );
-    let savedMenu = [];
-    try {
-      const rawMenu = localStorage.getItem('hungryto:dashboard:menu-items');
-      savedMenu = rawMenu ? JSON.parse(rawMenu) : FOOD.map((item) => ({ ...item, active: true }));
-    } catch {
-      savedMenu = FOOD.map((item) => ({ ...item, active: true }));
-    }
-    localStorage.setItem(
-      'hungryto:dashboard:menu-items',
-      JSON.stringify([...savedMenu, ...menu.map((item) => ({ ...item, rid: id, active: true }))])
-    );
-
-    const account = {
-      name: form.owner.trim(), email, phone: form.phone.trim(),
-      password: form.password, role: 'restaurant', restaurantId: id
-    };
-    setUsers?.((old) => [...old, account]);
-    onAuth?.(account);
-    notify?.('Restaurant application submitted. Waiting for admin approval.');
-  };
+  ];
 
   return (
-    <section className="sec">
-      <div className="wrap" style={{ maxWidth: 900 }}>
-        <div className="eyebrow">HungryTo restaurant partner</div>
-        <h1 style={{ fontSize: 'clamp(36px, 6vw, 58px)', margin: '10px 0 12px' }}>
-          Register your restaurant.
-        </h1>
-        <p className="muted" style={{ lineHeight: 1.7, maxWidth: 700 }}>
-          Submit your restaurant details, photos and menu. Your restaurant will stay
-          hidden from customers until the HungryTo admin approves the application.
-        </p>
+    <main className="partner-page">
 
-        <form className="glass" onSubmit={submit} style={{ padding: 26, marginTop: 28, display: 'grid', gap: 16 }}>
-          <h3 style={{ margin: 0 }}>Owner details</h3>
-          <div className="grid2">
-            <label>Owner name *<input className="input" value={form.owner} onChange={update('owner')} required /></label>
-            <label>Restaurant name *<input className="input" value={form.name} onChange={update('name')} required /></label>
-            <label>Email *<input className="input" type="email" value={form.email} onChange={update('email')} required /></label>
-            <label>Mobile number *<input className="input" type="tel" maxLength={10} value={form.phone} onChange={update('phone')} required /></label>
-            <label>Password *<input className="input" type="password" minLength={8} value={form.password} onChange={update('password')} required /></label>
-            <label>Restaurant category *
-              <select className="input" value={form.category} onChange={update('category')}>
-                {['Gujarati Thali','Punjabi','Hyderabadi','Himachali Tandoor & Kebab','Maharashtrian Chaat','South Indian','Other'].map((x) => <option key={x}>{x}</option>)}
-              </select>
-            </label>
-            <label>Area / locality *<input className="input" value={form.area} onChange={update('area')} required /></label>
-            <label>Full address *<input className="input" value={form.address} onChange={update('address')} required /></label>
+      {/* PREMIUM HERO */}
+
+      <section className="partner-hero">
+
+        <div className="partner-hero-overlay" />
+
+        <div className="partner-hero-inner">
+
+          <div className="partner-hero-text">
+
+            <span className="partner-eyebrow">
+              <span className="eyebrow-line" />
+              HUNGRYTO BUSINESS PARTNERS
+            </span>
+
+            <h1>
+              Grow your restaurant.
+              <br />
+              <span>Reach more food lovers.</span>
+            </h1>
+
+            <div className="partner-hero-points">
+              <span>✓ Restaurant visibility</span>
+              <span>✓ Booking management</span>
+              <span>✓ Business growth</span>
+            </div>
+
           </div>
 
-          <label>About restaurant<textarea className="input" rows={3} value={form.blurb} onChange={update('blurb')} placeholder="Describe your restaurant and speciality..." /></label>
-          <label>Upload restaurant photos
-            <input className="input" type="file" accept="image/*" multiple onChange={handlePhotoUpload} />
-          </label>
-          {uploadedPhotos.length > 0 && (
-            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              {uploadedPhotos.map((photo, index) => (
-                <img key={index} src={photo} alt={`Restaurant preview ${index + 1}`} style={{ width: 92, height: 72, objectFit: 'cover', borderRadius: 9 }} />
-              ))}
-            </div>
-          )}
-          <label>Or add photo URLs<textarea className="input" rows={2} value={form.images} onChange={update('images')} placeholder="Paste image URLs, one per line" /></label>
-          <p className="muted" style={{ fontSize: 12, marginTop: -10 }}>Up to 3 uploaded photos are resized for this browser demo. Persistent cloud storage will need the backend.</p>
-          <label>Menu items<textarea className="input" rows={5} value={form.menu} onChange={update('menu')} placeholder={'One item per line: Dish name | Price | Category\nPaneer Tikka | 240 | Starter'} /></label>
-          <p className="muted" style={{ fontSize: 12, marginTop: -10 }}>Format: Dish name | Price | Category. Example: Paneer Tikka | 240 | Starter</p>
+          {/* LOGIN CARD */}
 
-          {error && <p role="alert" style={{ color: '#c0392b', margin: 0 }}>{error}</p>}
-          <button className="btn btn-o" type="submit" style={{ justifyContent: 'center' }}>Submit for admin approval →</button>
-          <p className="muted" style={{ fontSize: 12, margin: 0 }}>
-            Demo note: this application is saved in this browser only. Connect the backend before using real customer accounts or passwords.
-          </p>
-        </form>
-        <p style={{ marginTop: 20 }}>
-          Already registered? <button className="btn btn-g" type="button" onClick={() => go('login')}>Restaurant login</button>
-        </p>
-      </div>
-    </section>
+          <div className="partner-login-card">
+
+            <div className="login-card-top">
+              <span className="login-card-label">
+                PARTNER PORTAL
+              </span>
+            </div>
+
+            <h2>Login</h2>
+
+            <p className="login-description">
+              Access your restaurant dashboard
+              and manage your business.
+            </p>
+
+            <form onSubmit={handleLogin}>
+
+              <label htmlFor="restaurant-login">
+                Restaurant ID / Mobile number
+              </label>
+
+              <input
+                id="restaurant-login"
+                type="text"
+                placeholder="Enter your ID or mobile number"
+                value={restaurantId}
+                onChange={(e) => {
+                  setRestaurantId(e.target.value);
+                  setError('');
+                }}
+              />
+
+              {error && (
+                <p className="partner-error" role="alert">
+                  {error}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                className="partner-login-button"
+              >
+                Continue to Login
+                <span>→</span>
+              </button>
+
+            </form>
+
+            <div className="login-card-footer">
+              Secure access to your HungryTo partner account.
+            </div>
+
+          </div>
+
+        </div>
+
+        <div className="partner-hero-bottom">
+          <span>YOUR RESTAURANT</span>
+          <span className="hero-bottom-line" />
+          <span>YOUR GROWTH WITH HUNGRYTO</span>
+        </div>
+
+      </section>
+
+      {/* REGISTRATION INFORMATION */}
+
+      <section className="partner-content">
+
+        <div className="partner-columns">
+
+          {/* LEFT SIDE: THREE STEPS */}
+
+          <div className="partner-left">
+
+            <div className="section-overline">
+              THE PARTNERSHIP JOURNEY
+            </div>
+
+            <h2 className="partner-section-title">
+              Three simple steps.
+              <br />
+              <span>One great opportunity.</span>
+            </h2>
+
+            <div className="partner-title-underline" />
+
+            <p className="partner-section-description">
+              Getting your restaurant started with
+              HungryTo is simple. Follow these steps
+              to begin your partnership.
+            </p>
+
+            <div className="partner-steps">
+
+              {steps.map((step) => (
+                <div className="partner-step" key={step.number}>
+
+                  <div className="partner-step-icon">
+                    {step.icon}
+                  </div>
+
+                  <div className="partner-step-info">
+
+                    <span className="step-number">
+                      STEP {step.number}
+                    </span>
+
+                    <h3>{step.title}</h3>
+
+                    <p>{step.description}</p>
+
+                  </div>
+
+                  <span className="step-arrow">↗</span>
+
+                </div>
+              ))}
+
+            </div>
+
+            {/* REGISTER BUTTON BELOW STEP 03 */}
+
+            <div className="partner-left-register">
+
+              <div className="left-register-text">
+
+                <span>READY TO GET STARTED?</span>
+
+                <h3>
+                  Become a HungryTo Partner
+                </h3>
+
+                <p>
+                  Register your restaurant and take the
+                  first step towards growing your business.
+                </p>
+
+              </div>
+
+              <a
+                href={GOOGLE_FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="partner-left-register-button"
+              >
+                Register Your Restaurant
+                <span>→</span>
+              </a>
+
+            </div>
+
+          </div>
+
+          {/* RIGHT SIDE: DOCUMENTS AND REGISTRATION */}
+
+          <div className="partner-right">
+
+            <div className="section-overline">
+              GET READY TO PARTNER
+            </div>
+
+            <h2 className="partner-doc-title">
+              Everything you need
+              <br />
+              before applying.
+            </h2>
+
+            <p className="partner-doc-subtitle">
+              Keep these documents ready for a smooth
+              registration and verification process.
+            </p>
+
+            {/* REGISTER CARD */}
+
+            <div className="partner-register-card">
+
+              <div className="register-card-content">
+
+                <span className="register-overline">
+                  START YOUR JOURNEY
+                </span>
+
+                <h3>
+                  Let's grow
+                  <br />
+                  together.
+                </h3>
+
+                <p>
+                  New to HungryTo? Submit your restaurant
+                  details through our registration form.
+                  Our team will review your application.
+                </p>
+
+              </div>
+
+              <div className="register-image" />
+
+            </div>
+
+            {/* APPROVAL NOTE */}
+
+            <div className="partner-bottom-note">
+
+              <span className="note-icon">ⓘ</span>
+
+              <p>
+                Your restaurant will be visible to customers
+                after the HungryTo team completes the
+                verification and approval process.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
   );
 }
+
+export default Partner;

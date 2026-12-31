@@ -5,6 +5,16 @@ import { FOOD, RESTS } from '../data/restaurants.js';
 import { RestaurantCard } from '../components/RestaurantCard.jsx';
 import './Home.css';
 
+// ===== HUNGRYTO FOOD ADVERTISEMENT SLIDESHOW =====
+// Place these five image files inside public/images/.
+const heroAdImages = [
+  '/public/hero/Top view frame with delicious food and black background _ Premium Photo.jpg',
+  '/public/hero/AI generated Indian platter thali - Indian food set.jpg',
+  '/public/hero/North Indian food.jpg',
+  '/public/hero/Pasta.jpg',
+  '/public/hero/Paneer Fried Rice (No Onion No Garlic).jpg',
+];
+
 // ===== CUISINE CARDS =====
 const cuisines = [
   {
@@ -110,6 +120,16 @@ const cuisineCategory = {
 
 // ===== HOME LANDING PAGE =====
 export function Home({ go, reviews = [], user = null }) {
+  const [heroSlide, setHeroSlide] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setHeroSlide((previous) => (previous + 1) % heroAdImages.length);
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, []);
+
   const [restaurants] = useState(() => {
     try {
       const saved = localStorage.getItem('hungryto:dashboard:restaurants');
@@ -308,7 +328,18 @@ export function Home({ go, reviews = [], user = null }) {
     <main className="ht-home" ref={root}>
       {/* ===== HERO ===== */}
       <section className="ht-hero">
-        <div className="ht-hero-image" />
+        <div className="ht-hero-image" aria-label="HungryTo food advertisement slideshow">
+          {heroAdImages.map((image, index) => (
+            <img
+              key={image}
+              src={image}
+              alt=""
+              aria-hidden="true"
+              className={`ht-hero-slide ${heroSlide === index ? 'active' : ''}`}
+              fetchPriority={index === 0 ? 'high' : 'auto'}
+            />
+          ))}
+        </div>
         <div className="ht-hero-shade" />
 
         <div className="ht-container ht-hero-content">
