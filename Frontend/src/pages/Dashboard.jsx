@@ -5,6 +5,7 @@ import { FOOD, RESTS, TABLES } from '../data/restaurants.js';
 import { LoginGate } from '../components/LoginGate.jsx';
 import { fmt } from '../utils/helpers.js';
 import { DashboardSidebar } from '../components/DashboardSidebar.jsx';
+import { AdminSections } from '../dashboards/AdminSections.jsx';
 
 // Dashboard tabs for all three HungryTo roles.
 const ADMIN_TABS = [
@@ -595,7 +596,7 @@ export function Dashboard({
         <div className={isAdmin ? 'admin-layout' : undefined}>
         {/* Role-specific dashboard navigation */}
         {isAdmin ? (
-          <DashboardSidebar tabs={tabs} tab={tab} onSelect={setTab} name={user.name} pending={pending.length} />
+          <DashboardSidebar tabs={tabs} tab={tab} onSelect={setTab} />
         ) : (
           <div
             className="chips"
@@ -614,6 +615,17 @@ export function Dashboard({
         )}
 
         <div className="admin-main">
+
+        {isAdmin && !['settings', 'profile', 'support'].includes(tab) ? (
+          <AdminSections
+            {...{
+              tab, setTab, bookings, users, setUsers, restaurants, setRestaurants,
+              categories, setCategories, menuItems, reviews, setReviews,
+              notifications, sendNotice, updateBooking, updateRestaurant
+            }}
+          />
+        ) : (
+          <>
 
         {/* CUSTOMER DASHBOARD */}
         {isCustomer && tab === 'overview' && (
@@ -2039,6 +2051,9 @@ export function Dashboard({
               </Action>
             </div>
           </div>
+        )}
+
+          </>
         )}
 
         <p className="muted" style={{
