@@ -1,0 +1,415 @@
+
+/* =========================================
+   HUNGRYTO - RESTAURANT PAGE
+   SORT + FILTER RESPONSIVE DESIGN
+========================================= */
+
+.restaurants-page {
+  width: 100%;
+  overflow: visible;
+}
+
+.restaurant-search {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 900px;
+  min-height: 65px;
+  margin: 25px 0;
+  padding: 12px 22px;
+  background: #fff;
+  border: 1px solid #eee8e1;
+  border-radius: 8px;
+  box-shadow: 0 8px 25px rgba(0,0,0,.04);
+}
+
+.restaurant-search > span {
+  color: #f36b18;
+  font-size: 27px;
+}
+
+.restaurant-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #222;
+  font-size: 14px;
+}
+
+.restaurant-search-clear {
+  border: 0;
+  background: transparent;
+  color: #888;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+/* SORT AND FILTER BUTTONS */
+
+.restaurant-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin: 22px 0 30px;
+}
+
+.restaurant-control-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.restaurant-control-btn {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 70px;
+  padding: 13px 18px;
+  border: 1px solid #292929;
+  border-radius: 9px;
+  background: #171717;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.restaurant-control-btn:hover,
+.restaurant-control-btn.active {
+  border-color: #f36b18;
+  background: #222;
+  box-shadow: 0 5px 20px rgba(243,107,24,.12);
+}
+
+.restaurant-control-btn svg {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: #f36b18;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.restaurant-control-btn > span:first-of-type {
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.restaurant-control-btn small {
+  flex: 1;
+  min-width: 0;
+  color: #aaa;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.restaurant-control-btn .control-chevron {
+  color: #aaa;
+  font-size: 20px;
+}
+
+.restaurant-filter-count {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f36b18;
+  color: #fff;
+  font-size: 11px;
+}
+
+/* BLACK DROPDOWN PANELS */
+
+.restaurant-popover {
+  position: absolute;
+  z-index: 100;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 100%;
+  min-width: 280px;
+  max-height: 75vh;
+  overflow-y: auto;
+  padding: 22px;
+  border: 1px solid #333;
+  border-radius: 12px;
+  background: #171717;
+  color: #fff;
+  box-shadow: 0 18px 45px rgba(0,0,0,.3);
+  animation: restaurant-panel-in .2s ease;
+}
+
+@keyframes restaurant-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.restaurant-popover-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.restaurant-popover-title strong {
+  color: #fff;
+  font-size: 17px;
+}
+
+.restaurant-popover-title p {
+  margin-top: 5px;
+  color: #999;
+  font-size: 12px;
+}
+
+.restaurant-popover-title > button {
+  border: 0;
+  background: transparent;
+  color: #aaa;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+/* SORT OPTIONS */
+
+.restaurant-sort-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 4px;
+  border-bottom: 1px solid #303030;
+  color: #eee;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.restaurant-sort-option:hover {
+  color: #f36b18;
+}
+
+.restaurant-sort-option input {
+  width: 17px;
+  height: 17px;
+  accent-color: #f36b18;
+  cursor: pointer;
+}
+
+/* FILTER FIELDS */
+
+.restaurant-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 17px;
+}
+
+.restaurant-filter-field label {
+  color: #ddd;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.restaurant-filter-field input,
+.restaurant-filter-field select {
+  width: 100%;
+  height: 45px;
+  padding: 0 12px;
+  border: 1px solid #383838;
+  border-radius: 7px;
+  outline: none;
+  background: #252525;
+  color: #fff;
+  font-size: 13px;
+}
+
+.restaurant-filter-field select option {
+  background: #252525;
+  color: #fff;
+}
+
+.restaurant-filter-field input::placeholder {
+  color: #888;
+}
+
+.restaurant-filter-field input:focus,
+.restaurant-filter-field select:focus {
+  border-color: #f36b18;
+}
+
+/* ACTION BUTTONS */
+
+.restaurant-filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.restaurant-clear-btn {
+  min-height: 43px;
+  padding: 0 17px;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background: #292929;
+  color: #fff;
+  cursor: pointer;
+}
+
+.restaurant-clear-btn:hover {
+  border-color: #f36b18;
+}
+
+.restaurant-popover-done {
+  flex: 1;
+  min-height: 43px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 6px;
+  background: #f36b18;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.restaurant-popover-done:hover {
+  background: #dc570b;
+}
+
+/* RESULTS */
+
+.restaurant-results-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.restaurant-reset-link {
+  border: 0;
+  background: transparent;
+  color: #ed701e;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.restaurant-empty {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.restaurant-empty > div {
+  font-size: 45px;
+}
+
+.restaurant-empty h3 {
+  margin: 15px 0 8px;
+  font-size: 23px;
+}
+
+.restaurant-empty p {
+  margin-bottom: 20px;
+  color: #888;
+  font-size: 13px;
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+  .restaurant-controls {
+    gap: 10px;
+  }
+
+  .restaurant-control-btn {
+    min-height: 62px;
+    padding: 12px;
+    gap: 9px;
+  }
+
+  .restaurant-control-btn small {
+    display: none;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .restaurant-search {
+    min-height: 58px;
+    padding: 10px 14px;
+  }
+
+  .restaurant-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0 24px;
+  }
+
+  .restaurant-control-btn {
+    min-height: 56px;
+    justify-content: center;
+    padding: 9px 7px;
+    gap: 7px;
+  }
+
+  .restaurant-control-btn > span:first-of-type {
+    font-size: 13px;
+  }
+
+  .restaurant-control-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .restaurant-control-btn small,
+  .restaurant-control-btn .control-chevron {
+    display: none;
+  }
+
+  .restaurant-popover {
+    position: fixed;
+    top: auto;
+    right: 12px;
+    bottom: 15px;
+    left: 12px;
+    width: auto;
+    min-width: 0;
+    max-height: 80vh;
+    overflow-y: auto;
+    border-radius: 15px;
+    box-shadow:
+      0 0 0 100vh rgba(0,0,0,.65),
+      0 10px 35px rgba(0,0,0,.4);
+  }
+
+  .restaurant-results-bar {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 350px) {
+  .restaurant-control-btn {
+    gap: 5px;
+    padding: 8px 5px;
+  }
+
+  .restaurant-control-btn > span:first-of-type {
+    font-size: 12px;
+  }
+}

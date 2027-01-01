@@ -1,0 +1,453 @@
+
+/* =================================
+   MAIN PAGE LAYOUT
+================================= */
+
+.shell {
+  --side: 248px;
+  padding-left: var(--side);
+  transition: padding-left 0.35s cubic-bezier(.22, 1, .36, 1);
+}
+
+.shell.mini {
+  --side: 76px;
+}
+
+/* =================================
+   LEFT SIDEBAR
+================================= */
+
+.cn-side {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--side, 248px);
+  background: #000;
+  color: #cfcfcf;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  transition:
+    width 0.35s cubic-bezier(.22, 1, .36, 1),
+    transform 0.35s ease,
+    visibility 0.35s;
+}
+
+/* No sidebar logo */
+
+.cn-side nav {
+  overflow-y: auto;
+  padding: 18px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* =================================
+   SIDEBAR MENU ITEMS
+================================= */
+
+.cn-side nav button,
+.cn-drop button {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #ccc;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+  flex: none;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.cn-side nav button:hover {
+  background: #1c1c1c;
+  color: #fff;
+}
+
+.cn-side nav button:hover svg {
+  transform: translateX(3px);
+}
+
+.cn-side nav button.on {
+  background: var(--o, #ff7115);
+  color: #000;
+  font-weight: 600;
+}
+
+/* =================================
+   ICONS
+================================= */
+
+.cn-side svg,
+.cn-top svg,
+.cn-drop svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s ease;
+}
+
+/* =================================
+   COLLAPSED SIDEBAR
+================================= */
+
+.shell.mini .cn-side {
+  width: 76px;
+}
+
+.shell.mini .cn-side nav button {
+  justify-content: center;
+  padding: 0;
+}
+
+.shell.mini .cn-side nav span {
+  display: none;
+}
+
+/* =================================
+   TOP HEADER
+================================= */
+
+.cn-top {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 68px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 0 20px;
+  background: #fff;
+  border-bottom: 1px solid var(--line, #e8e8e8);
+
+  transition: background 0.25s ease;
+}
+
+.cn-top-spacer {
+  flex: 1;
+}
+
+/* =================================
+   BLACK HUNGRYTO LOGO
+================================= */
+
+.cn-top-logo {
+  height: 54px;
+  width: 150px;
+  padding: 3px 8px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.cn-top-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+  transition: transform 0.3s ease;
+}
+
+.cn-top-logo:hover img {
+  transform: scale(1.05);
+}
+
+/* =================================
+   HEADER BUTTONS
+================================= */
+
+.cn-icon {
+  width: 42px;
+  height: 42px;
+
+  display: grid;
+  place-items: center;
+
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #111;
+
+  cursor: pointer;
+  position: relative;
+
+  transition:
+    background 0.25s ease,
+    transform 0.2s ease;
+}
+
+.cn-icon:hover {
+  background: #f3f3f3;
+}
+
+.cn-icon:active {
+  transform: scale(0.94);
+}
+
+/* =================================
+   NOTIFICATIONS
+================================= */
+
+.cn-bell em {
+  position: absolute;
+  top: 3px;
+  right: 2px;
+
+  background: var(--o, #ff7115);
+  color: #000;
+
+  border-radius: 9px;
+  font: 700 10px/16px Inter, sans-serif;
+  min-width: 16px;
+  text-align: center;
+}
+
+.cn-bell:hover svg {
+  animation: cn-ring 0.6s ease;
+}
+
+/* =================================
+   PROFILE
+================================= */
+
+.cn-account {
+  position: relative;
+}
+
+.cn-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  border: none;
+  background: transparent;
+  color: #111;
+
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cn-user i {
+  width: 38px;
+  height: 38px;
+
+  border-radius: 50%;
+  background: #000;
+  color: #fff;
+
+  display: grid;
+  place-items: center;
+
+  font-style: normal;
+}
+
+/* =================================
+   PROFILE DROPDOWN
+================================= */
+
+.cn-drop {
+  position: absolute;
+  right: 0;
+  top: 50px;
+  width: 220px;
+
+  padding: 8px;
+  background: #fff;
+
+  border: 1px solid var(--line, #e8e8e8);
+  border-radius: 14px;
+
+  box-shadow: 0 16px 40px #0002;
+
+  display: flex;
+  flex-direction: column;
+
+  transform-origin: top right;
+  animation: cn-pop 0.22s ease;
+}
+
+.cn-drop button {
+  color: #222;
+}
+
+.cn-drop button:hover {
+  background: #f3f3f3;
+}
+
+.cn-drop button.on {
+  color: var(--o, #ff7115);
+}
+
+/* =================================
+   MOBILE OVERLAY
+================================= */
+
+.cn-scrim {
+  position: fixed;
+  inset: 0;
+  background: #0008;
+  z-index: 110;
+  animation: cn-fade 0.25s ease;
+}
+
+/* =================================
+   CARD HOVER
+================================= */
+
+.shell .cu-card {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.shell button.cu-card:hover,
+.shell .cu-grid .cu-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px #0001;
+}
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes cn-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes cn-ring {
+  25% {
+    transform: rotate(14deg);
+  }
+
+  60% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes cn-in {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes cn-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* =================================
+   TABLET AND MOBILE
+================================= */
+
+@media (max-width: 1024px) {
+  .shell,
+  .shell.mini {
+    padding-left: 0;
+  }
+
+  .cn-side,
+  .shell.mini .cn-side {
+    width: min(280px, 84vw);
+    transform: translateX(-100%);
+    visibility: hidden;
+  }
+
+  .cn-side.open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .cn-side.open nav button {
+    animation: cn-in 0.3s ease backwards;
+    animation-delay: calc(var(--i) * 30ms);
+  }
+
+  .cn-side.open nav button {
+    justify-content: flex-start;
+    padding: 0 14px;
+  }
+}
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 480px) {
+  .cn-top {
+    height: 60px;
+    padding: 0 8px;
+    gap: 4px;
+  }
+
+  .cn-top-logo {
+    width: 110px;
+    height: 44px;
+  }
+
+  .cn-user span {
+    display: none;
+  }
+
+  .cn-icon {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .shell,
+  .shell *,
+  .cn-side,
+  .cn-top,
+  .cn-top * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

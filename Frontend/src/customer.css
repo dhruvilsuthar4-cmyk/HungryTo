@@ -1,0 +1,74 @@
+/* ===== 1. HEADINGS (page ke title) ===== */
+.cu h2 {
+  font-size: clamp(34px, 5vw, 52px);   /* bada title: mobile par chhota */
+  margin-bottom: 12px;
+}
+.cu h3 {
+  font-size: 28px;                     /* chhota title, jaise "Recent bookings" */
+  margin: 28px 0 12px;
+}
+
+/* ===== 2. GRID (cards ki line) ===== */
+.cu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); /* 260px = card ki kam se kam chaudai */
+  gap: 16px;                           /* cards ke beech ki jagah */
+  margin: 24px 0;
+}
+
+/* ===== 3. CARD (safed box) ===== */
+.cu-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;                 /* gol kone */
+  padding: 18px;                       /* andar ki jagah */
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;             /* lamba text box se bahar na jaye */
+}
+.cu-grid .cu-card {
+  margin: 0;
+}
+.cu-grid b {
+  display: block;
+  font-size: 28px;                     /* dashboard ke bade number */
+  margin-top: 6px;
+}
+
+/* ===== 4. ROW (left me detail, right me status) ===== */
+.cu-row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ===== 5. BUTTONS KI LINE ===== */
+.cu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+/* ===== 6. STATUS TAG (kala gol label) ===== */
+.cu-tag {
+  display: inline-block;
+  background: #0b0b0b;
+  color: #fff;
+  border-radius: 99px;
+  padding: 3px 10px;
+  font-size: 12px;
+}
+
+/* ===== 7. NOTE (orange line wala message) ===== */
+.cu-note {
+  border-left: 3px solid var(--o);
+  padding: 8px 14px;
+  margin: 16px 0;
+}
+
+/* ===== 8. HELP PAGE KE SAWAAL ===== */
+.cu summary {
+  cursor: pointer;
+  font-weight: 600;
+}

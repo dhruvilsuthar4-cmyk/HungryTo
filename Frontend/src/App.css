@@ -1,0 +1,140 @@
+
+/* =================================
+   HUNGRYTO OPENING LOADER
+================================= */
+
+.hungryto-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  animation: hungryLoaderFade 0.35s ease both;
+}
+
+.loader-light {
+  background: #ffffff;
+}
+
+.loader-dark {
+  background: #171717;
+}
+
+.loader-content {
+  width: min(82%, 480px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 27px;
+}
+
+.loader-logo {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  object-fit: contain;
+  animation: hungryLogoZoom 1.2s ease both;
+}
+
+/* LOADING BAR */
+
+.loader-track {
+  width: 48%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(128, 128, 128, 0.22);
+}
+
+.loader-progress {
+  width: 0%;
+  height: 100%;
+  border-radius: 20px;
+  background: #f58220;
+  animation: hungryProgress 1.8s ease-in-out forwards;
+}
+
+.loader-message {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.3px;
+  text-align: center;
+  color: #999999;
+}
+
+/* ANIMATIONS */
+
+@keyframes hungryLogoZoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+
+  65% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hungryProgress {
+  0% {
+    width: 0%;
+  }
+
+  100% {
+    width: 100%;
+  }
+}
+
+@keyframes hungryLoaderFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .loader-content {
+    width: 86%;
+    gap: 22px;
+  }
+
+  .loader-logo {
+    max-width: 330px;
+  }
+
+  .loader-track {
+    width: 55%;
+  }
+
+  .loader-message {
+    font-size: 10px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-logo,
+  .loader-progress,
+  .hungryto-loader {
+    animation-duration: 0.01ms;
+  }
+}

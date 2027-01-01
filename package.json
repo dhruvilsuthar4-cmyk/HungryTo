@@ -1,0 +1,13 @@
+{
+  "name": "hungryto-ui-workspace",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "npm --prefix Frontend run dev",
+    "build": "npm --prefix Frontend run build",
+    "preview": "npm --prefix Frontend run preview",
+    "test": "npm --prefix Frontend test",
+    "test:e2e": "npm --prefix Frontend run test:e2e",
+    "install:frontend": "npm --prefix Frontend install"
+  }
+}
