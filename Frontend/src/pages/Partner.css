@@ -23,10 +23,18 @@
   align-items: center;
   overflow: hidden;
 
-  background-image:
-    url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2200&q=90');
+  background-color: #171717;
 
-  background-position: center;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(8, 8, 8, .78) 0%,
+      rgba(8, 8, 8, .55) 50%,
+      rgba(8, 8, 8, .30) 100%
+    ),
+    url('/bfac3a2a3a37e08b436675283001e2df.jpg');
+
+  background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
 
@@ -36,20 +44,17 @@
 .partner-hero-overlay {
   position: absolute;
   inset: 0;
-
-  background:
-    linear-gradient(
-      90deg,
-      rgba(8, 8, 8, .91) 0%,
-      rgba(8, 8, 8, .76) 48%,
-      rgba(8, 8, 8, .25) 100%
-    );
+  background: linear-gradient(
+    90deg,
+    rgba(8, 8, 8, .91) 0%,
+    rgba(8, 8, 8, .76) 48%,
+    rgba(8, 8, 8, .25) 100%
+  );
 }
 
 .partner-hero-inner {
   position: relative;
   z-index: 1;
-
   width: 100%;
   max-width: 1250px;
   margin: auto;
@@ -71,7 +76,6 @@
   display: flex;
   align-items: center;
   gap: 12px;
-
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 2px;
@@ -119,7 +123,6 @@
   padding: 34px;
   border-radius: 16px;
   color: #181818;
-
   box-shadow: 0 20px 65px rgba(0, 0, 0, .2);
 }
 
@@ -181,21 +184,17 @@
   width: 100%;
   height: 52px;
   margin-top: 18px;
-
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 12px;
-
   border: none;
   border-radius: 8px;
   background: #f36b0b;
   color: #fff;
-
   font-size: 13px;
   font-weight: 800;
   cursor: pointer;
-
   transition: background .2s, transform .2s;
 }
 
@@ -228,15 +227,12 @@
   bottom: 0;
   left: 7%;
   right: 7%;
-
   height: 39px;
   display: flex;
   align-items: center;
   gap: 15px;
-
   border-top: 1px solid rgba(255,255,255,.25);
   color: rgba(255,255,255,.65);
-
   font-size: 9px;
   letter-spacing: 1.6px;
   font-weight: 700;
@@ -316,19 +312,15 @@
 
 .partner-step {
   position: relative;
-
   display: grid;
   grid-template-columns: 65px 1fr 20px;
   align-items: center;
   gap: 18px;
-
   min-height: 105px;
   padding: 16px;
-
   border: 1px solid #eeeae5;
   border-radius: 11px;
   background: #fff;
-
   transition: border-color .2s, transform .2s, box-shadow .2s;
 }
 
@@ -341,13 +333,10 @@
 .partner-step-icon {
   width: 62px;
   height: 62px;
-
   display: grid;
   place-items: center;
-
   background: #fff1e8;
   border-radius: 10px;
-
   color: #e96912;
   font-size: 29px;
 }
@@ -385,16 +374,14 @@
   font-size: 17px;
 }
 
-/* REGISTER BUTTON BELOW STEPS */
+/* REGISTER BUTTON */
 
 .partner-left-register {
   margin-top: 28px;
   padding: 25px;
-
   background: #fff7f0;
   border: 1px solid #ffe1cb;
   border-radius: 16px;
-
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -427,18 +414,14 @@
   align-items: center;
   justify-content: center;
   gap: 15px;
-
   width: fit-content;
   padding: 15px 25px;
-
   background: #ff6b00;
   color: #fff;
-
   border-radius: 30px;
   text-decoration: none;
   font-size: 13px;
   font-weight: 800;
-
   transition: all .25s ease;
 }
 
@@ -476,11 +459,9 @@
   grid-template-columns: 1fr 145px;
   align-items: center;
   gap: 12px;
-
   margin-top: 30px;
   min-height: 235px;
   padding: 23px;
-
   background: #fbefe6;
   border: 1px solid #f4e2d5;
   border-radius: 13px;
@@ -517,12 +498,6 @@
   margin: 0 0 18px;
 }
 
-.register-image {
-  width: 145px;
-  height: 155px;
-  border-radius: 50%;
-  background: #ead8c9;
-}
 
 .partner-bottom-note {
   display: flex;
@@ -546,7 +521,6 @@
 /* TABLET */
 
 @media (max-width: 900px) {
-
   .partner-hero-inner {
     grid-template-columns: 1fr 350px;
     gap: 35px;
@@ -573,13 +547,11 @@
     width: 100px;
     height: 115px;
   }
-
 }
 
 /* MOBILE */
 
 @media (max-width: 650px) {
-
   .partner-hero {
     min-height: auto;
     padding: 55px 20px 65px;
@@ -650,7 +622,6 @@
 
   .partner-left-register-button {
     width: 100%;
-    box-sizing: border-box;
   }
 
   .partner-register-card {
@@ -670,13 +641,11 @@
   .partner-register-card p {
     font-size: 10px;
   }
-
 }
 
 /* SMALL MOBILE */
 
 @media (max-width: 380px) {
-
   .partner-hero-text h1 {
     font-size: 33px;
   }
@@ -685,8 +654,21 @@
     grid-template-columns: 1fr;
   }
 
+  .partner-hero {
+  position: relative;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: #171717;
+  background-image: url('/bfac3a2a3a37e08b436675283001e2df.jpg');
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  padding: 65px 7% 75px;
+}
   .register-image {
     display: none;
   }
-
 }

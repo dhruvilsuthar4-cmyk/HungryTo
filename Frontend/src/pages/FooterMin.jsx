@@ -15,8 +15,9 @@ export function FooterMin({ go }) {
 
   const link = (label, key) => (
     <button
-      key={label}
-      onClick={() => go(key)}
+      key={key}
+      type="button"
+      onClick={() => go?.(key)}
       style={linkStyle}
     >
       {label}
@@ -29,11 +30,16 @@ export function FooterMin({ go }) {
 
         <div className="foot-grid hungryto-footer-grid">
 
+          {/* FOOTER BRAND */}
+
           <div className="footer-brand">
             <img
-              src="/hungryto-logo-white.webp"
+              src="./Logo on black.png"
               alt="HungryTo"
               className="footer-logo"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
             />
 
             <p>
@@ -46,6 +52,8 @@ export function FooterMin({ go }) {
             </span>
           </div>
 
+          {/* EXPLORE */}
+
           <div className="footer-links">
             <h4>Explore</h4>
             <div>
@@ -56,6 +64,8 @@ export function FooterMin({ go }) {
             </div>
           </div>
 
+          {/* ACCOUNT */}
+
           <div className="footer-links">
             <h4>Account</h4>
             <div>
@@ -65,15 +75,19 @@ export function FooterMin({ go }) {
             </div>
           </div>
 
+          {/* PARTNER */}
+
           <div className="footer-links">
             <h4>Partner</h4>
             <div>
-              {link('Restaurant Partner', 'partner')}
+              {link('Partner with us', 'partner')}
               {link('Log In', 'login')}
             </div>
           </div>
 
         </div>
+
+        {/* FOOTER BOTTOM */}
 
         <div className="foot-bottom">
           <span>© 2026 HungryTo. All rights reserved.</span>
@@ -84,3 +98,5 @@ export function FooterMin({ go }) {
     </footer>
   );
 }
+
+export default FooterMin;

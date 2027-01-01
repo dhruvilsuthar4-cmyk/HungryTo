@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import './Partner.css';
 
-const GOOGLE_FORM_URL = 'PASTE_YOUR_GOOGLE_FORM_LINK_HERE';
+const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScjxiEh7m0xJCykiLDJS5nMm0Zr7vV8fkMAZg7C4tpe2F-LwA/viewform';
 
 export function Partner({ go }) {
   const [restaurantId, setRestaurantId] = useState('');

@@ -6,13 +6,12 @@ import { RestaurantCard } from '../components/RestaurantCard.jsx';
 import './Home.css';
 
 // ===== HUNGRYTO FOOD ADVERTISEMENT SLIDESHOW =====
-// Place these five image files inside public/images/.
 const heroAdImages = [
-  '/public/hero/Top view frame with delicious food and black background _ Premium Photo.jpg',
-  '/public/hero/AI generated Indian platter thali - Indian food set.jpg',
-  '/public/hero/North Indian food.jpg',
-  '/public/hero/Pasta.jpg',
-  '/public/hero/Paneer Fried Rice (No Onion No Garlic).jpg',
+  '/hero/Top view frame with delicious food and black background _ Premium Photo.jpg',
+  '/hero/AI generated Indian platter thali - Indian food set.jpg',
+  '/hero/North Indian food.jpg',
+  '/hero/Pasta.jpg',
+  '/hero/Paneer Fried Rice (No Onion No Garlic).jpg',
 ];
 
 // ===== CUISINE CARDS =====
@@ -20,32 +19,32 @@ const cuisines = [
   {
     name: 'Gujarati Thali',
     subtitle: 'Thali, undhiyu, sweet kadhi',
-    image: './images/Guj.jpeg',
+    image: '/images/Guj.jpeg',
   },
   {
     name: 'Punjabi',
     subtitle: 'Dal makhani and tandoori bread',
-    image: './images/pun.jpeg',
+    image: '/images/pun.jpeg',
   },
   {
     name: 'South Indian',
     subtitle: 'Dosa, idli, filter coffee',
-    image: './images/SI.jpeg',
+    image: '/images/SI.jpeg',
   },
   {
     name: 'Maharashtrian Chaat',
     subtitle: 'Pani puri, dahi puri and vada pav',
-    image: './images/Mh.jpeg',
+    image: '/images/Mh.jpeg',
   },
   {
     name: 'Hyderabadi',
     subtitle: 'Slow-cooked dum biryani',
-    image: './images/Hyd.jpeg',
+    image: '/images/Hyd.jpeg',
   },
   {
     name: 'Himachali',
     subtitle: 'Smoky tandoor flavours and kebabs',
-    image: './images/HP.jpeg',
+    image: '/images/HP.jpeg',
   },
 ];
 
@@ -122,6 +121,7 @@ const cuisineCategory = {
 export function Home({ go, reviews = [], user = null }) {
   const [heroSlide, setHeroSlide] = useState(0);
 
+  // ===== HERO SLIDESHOW =====
   useEffect(() => {
     const interval = setInterval(() => {
       setHeroSlide((previous) => (previous + 1) % heroAdImages.length);
@@ -130,6 +130,7 @@ export function Home({ go, reviews = [], user = null }) {
     return () => clearInterval(interval);
   }, []);
 
+  // ===== RESTAURANT DATA =====
   const [restaurants] = useState(() => {
     try {
       const saved = localStorage.getItem('hungryto:dashboard:restaurants');
@@ -142,12 +143,13 @@ export function Home({ go, reviews = [], user = null }) {
         }
       }
     } catch {
-      // Use the built-in restaurant catalogue if saved data is unavailable.
+      // Use built-in restaurant catalogue.
     }
 
     return RESTS;
   });
 
+  // ===== FILTER STATES =====
   const [search, setSearch] = useState('');
   const [activeCuisine, setActiveCuisine] = useState('All');
   const [sortBy, setSortBy] = useState('recommended');
@@ -160,7 +162,6 @@ export function Home({ go, reviews = [], user = null }) {
 
   const root = useRef(null);
 
-  // Only a logged-in customer can see dishes and reviews.
   const showCustomerSections = user?.role === 'customer';
 
   // ===== SCROLL REVEAL ANIMATION =====
@@ -326,20 +327,95 @@ export function Home({ go, reviews = [], user = null }) {
 
   return (
     <main className="ht-home" ref={root}>
+
+      {/* ===== HUNGRYTO HEADER ===== */}
+      <header className="ht-header">
+        <div className="ht-container ht-header-inner">
+
+          {/* LOGO */}
+          <button
+            type="button"
+            className="ht-header-logo"
+            onClick={() => go('home')}
+            aria-label="HungryTo Home"
+          >
+            <img
+              className="ht-logo-dark"
+              src="./Logo on black.png"
+              alt="HungryTo"
+            />
+
+            <img
+              className="ht-logo-light"
+              src="./Logo on white.png"
+              alt="HungryTo"
+            />
+          </button>
+
+          {/* NAVIGATION */}
+          <nav className="ht-header-nav" aria-label="Main navigation">
+            <button
+              type="button"
+              className="active"
+              onClick={() => go('home')}
+            >
+              Home
+            </button>
+
+            <button
+              type="button"
+              onClick={() => go('restaurants')}
+            >
+              Restaurants
+            </button>
+
+            <button
+              type="button"
+              onClick={() => go('menu')}
+            >
+              Menu
+            </button>
+
+            <button
+              type="button"
+              onClick={() => go('book')}
+            >
+              Book a Table
+            </button>
+          </nav>
+
+          {/* RESERVE BUTTON */}
+          <button
+            type="button"
+            className="ht-btn ht-btn-orange ht-header-book"
+            onClick={() => go('book')}
+          >
+            Reserve a Table <span>→</span>
+          </button>
+
+        </div>
+      </header>
+
       {/* ===== HERO ===== */}
       <section className="ht-hero">
-        <div className="ht-hero-image" aria-label="HungryTo food advertisement slideshow">
+        <div
+          className="ht-hero-image"
+          aria-label="HungryTo food advertisement slideshow"
+        >
           {heroAdImages.map((image, index) => (
             <img
               key={image}
               src={image}
               alt=""
               aria-hidden="true"
-              className={`ht-hero-slide ${heroSlide === index ? 'active' : ''}`}
+              className={`ht-hero-slide ${
+                heroSlide === index ? 'active' : ''
+              }`}
               fetchPriority={index === 0 ? 'high' : 'auto'}
             />
           ))}
         </div>
+
         <div className="ht-hero-shade" />
 
         <div className="ht-container ht-hero-content">
@@ -392,6 +468,85 @@ export function Home({ go, reviews = [], user = null }) {
         </div>
       </section>
 
+      {/* ===== MOOD CATEGORIES ===== */}
+      <section className="ht-mood-section" aria-labelledby="ht-mood-title">
+        <div className="ht-container">
+          <div className="ht-mood-heading">
+            <div>
+              <span className="ht-eyebrow">Find your vibe</span>
+              <h2 id="ht-mood-title">What's your mood today?</h2>
+            </div>
+            <button
+              type="button"
+              className="ht-mood-see-all"
+              onClick={() => go('restaurants')}
+            >
+              Explore all <span aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div className="ht-mood-grid">
+            {[
+              {
+                name: 'Near Me',
+                image: './small div/near-me.jpg',
+                description: 'Places around you',
+              },
+              {
+                name: 'Family Dining',
+                image: './small div/family-dining.jpg',
+                description: 'Good times together',
+              },
+              {
+                name: 'Top Buffets',
+                image: './small div/top-buffets.jpg',
+                description: 'A little of everything',
+              },
+              {
+                name: 'Indian Food',
+                image: './small div/indian-food.jpg',
+                description: 'Desi favourites',
+              },
+              {
+                name: 'Top Cafés',
+                image: './small div/top-cafes.jpg',
+                description: 'Coffee and more',
+              },
+              {
+                name: 'Rooftop Places',
+                image: './small div/rooftop-places.jpg',
+                description: 'Dine with a view',
+              },
+              {
+                name: 'Quick Bites',
+                image: './small div/quick-bites.jpg',
+                description: 'Something delicious',
+              },
+            ].map((item) => (
+              <button
+                type="button"
+                className="ht-mood-card"
+                key={item.name}
+                onClick={() => go('restaurants')}
+                aria-label={`Explore ${item.name} restaurants`}
+              >
+                <span className="ht-mood-icon">
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+                <span className="ht-mood-name">{item.name}</span>
+                <span className="ht-mood-description">{item.description}</span>
+                <span className="ht-mood-arrow" aria-hidden="true">↗</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ===== RESTAURANTS ===== */}
       <section className="ht-section ht-discover" id="restaurants">
         <div className="ht-container">
@@ -439,12 +594,16 @@ export function Home({ go, reviews = [], user = null }) {
                 aria-label="Search restaurants"
               />
 
-              <button type="button" onClick={() => go('restaurants')}>
+              <button
+                type="button"
+                onClick={() => go('restaurants')}
+              >
                 Search
               </button>
             </div>
 
             <div className="ht-landing-controls">
+
               {/* ===== SORT ===== */}
               <div className="ht-landing-control-wrap">
                 <button
@@ -552,7 +711,9 @@ export function Home({ go, reviews = [], user = null }) {
 
                       <input
                         value={locationFilter}
-                        onChange={(e) => setLocationFilter(e.target.value)}
+                        onChange={(e) =>
+                          setLocationFilter(e.target.value)
+                        }
                         placeholder="e.g. Sector 21"
                       />
                     </label>
@@ -562,18 +723,22 @@ export function Home({ go, reviews = [], user = null }) {
 
                       <select
                         value={activeCuisine}
-                        onChange={(e) => setActiveCuisine(e.target.value)}
+                        onChange={(e) =>
+                          setActiveCuisine(e.target.value)
+                        }
                       >
                         <option value="All">All cuisines</option>
                         <option value="Punjabi">Punjabi</option>
-                        <option value="Gujarati Thali">Gujarati Thali</option>
-                        <option value="South Indian">South Indian</option>
+                        <option value="Gujarati Thali">
+                          Gujarati Thali
+                        </option>
+                        <option value="South Indian">
+                          South Indian
+                        </option>
                         <option value="Hyderabadi">Hyderabadi</option>
-
                         <option value="Maharashtrian Chaat">
                           Maharashtrian Chaat
                         </option>
-
                         <option value="Himachali Tandoor & Kebab">
                           Himachali Tandoor &amp; Kebab
                         </option>
@@ -585,10 +750,14 @@ export function Home({ go, reviews = [], user = null }) {
 
                       <select
                         value={priceFilter}
-                        onChange={(e) => setPriceFilter(e.target.value)}
+                        onChange={(e) =>
+                          setPriceFilter(e.target.value)
+                        }
                       >
                         <option value="all">Any price</option>
-                        <option value="budget">Budget · up to ₹500</option>
+                        <option value="budget">
+                          Budget · up to ₹500
+                        </option>
                         <option value="mid">₹501–₹1,000</option>
                         <option value="premium">Above ₹1,000</option>
                       </select>
@@ -599,7 +768,9 @@ export function Home({ go, reviews = [], user = null }) {
 
                       <select
                         value={ratingFilter}
-                        onChange={(e) => setRatingFilter(e.target.value)}
+                        onChange={(e) =>
+                          setRatingFilter(e.target.value)
+                        }
                       >
                         <option value="all">Any rating</option>
                         <option value="3">3.0+ stars</option>
@@ -944,7 +1115,7 @@ export function Home({ go, reviews = [], user = null }) {
           <div className="ht-footer-main">
             <div className="ht-footer-brand">
               <img
-                src="/hungryto-logo-white.webp"
+                src="/Logo on black.png"
                 alt="HungryTo"
                 loading="lazy"
               />

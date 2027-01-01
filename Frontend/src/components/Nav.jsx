@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 
 export function Nav({ page, go, user, logout }) {
@@ -24,9 +25,15 @@ export function Nav({ page, go, user, logout }) {
       ['profile', 'Profile']
     ];
   } else if (user.role === 'restaurant') {
-    items = [['dash', 'Restaurant Dashboard'], ['alerts', 'Notifications']];
+    items = [
+      ['dash', 'Restaurant Dashboard'],
+      ['alerts', 'Notifications']
+    ];
   } else if (user.role === 'admin') {
-    items = [['dash', 'Admin Dashboard'], ['alerts', 'Notifications']];
+    items = [
+      ['dash', 'Admin Dashboard'],
+      ['alerts', 'Notifications']
+    ];
   }
 
   const firstName = user?.name?.split(' ')[0] || 'User';
@@ -43,7 +50,9 @@ export function Nav({ page, go, user, logout }) {
 
   const toggleSidebar = () => {
     setMenuOpen(false);
+
     if (page !== 'dash') go('dash');
+
     setTimeout(
       () => window.dispatchEvent(new Event('toggle-admin-sidebar')),
       50
@@ -52,8 +61,8 @@ export function Nav({ page, go, user, logout }) {
 
   const logoStyle = {
     display: 'block',
-    width: '170px',
-    height: '65px',
+    width: 'clamp(115px, 13vw, 170px)',
+    height: '58px',
     objectFit: 'contain',
     background: 'transparent',
     border: 'none',
@@ -79,6 +88,7 @@ export function Nav({ page, go, user, logout }) {
           )}
 
           <button
+            type="button"
             className="logo"
             onClick={() => navigate('home')}
             aria-label="HungryTo Home"
@@ -90,11 +100,13 @@ export function Nav({ page, go, user, logout }) {
               boxShadow: 'none',
               display: 'flex',
               alignItems: 'center',
-              cursor: 'pointer'
+              justifyContent: 'center',
+              cursor: 'pointer',
+              flexShrink: 0
             }}
           >
             <img
-              src="/hungryto-logo-white.webp"
+              src="/Logo on black.png"
               alt="HungryTo"
               style={logoStyle}
             />
@@ -106,7 +118,7 @@ export function Nav({ page, go, user, logout }) {
             <button
               key={key}
               className={'nl ' + (page === key ? 'on' : '')}
-              onClick={() => go(key)}
+              onClick={() => navigate(key)}
             >
               {label}
             </button>
@@ -117,7 +129,7 @@ export function Nav({ page, go, user, logout }) {
           {!user && (
             <button
               className="btn btn-o sm nav-partner"
-              onClick={() => go('partner')}
+              onClick={() => navigate('partner')}
             >
               Partner with us
             </button>
@@ -128,17 +140,29 @@ export function Nav({ page, go, user, logout }) {
               <>
                 <span className="auth-hi">Hi, {firstName}</span>
                 <span className="auth-sep" />
-                <button className="auth-btn" onClick={logout}>
+
+                <button
+                  className="auth-btn"
+                  onClick={handleLogout}
+                >
                   Log out
                 </button>
               </>
             ) : (
               <>
-                <button className="auth-btn" onClick={() => go('login')}>
+                <button
+                  className="auth-btn"
+                  onClick={() => navigate('login')}
+                >
                   Log in
                 </button>
+
                 <span className="auth-sep" />
-                <button className="auth-btn" onClick={() => go('register')}>
+
+                <button
+                  className="auth-btn"
+                  onClick={() => navigate('register')}
+                >
                   Sign up
                 </button>
               </>
@@ -157,6 +181,7 @@ export function Nav({ page, go, user, logout }) {
           <span></span>
           <span></span>
         </button>
+
       </div>
 
       <div
@@ -193,6 +218,7 @@ export function Nav({ page, go, user, logout }) {
                 >
                   Log in
                 </button>
+
                 <button
                   className="nav-mobile-auth-btn signup"
                   onClick={() => navigate('register')}
@@ -204,6 +230,7 @@ export function Nav({ page, go, user, logout }) {
           ) : (
             <div className="nav-mobile-user">
               <span>Hi, {firstName}</span>
+
               <button
                 className="nav-mobile-auth-btn logout"
                 onClick={handleLogout}
