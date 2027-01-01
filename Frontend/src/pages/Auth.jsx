@@ -214,7 +214,16 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
               overflow: 'hidden'
             }}
           >
+<<<<<<< HEAD
           
+=======
+            <img
+              className="logo-img"
+              src="/hungryto-logo.png"
+              alt="HungryTo logo"
+              style={{ height: 56, width: 'auto' }}
+            />
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
 
             <h2
               style={{

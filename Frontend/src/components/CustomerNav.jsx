@@ -1,7 +1,15 @@
+<<<<<<< HEAD
 import React, { useEffect, useRef, useState } from 'react';
 import './CustomerNav.css';
 
 const LOGO = '/Logo on black.png';
+=======
+
+import React, { useEffect, useRef, useState } from 'react';
+import './CustomerNav.css';
+
+const LOGO = '/hungryto-logo-black.webp';
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
 
 const PATHS = {
   home: 'M3 11l9-8 9 8M5 10v11h14V10',
@@ -54,8 +62,11 @@ export function CustomerNav({
 }) {
   const [drawer, setDrawer] = useState(false);
   const [drop, setDrop] = useState(false);
+<<<<<<< HEAD
   const [logoError, setLogoError] = useState(false);
 
+=======
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
   const account = useRef(null);
 
   useEffect(() => {
@@ -112,7 +123,11 @@ export function CustomerNav({
 
   return (
     <>
+<<<<<<< HEAD
       {/* LEFT SIDEBAR */}
+=======
+      {/* LEFT SIDEBAR - NO LOGO */}
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
       <aside className={`cn-side ${drawer ? 'open' : ''}`}>
         <nav aria-label="Main navigation">
           {SIDE.map(renderItem)}
@@ -131,7 +146,10 @@ export function CustomerNav({
       {/* TOP HEADER */}
       <header className="cn-top">
 
+<<<<<<< HEAD
         {/* MENU BUTTON */}
+=======
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
         <button
           type="button"
           className="cn-icon cn-menu-toggle"
@@ -142,13 +160,18 @@ export function CustomerNav({
           <Icon n="bars" />
         </button>
 
+<<<<<<< HEAD
         {/* HUNGRYTO LOGO */}
+=======
+        {/* NEW BLACK LOGO */}
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
         <button
           type="button"
           className="cn-top-logo"
           onClick={() => open('home')}
           aria-label="HungryTo home"
         >
+<<<<<<< HEAD
           {!logoError ? (
             <img
               src={LOGO}
@@ -167,6 +190,9 @@ export function CustomerNav({
               HungryTo
             </span>
           )}
+=======
+          <img src={LOGO} alt="HungryTo" />
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
         </button>
 
         <div className="cn-top-spacer" />
@@ -179,7 +205,10 @@ export function CustomerNav({
           aria-label={`Notifications, ${unread} unread`}
         >
           <Icon n="alerts" />
+<<<<<<< HEAD
 
+=======
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
           {unread > 0 && (
             <em>{unread > 9 ? '9+' : unread}</em>
           )}
@@ -196,7 +225,10 @@ export function CustomerNav({
             <i>
               {(user?.name || 'U')[0].toUpperCase()}
             </i>
+<<<<<<< HEAD
 
+=======
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
             <span>
               {user?.name?.split(' ')[0] || 'Account'}
             </span>
@@ -224,3 +256,7 @@ export function CustomerNav({
     </>
   );
 }
+<<<<<<< HEAD
+=======
+    
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d

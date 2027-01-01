@@ -1,5 +1,6 @@
 // All image assets are stored locally in /public so the site works offline.
 export const FOOD_PHOTO = "/bfac3a2a3a37e08b436675283001e2df.jpg";
+<<<<<<< HEAD
 export const AUTH_PHOTOS = { login: "/login-photo.jpg", register: "/register-photo.jpg" };
 export const BOT_LOGO = "/chatbot-logo.png";
 
@@ -11,6 +12,19 @@ export const REST_IMG = {
   "Himachali Tandoor & Kebab": "/Gemini_Generated_Image (4).png",
   "Maharashtrian Chaat": "/Gemini_Generated_Image (5).png",
   "South Indian": "/Gemini_Generated_Image (6).png",
+=======
+
+export const AUTH_PHOTOS = { login: "/login-photo.jpg", register: "/register-photo.jpg" };
+export const BOT_LOGO = "/chatbot-logo.png";
+
+export const REST_IMG = {
+  "Punjabi": FOOD_PHOTO,
+  "Gujarati Thali": FOOD_PHOTO,
+  "Hyderabadi": FOOD_PHOTO,
+  "Himachali Tandoor & Kebab": FOOD_PHOTO,
+  "Maharashtrian Chaat": FOOD_PHOTO,
+  "South Indian": FOOD_PHOTO,
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
 };
 
 // Local food photography fallback for every menu item.

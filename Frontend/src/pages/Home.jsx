@@ -1,4 +1,5 @@
 
+<<<<<<< HEAD
 import React, {
   useState,
   useEffect,
@@ -6,15 +7,22 @@ import React, {
   useRef,
 } from 'react';
 
+=======
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
 import { Tilt } from '../components/Tilt.jsx';
 import { FOOD, RESTS } from '../data/restaurants.js';
 import { RestaurantCard } from '../components/RestaurantCard.jsx';
 import './Home.css';
 
+<<<<<<< HEAD
 // ==========================================
 // HUNGRYTO HOME PAGE
 // ==========================================
 
+=======
+// ===== HUNGRYTO FOOD ADVERTISEMENT SLIDESHOW =====
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
 const heroAdImages = [
   '/hero/Top view frame with delicious food and black background _ Premium Photo.jpg',
   '/hero/AI generated Indian platter thali - Indian food set.jpg',
@@ -23,6 +31,7 @@ const heroAdImages = [
   '/hero/Paneer Fried Rice (No Onion No Garlic).jpg',
 ];
 
+<<<<<<< HEAD
 const fallbackImages = [
   'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200',
   'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200',
@@ -31,6 +40,9 @@ const fallbackImages = [
   'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200',
 ];
 
+=======
+// ===== CUISINE CARDS =====
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
 const cuisines = [
   {
     name: 'Gujarati Thali',
@@ -64,6 +76,7 @@ const cuisines = [
   },
 ];
 
+<<<<<<< HEAD
 const moods = [
   {
     name: 'Near Me',
@@ -102,29 +115,45 @@ const moods = [
   },
 ];
 
+=======
+// ===== BENEFITS =====
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
 const benefits = [
   {
     icon: '01',
     title: 'No standing around',
+<<<<<<< HEAD
     description:
       'Pick a slot, walk in, sit down. Your table is already yours.',
+=======
+    description: 'Pick a slot, walk in, sit down. The table is already yours.',
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
   },
   {
     icon: '02',
     title: 'The table you like',
     description:
+<<<<<<< HEAD
       'Choose a window, booth or private corner.',
+=======
+      'Window, booth or a private corner. You choose where the evening happens.',
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
   },
   {
     icon: '03',
     title: 'Food that is ready',
     description:
+<<<<<<< HEAD
       'Order while booking so the kitchen can prepare ahead.',
+=======
+      'Order while you book so the kitchen can start before you arrive.',
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
   },
   {
     icon: '04',
     title: 'One place for plans',
     description:
+<<<<<<< HEAD
       'Manage reservations, changes and pre-orders in one place.',
   },
 ];
@@ -152,11 +181,51 @@ const faqs = [
   {
     q: 'How can a restaurant join HungryTo?',
     a: 'Use Partner with us to register your restaurant and manage your business.',
+=======
+      'Every reservation, change and pre-order lives in your bookings.',
+  },
+];
+
+// ===== HOW IT WORKS =====
+const steps = [
+  ['01', 'Choose a restaurant', 'Browse by cuisine, area or mood.'],
+  [
+    '02',
+    'Pick your table',
+    'Set the date, time, guests and where you would like to sit.',
+  ],
+  [
+    '03',
+    'Order ahead',
+    'Add dishes to your booking. Skip this if you prefer to decide later.',
+  ],
+  ['04', 'Just arrive', 'Your table is set and the kitchen is expecting you.'],
+];
+
+// ===== FAQ =====
+const faqs = [
+  {
+    q: 'What is HungryTo?',
+    a: 'A simple way to book a restaurant table and, if you like, order your food before you get there.',
+  },
+  {
+    q: 'Can I order food while booking?',
+    a: 'Yes. The pre-order step is part of every booking. Dishes depend on each restaurant’s menu.',
+  },
+  {
+    q: 'Can I choose my own table?',
+    a: 'You can pick from the tables a restaurant has open for your date and time.',
+  },
+  {
+    q: 'I run a restaurant. How do I join?',
+    a: 'Use the Partner with us page. Register your restaurant and manage tables, menus and orders from your dashboard.',
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
   },
 ];
 
 const cuisineCategory = {
   'Maharashtrian Chaat': 'Maharashtrian Chaat',
+<<<<<<< HEAD
   'Himachali': 'Himachali Tandoor & Kebab',
   'Gujarati Thali': 'Gujarati Thali',
 };
@@ -535,11 +604,35 @@ export function Home({ go, reviews = [], user = null }) {
       const saved = localStorage.getItem(
         'hungryto:dashboard:restaurants',
       );
+=======
+  'Himachali Tandoor & Kebab': 'Himachali Tandoor & Kebab',
+  'Gujarati Thali': 'Gujarati Thali',
+};
+
+// ===== HOME LANDING PAGE =====
+export function Home({ go, reviews = [], user = null }) {
+  const [heroSlide, setHeroSlide] = useState(0);
+
+  // ===== HERO SLIDESHOW =====
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setHeroSlide((previous) => (previous + 1) % heroAdImages.length);
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  // ===== RESTAURANT DATA =====
+  const [restaurants] = useState(() => {
+    try {
+      const saved = localStorage.getItem('hungryto:dashboard:restaurants');
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
 
       if (saved) {
         const parsed = JSON.parse(saved);
 
         if (Array.isArray(parsed)) {
+<<<<<<< HEAD
           const approved = parsed.filter(
             (r) => r.status === 'Approved',
           );
@@ -549,30 +642,48 @@ export function Home({ go, reviews = [], user = null }) {
       }
     } catch {
       // Use built-in catalogue.
+=======
+          return parsed.filter((r) => r.status === 'Approved');
+        }
+      }
+    } catch {
+      // Use built-in restaurant catalogue.
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
     }
 
     return RESTS;
   });
 
+<<<<<<< HEAD
   // FILTER STATES
 
+=======
+  // ===== FILTER STATES =====
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
   const [search, setSearch] = useState('');
   const [activeCuisine, setActiveCuisine] = useState('All');
   const [sortBy, setSortBy] = useState('recommended');
   const [locationFilter, setLocationFilter] = useState('');
   const [priceFilter, setPriceFilter] = useState('all');
   const [ratingFilter, setRatingFilter] = useState('all');
+<<<<<<< HEAD
 
   const [sortOpen, setSortOpen] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(
     () => faqs.map(() => true),
   );
+=======
+  const [sortOpen, setSortOpen] = useState(false);
+  const [filterOpen, setFilterOpen] = useState(false);
+  const [openFaq, setOpenFaq] = useState(() => faqs.map(() => true));
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
 
   const root = useRef(null);
 
   const showCustomerSections = user?.role === 'customer';
 
+<<<<<<< HEAD
   // HERO SLIDESHOW
 
   useEffect(() => {
@@ -587,11 +698,15 @@ export function Home({ go, reviews = [], user = null }) {
 
   // SCROLL REVEAL
 
+=======
+  // ===== SCROLL REVEAL ANIMATION =====
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
   useLayoutEffect(() => {
     const el = root.current;
 
     if (!el) return;
 
+<<<<<<< HEAD
     if (
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
@@ -601,11 +716,26 @@ export function Home({ go, reviews = [], user = null }) {
     el.classList.add('reveal-ready');
 
     const observer = new IntersectionObserver(
+=======
+    const reduce = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+
+    if (reduce) return;
+
+    el.classList.add('reveal-ready');
+
+    const io = new IntersectionObserver(
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-in');
+<<<<<<< HEAD
             observer.unobserve(entry.target);
+=======
+            io.unobserve(entry.target);
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
           }
         });
       },
@@ -616,6 +746,7 @@ export function Home({ go, reviews = [], user = null }) {
     );
 
     el.querySelectorAll('[data-reveal]').forEach((element) => {
+<<<<<<< HEAD
       observer.observe(element);
     });
 
@@ -624,14 +755,57 @@ export function Home({ go, reviews = [], user = null }) {
 
   // FILTER AND SORT
 
+=======
+      io.observe(element);
+    });
+
+    return () => io.disconnect();
+  }, []);
+
+  // ===== HERO SCROLL ANIMATION =====
+  useEffect(() => {
+    const el = root.current;
+
+    if (
+      !el ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    let raf = 0;
+
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+
+      raf = requestAnimationFrame(() => {
+        const y = Math.min(window.scrollY, 900);
+        el.style.setProperty('--hero-shift', `${y * 0.22}px`);
+      });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  // ===== SEARCH, FILTER AND SORT =====
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
   const filteredRestaurants = restaurants
     .filter((r) => {
       const term = search.trim().toLowerCase();
 
       const searchable = [
         r.name,
+<<<<<<< HEAD
         r.cat,
         r.category,
+=======
+        r.cat || r.category,
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
         r.area,
         r.city,
         r.state,
@@ -640,8 +814,12 @@ export function Home({ go, reviews = [], user = null }) {
         .join(' ')
         .toLowerCase();
 
+<<<<<<< HEAD
       const matchesSearch =
         !term || searchable.includes(term);
+=======
+      const matchesSearch = !term || searchable.includes(term);
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
 
       const selectedCategory =
         cuisineCategory[activeCuisine] || activeCuisine;
@@ -665,17 +843,27 @@ export function Home({ go, reviews = [], user = null }) {
       const matchesPrice =
         priceFilter === 'all' ||
         (price > 0 &&
+<<<<<<< HEAD
           (
             (priceFilter === 'budget' && price <= 500) ||
             (priceFilter === 'mid' && price > 500 && price <= 1000) ||
             (priceFilter === 'premium' && price > 1000)
           ));
+=======
+          ((priceFilter === 'budget' && price <= 500) ||
+            (priceFilter === 'mid' && price > 500 && price <= 1000) ||
+            (priceFilter === 'premium' && price > 1000)));
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
 
       const rating = Number(r.rating || 0);
 
       const matchesRating =
+<<<<<<< HEAD
         ratingFilter === 'all' ||
         rating >= Number(ratingFilter);
+=======
+        ratingFilter === 'all' || rating >= Number(ratingFilter);
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
 
       return (
         matchesSearch &&
@@ -695,6 +883,7 @@ export function Home({ go, reviews = [], user = null }) {
       }
 
       if (sortBy === 'price-low') {
+<<<<<<< HEAD
         return Number(a.priceForTwo || 0) -
           Number(b.priceForTwo || 0);
       }
@@ -702,11 +891,22 @@ export function Home({ go, reviews = [], user = null }) {
       if (sortBy === 'price-high') {
         return Number(b.priceForTwo || 0) -
           Number(a.priceForTwo || 0);
+=======
+        return Number(a.priceForTwo || 0) - Number(b.priceForTwo || 0);
+      }
+
+      if (sortBy === 'price-high') {
+        return Number(b.priceForTwo || 0) - Number(a.priceForTwo || 0);
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
       }
 
       return 0;
     });
 
+<<<<<<< HEAD
+=======
+  // ===== RESET FILTERS =====
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
   const resetAll = () => {
     setSearch('');
     setActiveCuisine('All');
@@ -718,6 +918,7 @@ export function Home({ go, reviews = [], user = null }) {
     setFilterOpen(false);
   };
 
+<<<<<<< HEAD
   const rv = (index = 0) => ({
     'data-reveal': '',
     style: { '--d': `${index * 90}ms` },
@@ -737,6 +938,22 @@ export function Home({ go, reviews = [], user = null }) {
       <header className="ht-header">
         <div className="ht-container ht-header-inner">
 
+=======
+  // ===== REVEAL HELPER =====
+  const rv = (i = 0) => ({
+    'data-reveal': '',
+    style: { '--d': `${i * 90}ms` },
+  });
+
+  return (
+    <main className="ht-home" ref={root}>
+
+      {/* ===== HUNGRYTO HEADER ===== */}
+      <header className="ht-header">
+        <div className="ht-container ht-header-inner">
+
+          {/* LOGO */}
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
           <button
             type="button"
             className="ht-header-logo"
@@ -745,25 +962,41 @@ export function Home({ go, reviews = [], user = null }) {
           >
             <img
               className="ht-logo-dark"
+<<<<<<< HEAD
               src="/Logo on black.png"
+=======
+              src="./Logo on black.png"
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
               alt="HungryTo"
             />
 
             <img
               className="ht-logo-light"
+<<<<<<< HEAD
               src="/Logo on white.png"
+=======
+              src="./Logo on white.png"
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
               alt="HungryTo"
             />
           </button>
 
+<<<<<<< HEAD
           <nav className="ht-header-nav">
             <button
+=======
+          {/* NAVIGATION */}
+          <nav className="ht-header-nav" aria-label="Main navigation">
+            <button
+              type="button"
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
               className="active"
               onClick={() => go('home')}
             >
               Home
             </button>
 
+<<<<<<< HEAD
             <button onClick={() => go('restaurants')}>
               Restaurants
             </button>
@@ -773,10 +1006,31 @@ export function Home({ go, reviews = [], user = null }) {
             </button>
 
             <button onClick={() => go('book')}>
+=======
+            <button
+              type="button"
+              onClick={() => go('restaurants')}
+            >
+              Restaurants
+            </button>
+
+            <button
+              type="button"
+              onClick={() => go('menu')}
+            >
+              Menu
+            </button>
+
+            <button
+              type="button"
+              onClick={() => go('book')}
+            >
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
               Book a Table
             </button>
           </nav>
 
+<<<<<<< HEAD
           <button
             className="ht-btn ht-btn-orange ht-header-book"
             onClick={() => go('book')}
@@ -806,16 +1060,57 @@ export function Home({ go, reviews = [], user = null }) {
   ))}
 </div>
 
+=======
+          {/* RESERVE BUTTON */}
+          <button
+            type="button"
+            className="ht-btn ht-btn-orange ht-header-book"
+            onClick={() => go('book')}
+          >
+            Reserve a Table <span>→</span>
+          </button>
+
+        </div>
+      </header>
+
+      {/* ===== HERO ===== */}
+      <section className="ht-hero">
+        <div
+          className="ht-hero-image"
+          aria-label="HungryTo food advertisement slideshow"
+        >
+          {heroAdImages.map((image, index) => (
+            <img
+              key={image}
+              src={image}
+              alt=""
+              aria-hidden="true"
+              className={`ht-hero-slide ${
+                heroSlide === index ? 'active' : ''
+              }`}
+              fetchPriority={index === 0 ? 'high' : 'auto'}
+            />
+          ))}
+        </div>
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
 
         <div className="ht-hero-shade" />
 
         <div className="ht-container ht-hero-content">
+<<<<<<< HEAD
           <div className="ht-eyebrow ht-eyebrow-light ht-in">
+=======
+          <div
+            className="ht-eyebrow ht-eyebrow-light ht-in"
+            style={{ '--i': 0 }}
+          >
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
             <span /> Reserve. Pre-order. Arrive.
           </div>
 
           <h1>
             <span className="ht-line">
+<<<<<<< HEAD
               <span>Dine well,</span>
             </span>
 
@@ -834,11 +1129,35 @@ export function Home({ go, reviews = [], user = null }) {
           </p>
 
           <div className="ht-hero-actions">
+=======
+              <span style={{ '--i': 1 }}>Dine well,</span>
+            </span>
+
+            <span className="ht-line">
+              <span style={{ '--i': 2 }}>without the</span>
+            </span>
+
+            <span className="ht-line">
+              <em style={{ '--i': 3 }}>waiting.</em>
+            </span>
+          </h1>
+
+          <p className="ht-hero-description ht-in" style={{ '--i': 4 }}>
+            Book a table at a restaurant you love and order your meal ahead of
+            time. When you walk in, the evening is already taken care of.
+          </p>
+
+          <div className="ht-hero-actions ht-in" style={{ '--i': 5 }}>
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
             <button
               className="ht-btn ht-btn-orange"
               onClick={() => go('book')}
             >
+<<<<<<< HEAD
               Book a table →
+=======
+              Book a table <span>&rarr;</span>
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
             </button>
 
             <button
@@ -856,6 +1175,7 @@ export function Home({ go, reviews = [], user = null }) {
         </div>
       </section>
 
+<<<<<<< HEAD
       {/* ======================================
           MOOD CATEGORIES
       ====================================== */}
@@ -874,22 +1194,83 @@ export function Home({ go, reviews = [], user = null }) {
               onClick={() => go('restaurants')}
             >
               Explore all →
+=======
+      {/* ===== MOOD CATEGORIES ===== */}
+      <section className="ht-mood-section" aria-labelledby="ht-mood-title">
+        <div className="ht-container">
+          <div className="ht-mood-heading">
+            <div>
+              <span className="ht-eyebrow">Find your vibe</span>
+              <h2 id="ht-mood-title">What's your mood today?</h2>
+            </div>
+            <button
+              type="button"
+              className="ht-mood-see-all"
+              onClick={() => go('restaurants')}
+            >
+              Explore all <span aria-hidden="true">→</span>
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
             </button>
           </div>
 
           <div className="ht-mood-grid">
+<<<<<<< HEAD
             {moods.map((item) => (
+=======
+            {[
+              {
+                name: 'Near Me',
+                image: './small div/near-me.jpg',
+                description: 'Places around you',
+              },
+              {
+                name: 'Family Dining',
+                image: './small div/family-dining.jpg',
+                description: 'Good times together',
+              },
+              {
+                name: 'Top Buffets',
+                image: './small div/top-buffets.jpg',
+                description: 'A little of everything',
+              },
+              {
+                name: 'Indian Food',
+                image: './small div/indian-food.jpg',
+                description: 'Desi favourites',
+              },
+              {
+                name: 'Top Cafés',
+                image: './small div/top-cafes.jpg',
+                description: 'Coffee and more',
+              },
+              {
+                name: 'Rooftop Places',
+                image: './small div/rooftop-places.jpg',
+                description: 'Dine with a view',
+              },
+              {
+                name: 'Quick Bites',
+                image: './small div/quick-bites.jpg',
+                description: 'Something delicious',
+              },
+            ].map((item) => (
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
               <button
                 type="button"
                 className="ht-mood-card"
                 key={item.name}
                 onClick={() => go('restaurants')}
+<<<<<<< HEAD
+=======
+                aria-label={`Explore ${item.name} restaurants`}
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
               >
                 <span className="ht-mood-icon">
                   <img
                     src={item.image}
                     alt={item.name}
                     loading="lazy"
+<<<<<<< HEAD
                   />
                 </span>
 
@@ -902,12 +1283,21 @@ export function Home({ go, reviews = [], user = null }) {
                 </span>
 
                 <span className="ht-mood-arrow">↗</span>
+=======
+                    decoding="async"
+                  />
+                </span>
+                <span className="ht-mood-name">{item.name}</span>
+                <span className="ht-mood-description">{item.description}</span>
+                <span className="ht-mood-arrow" aria-hidden="true">↗</span>
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
               </button>
             ))}
           </div>
         </div>
       </section>
 
+<<<<<<< HEAD
       {/* ======================================
           FEATURED RESTAURANT ADS
       ====================================== */}
@@ -927,6 +1317,11 @@ export function Home({ go, reviews = [], user = null }) {
       >
         <div className="ht-container">
 
+=======
+      {/* ===== RESTAURANTS ===== */}
+      <section className="ht-section ht-discover" id="restaurants">
+        <div className="ht-container">
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
           <div className="ht-section-heading" {...rv()}>
             <div>
               <span className="ht-eyebrow">Restaurants</span>
@@ -941,6 +1336,7 @@ export function Home({ go, reviews = [], user = null }) {
             </div>
 
             <button
+<<<<<<< HEAD
               className="ht-text-link"
               onClick={() => go('restaurants')}
             >
@@ -953,41 +1349,106 @@ export function Home({ go, reviews = [], user = null }) {
           <div className="ht-search-toolbar" {...rv(1)}>
             <div className="ht-search-box">
               <span className="ht-search-icon">⌕</span>
+=======
+              type="button"
+              className="ht-text-link"
+              onClick={() =>
+                document
+                  .getElementById('ht-restaurant-grid')
+                  ?.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start',
+                  })
+              }
+            >
+              See all <span>&rarr;</span>
+            </button>
+          </div>
+
+          {/* ===== SEARCH TOOLBAR ===== */}
+          <div className="ht-search-toolbar" {...rv(1)}>
+            <div className="ht-search-box">
+              <span className="ht-search-icon" aria-hidden="true">
+                ⌕
+              </span>
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
 
               <input
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search by restaurant, cuisine or area"
+<<<<<<< HEAD
               />
 
               <button onClick={() => go('restaurants')}>
+=======
+                aria-label="Search restaurants"
+              />
+
+              <button
+                type="button"
+                onClick={() => go('restaurants')}
+              >
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
                 Search
               </button>
             </div>
 
             <div className="ht-landing-controls">
 
+<<<<<<< HEAD
               {/* SORT */}
 
               <div className="ht-landing-control-wrap">
                 <button
                   className="ht-landing-control-btn ht-icon-control"
+=======
+              {/* ===== SORT ===== */}
+              <div className="ht-landing-control-wrap">
+                <button
+                  type="button"
+                  className={`ht-landing-control-btn ht-icon-control ${
+                    sortOpen ? 'active' : ''
+                  }`}
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
                   onClick={() => {
                     setSortOpen(!sortOpen);
                     setFilterOpen(false);
                   }}
                   aria-expanded={sortOpen}
+<<<<<<< HEAD
                 >
                   ⇅
+=======
+                  aria-label="Sort restaurants"
+                  title="Sort"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 4v16M4.5 8 8 4l3.5 4M16 20V4m-3.5 4L16 4l3.5 4" />
+                  </svg>
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
                 </button>
 
                 {sortOpen && (
                   <div className="ht-landing-popover">
                     <div className="ht-popover-heading">
+<<<<<<< HEAD
                       <strong>Sort restaurants</strong>
 
                       <button onClick={() => setSortOpen(false)}>
+=======
+                      <div>
+                        <strong>Sort restaurants</strong>
+                        <p>Choose how restaurants appear.</p>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setSortOpen(false)}
+                        aria-label="Close sort"
+                      >
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
                         ×
                       </button>
                     </div>
@@ -999,10 +1460,14 @@ export function Home({ go, reviews = [], user = null }) {
                       ['price-low', 'Price: Low to High'],
                       ['price-high', 'Price: High to Low'],
                     ].map(([value, label]) => (
+<<<<<<< HEAD
                       <label
                         className="ht-sort-option"
                         key={value}
                       >
+=======
+                      <label className="ht-sort-option" key={value}>
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
                         <input
                           type="radio"
                           name="restaurant-sort"
@@ -1012,6 +1477,10 @@ export function Home({ go, reviews = [], user = null }) {
                             setSortOpen(false);
                           }}
                         />
+<<<<<<< HEAD
+=======
+
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
                         {label}
                       </label>
                     ))}
@@ -1019,26 +1488,61 @@ export function Home({ go, reviews = [], user = null }) {
                 )}
               </div>
 
+<<<<<<< HEAD
               {/* FILTER */}
 
               <div className="ht-landing-control-wrap">
                 <button
                   className="ht-landing-control-btn ht-icon-control"
+=======
+              {/* ===== FILTER ===== */}
+              <div className="ht-landing-control-wrap">
+                <button
+                  type="button"
+                  className={`ht-landing-control-btn ht-icon-control ${
+                    filterOpen ? 'active' : ''
+                  }`}
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
                   onClick={() => {
                     setFilterOpen(!filterOpen);
                     setSortOpen(false);
                   }}
                   aria-expanded={filterOpen}
+<<<<<<< HEAD
                 >
                   ☷
+=======
+                  aria-label="Filter restaurants"
+                  title="Filter"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 6h16M7 12h10m-7 6h4" />
+                    <circle cx="8" cy="6" r="1.5" />
+                    <circle cx="15" cy="12" r="1.5" />
+                    <circle cx="12" cy="18" r="1.5" />
+                  </svg>
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
                 </button>
 
                 {filterOpen && (
                   <div className="ht-landing-popover">
                     <div className="ht-popover-heading">
+<<<<<<< HEAD
                       <strong>Filter restaurants</strong>
 
                       <button onClick={() => setFilterOpen(false)}>
+=======
+                      <div>
+                        <strong>Filter restaurants</strong>
+                        <p>Find a restaurant that matches your choice.</p>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setFilterOpen(false)}
+                        aria-label="Close filters"
+                      >
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
                         ×
                       </button>
                     </div>
@@ -1051,7 +1555,11 @@ export function Home({ go, reviews = [], user = null }) {
                         onChange={(e) =>
                           setLocationFilter(e.target.value)
                         }
+<<<<<<< HEAD
                         placeholder="Enter area"
+=======
+                        placeholder="e.g. Sector 21"
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
                       />
                     </label>
 
@@ -1065,11 +1573,28 @@ export function Home({ go, reviews = [], user = null }) {
                         }
                       >
                         <option value="All">All cuisines</option>
+<<<<<<< HEAD
                         {cuisines.map((c) => (
                           <option key={c.name} value={c.name}>
                             {c.name}
                           </option>
                         ))}
+=======
+                        <option value="Punjabi">Punjabi</option>
+                        <option value="Gujarati Thali">
+                          Gujarati Thali
+                        </option>
+                        <option value="South Indian">
+                          South Indian
+                        </option>
+                        <option value="Hyderabadi">Hyderabadi</option>
+                        <option value="Maharashtrian Chaat">
+                          Maharashtrian Chaat
+                        </option>
+                        <option value="Himachali Tandoor & Kebab">
+                          Himachali Tandoor &amp; Kebab
+                        </option>
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
                       </select>
                     </label>
 
@@ -1083,7 +1608,13 @@ export function Home({ go, reviews = [], user = null }) {
                         }
                       >
                         <option value="all">Any price</option>
+<<<<<<< HEAD
                         <option value="budget">Up to ₹500</option>
+=======
+                        <option value="budget">
+                          Budget · up to ₹500
+                        </option>
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
                         <option value="mid">₹501–₹1,000</option>
                         <option value="premium">Above ₹1,000</option>
                       </select>
@@ -1099,21 +1630,43 @@ export function Home({ go, reviews = [], user = null }) {
                         }
                       >
                         <option value="all">Any rating</option>
+<<<<<<< HEAD
                         <option value="3">3.0+</option>
                         <option value="4">4.0+</option>
                         <option value="4.5">4.5+</option>
+=======
+                        <option value="3">3.0+ stars</option>
+                        <option value="4">4.0+ stars</option>
+                        <option value="4.5">4.5+ stars</option>
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
                       </select>
                     </label>
 
                     <div className="ht-home-filter-actions">
                       <button
+<<<<<<< HEAD
                         className="ht-home-reset"
                         onClick={resetAll}
+=======
+                        type="button"
+                        className="ht-home-reset"
+                        onClick={() => {
+                          setActiveCuisine('All');
+                          setLocationFilter('');
+                          setPriceFilter('all');
+                          setRatingFilter('all');
+                          setSearch('');
+                        }}
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
                       >
                         Reset
                       </button>
 
                       <button
+<<<<<<< HEAD
+=======
+                        type="button"
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
                         className="ht-popover-apply"
                         onClick={() => setFilterOpen(false)}
                       >
@@ -1126,24 +1679,38 @@ export function Home({ go, reviews = [], user = null }) {
             </div>
           </div>
 
+<<<<<<< HEAD
           {/* RESULTS */}
 
+=======
+          {/* ===== RESULTS ===== */}
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
           <div className="ht-home-results">
             <span>
               Showing <strong>{filteredRestaurants.length}</strong> restaurants
             </span>
 
+<<<<<<< HEAD
             <button onClick={resetAll}>
+=======
+            <button type="button" onClick={resetAll}>
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
               Reset all
             </button>
           </div>
 
+<<<<<<< HEAD
           <div
             className="ht-restaurant-grid"
             id="ht-restaurant-grid"
           >
             {filteredRestaurants.slice(0, 3).map((r, index) => (
               <div key={r.id || index} {...rv(index)}>
+=======
+          <div className="ht-restaurant-grid" id="ht-restaurant-grid">
+            {filteredRestaurants.slice(0, 3).map((r, i) => (
+              <div key={r.id} {...rv(i)}>
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
                 <RestaurantCard r={r} go={go} />
               </div>
             ))}
@@ -1151,9 +1718,15 @@ export function Home({ go, reviews = [], user = null }) {
 
           {filteredRestaurants.length === 0 && (
             <div className="ht-empty">
+<<<<<<< HEAD
               Nothing matches your search.
 
               <button onClick={resetAll}>
+=======
+              Nothing matches that search. Try another cuisine or area.
+
+              <button type="button" onClick={resetAll}>
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
                 Reset filters
               </button>
             </div>
@@ -1165,13 +1738,18 @@ export function Home({ go, reviews = [], user = null }) {
                 className="ht-btn ht-btn-dark"
                 onClick={() => go('restaurants')}
               >
+<<<<<<< HEAD
                 View all restaurants →
+=======
+                View all restaurants <span>&rarr;</span>
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
               </button>
             </div>
           )}
         </div>
       </section>
 
+<<<<<<< HEAD
       {/* ======================================
           CUISINES
       ====================================== */}
@@ -1179,6 +1757,11 @@ export function Home({ go, reviews = [], user = null }) {
       <section className="ht-section ht-cuisines">
         <div className="ht-container">
 
+=======
+      {/* ===== CUISINES ===== */}
+      <section className="ht-section ht-cuisines">
+        <div className="ht-container">
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
           <div className="ht-section-heading" {...rv()}>
             <div className="ht-cuisine-heading">
               <h2>
@@ -1188,11 +1771,19 @@ export function Home({ go, reviews = [], user = null }) {
           </div>
 
           <div className="ht-cuisine-grid">
+<<<<<<< HEAD
             {cuisines.map((c, index) => (
               <button
                 className="ht-cuisine-card"
                 key={c.name}
                 {...rv(index % 3)}
+=======
+            {cuisines.map((c, i) => (
+              <button
+                className="ht-cuisine-card"
+                key={c.name}
+                {...rv(i % 3)}
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
                 onClick={() => {
                   setSearch('');
                   setActiveCuisine(c.name);
@@ -1205,8 +1796,18 @@ export function Home({ go, reviews = [], user = null }) {
                 <img
                   className="ht-cuisine-image"
                   src={c.image}
+<<<<<<< HEAD
                   alt={c.name}
                   loading="lazy"
+=======
+                  alt={`${c.name} food`}
+                  loading="lazy"
+                  decoding="async"
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.style.display = 'none';
+                  }}
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
                 />
 
                 <span className="ht-cuisine-shade" />
@@ -1223,6 +1824,7 @@ export function Home({ go, reviews = [], user = null }) {
         </div>
       </section>
 
+<<<<<<< HEAD
       {/* ======================================
           CUSTOMER DISHES AND REVIEWS
       ====================================== */}
@@ -1231,10 +1833,17 @@ export function Home({ go, reviews = [], user = null }) {
         <section className="ht-section cu">
           <div className="ht-container">
 
+=======
+      {/* ===== CUSTOMER ONLY: DISHES AND REVIEWS ===== */}
+      {showCustomerSections && (
+        <section className="ht-section cu">
+          <div className="ht-container">
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
             <h2>Dishes from our menus</h2>
 
             <div className="cu-grid">
               {FOOD.filter(
+<<<<<<< HEAD
                 (dish, index) =>
                   FOOD.findIndex(
                     (item) => item.rid === dish.rid,
@@ -1256,6 +1865,25 @@ export function Home({ go, reviews = [], user = null }) {
                         (r) => r.id === dish.rid,
                       )?.name}
                       {' '}₹{dish.price}
+=======
+                (d, i) =>
+                  FOOD.findIndex((x) => x.rid === d.rid) === i,
+              )
+                .slice(0, 6)
+                .map((d) => (
+                  <button
+                    type="button"
+                    className="cu-card"
+                    key={d.id}
+                    onClick={() => go('book', d.rid)}
+                  >
+                    <strong>{d.name}</strong>
+                    <br />
+
+                    <span className="muted">
+                      {restaurants.find((r) => r.id === d.rid)?.name},
+                      {' '}₹{d.price}
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
                     </span>
                   </button>
                 ))}
@@ -1265,6 +1893,7 @@ export function Home({ go, reviews = [], user = null }) {
 
             {reviews.length ? (
               <div className="cu-grid">
+<<<<<<< HEAD
                 {reviews.slice(0, 3).map((review, index) => (
                   <div
                     className="cu-card"
@@ -1273,6 +1902,13 @@ export function Home({ go, reviews = [], user = null }) {
                     <b>{review.rating} ★</b>
                     <p>{review.comment}</p>
                     <span className="muted">{review.name}</span>
+=======
+                {reviews.slice(0, 3).map((v) => (
+                  <div className="cu-card" key={v.bid}>
+                    <b>{v.rating} ★</b>
+                    <p>{v.comment}</p>
+                    <span className="muted">{v.name}</span>
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
                   </div>
                 ))}
               </div>
@@ -1285,6 +1921,7 @@ export function Home({ go, reviews = [], user = null }) {
         </section>
       )}
 
+<<<<<<< HEAD
       {/* ======================================
           HOW IT WORKS
       ====================================== */}
@@ -1292,6 +1929,11 @@ export function Home({ go, reviews = [], user = null }) {
       <section className="ht-section ht-how">
         <div className="ht-container">
 
+=======
+      {/* ===== HOW IT WORKS ===== */}
+      <section className="ht-section ht-how">
+        <div className="ht-container">
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
           <div className="ht-center-heading" {...rv()}>
             <span className="ht-eyebrow">How it works</span>
 
@@ -1301,12 +1943,17 @@ export function Home({ go, reviews = [], user = null }) {
           </div>
 
           <div className="ht-steps-grid">
+<<<<<<< HEAD
             {steps.map(([number, title, description], index) => (
               <div
                 className="ht-step"
                 key={number}
                 {...rv(index)}
               >
+=======
+            {steps.map(([number, title, description], i) => (
+              <div className="ht-step" key={number} {...rv(i)}>
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
                 <span className="ht-step-number">{number}</span>
                 <div className="ht-step-line" />
                 <h3>{title}</h3>
@@ -1315,17 +1962,26 @@ export function Home({ go, reviews = [], user = null }) {
             ))}
           </div>
 
+<<<<<<< HEAD
           <div style={{ textAlign: 'center' }}>
+=======
+          <div {...rv()} style={{ '--d': '0ms', textAlign: 'center' }}>
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
             <button
               className="ht-btn ht-btn-dark"
               onClick={() => go('book')}
             >
+<<<<<<< HEAD
               Reserve a table →
+=======
+              Reserve a table <span>&rarr;</span>
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
             </button>
           </div>
         </div>
       </section>
 
+<<<<<<< HEAD
       {/* ======================================
           BENEFITS
       ====================================== */}
@@ -1333,6 +1989,11 @@ export function Home({ go, reviews = [], user = null }) {
       <section className="ht-section ht-benefits">
         <div className="ht-container ht-benefit-layout">
 
+=======
+      {/* ===== BENEFITS ===== */}
+      <section className="ht-section ht-benefits">
+        <div className="ht-container ht-benefit-layout">
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
           <div className="ht-benefit-intro" {...rv()}>
             <span className="ht-eyebrow">Why HungryTo</span>
 
@@ -1341,19 +2002,30 @@ export function Home({ go, reviews = [], user = null }) {
             </h2>
 
             <p>
+<<<<<<< HEAD
               A good meal starts before you reach the door. We keep the
               booking and ordering in one place.
+=======
+              A good meal starts before you reach the door. We keep the booking
+              and the ordering in one place so you can focus on who you are
+              eating with.
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
             </p>
 
             <button
               className="ht-btn ht-btn-orange"
               onClick={() => go('restaurants')}
             >
+<<<<<<< HEAD
               Find a restaurant →
+=======
+              Find a restaurant <span>&rarr;</span>
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
             </button>
           </div>
 
           <div className="ht-benefit-grid">
+<<<<<<< HEAD
             {benefits.map((benefit, index) => (
               <div key={benefit.title} {...rv(index)}>
                 <Tilt className="ht-benefit-card">
@@ -1363,6 +2035,14 @@ export function Home({ go, reviews = [], user = null }) {
 
                   <h3>{benefit.title}</h3>
                   <p>{benefit.description}</p>
+=======
+            {benefits.map((b, i) => (
+              <div key={b.title} {...rv(i)}>
+                <Tilt className="ht-benefit-card">
+                  <span className="ht-benefit-icon">{b.icon}</span>
+                  <h3>{b.title}</h3>
+                  <p>{b.description}</p>
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
                 </Tilt>
               </div>
             ))}
@@ -1370,10 +2050,14 @@ export function Home({ go, reviews = [], user = null }) {
         </div>
       </section>
 
+<<<<<<< HEAD
       {/* ======================================
           RESTAURANT PARTNERS
       ====================================== */}
 
+=======
+      {/* ===== RESTAURANT OWNERS ===== */}
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
       <section className="ht-partner-section">
         <div className="ht-container ht-partner-content" {...rv()}>
           <div>
@@ -1382,12 +2066,21 @@ export function Home({ go, reviews = [], user = null }) {
             </span>
 
             <h2>
+<<<<<<< HEAD
               Run a restaurant? <em>Let's fill your tables.</em>
             </h2>
 
             <p>
               List your restaurant, manage reservations and receive
               pre-orders from one simple dashboard.
+=======
+              Run a restaurant? <em>Let’s fill your tables.</em>
+            </h2>
+
+            <p>
+              List your restaurant, manage reservations and receive pre-orders
+              from one simple dashboard.
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
             </p>
           </div>
 
@@ -1395,11 +2088,16 @@ export function Home({ go, reviews = [], user = null }) {
             className="ht-btn ht-btn-orange"
             onClick={() => go('partner')}
           >
+<<<<<<< HEAD
             Partner with us →
+=======
+            Partner with us <span>&rarr;</span>
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
           </button>
         </div>
       </section>
 
+<<<<<<< HEAD
       {/* ======================================
           FAQ
       ====================================== */}
@@ -1407,6 +2105,11 @@ export function Home({ go, reviews = [], user = null }) {
       <section className="ht-section ht-faq-section">
         <div className="ht-container ht-faq-layout">
 
+=======
+      {/* ===== FAQ ===== */}
+      <section className="ht-section ht-faq-section">
+        <div className="ht-container ht-faq-layout">
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
           <div className="ht-faq-heading">
             <span className="ht-eyebrow">Questions</span>
 
@@ -1414,6 +2117,7 @@ export function Home({ go, reviews = [], user = null }) {
               Good to <em>know.</em>
             </h2>
 
+<<<<<<< HEAD
             <p>
               A few quick answers before your first reservation.
             </p>
@@ -1422,6 +2126,14 @@ export function Home({ go, reviews = [], user = null }) {
           <div className="ht-faq-list">
             {faqs.map((faq, index) => {
               const isOpen = openFaq[index];
+=======
+            <p>A few quick answers before your first reservation.</p>
+          </div>
+
+          <div className="ht-faq-list">
+            {faqs.map((faq, i) => {
+              const isOpen = openFaq[i];
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
 
               return (
                 <div
@@ -1438,12 +2150,23 @@ export function Home({ go, reviews = [], user = null }) {
                       className="ht-faq-icon"
                       onClick={() =>
                         setOpenFaq((current) =>
+<<<<<<< HEAD
                           current.map((value, i) =>
                             i === index ? !value : value,
+=======
+                          current.map((value, index) =>
+                            index === i ? !value : value,
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
                           ),
                         )
                       }
                       aria-expanded={isOpen}
+<<<<<<< HEAD
+=======
+                      aria-label={
+                        isOpen ? 'Close answer' : 'Show answer'
+                      }
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
                     >
                       {isOpen ? '−' : '+'}
                     </button>
@@ -1461,6 +2184,7 @@ export function Home({ go, reviews = [], user = null }) {
         </div>
       </section>
 
+<<<<<<< HEAD
       {/* ======================================
           FOOTER
       ====================================== */}
@@ -1470,6 +2194,12 @@ export function Home({ go, reviews = [], user = null }) {
 
           <div className="ht-footer-main">
 
+=======
+      {/* ===== FOOTER ===== */}
+      <footer className="ht-footer">
+        <div className="ht-container">
+          <div className="ht-footer-main">
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
             <div className="ht-footer-brand">
               <img
                 src="/Logo on black.png"
@@ -1478,14 +2208,20 @@ export function Home({ go, reviews = [], user = null }) {
               />
 
               <p>
+<<<<<<< HEAD
                 Book a table, pre-order your favourite dishes and
                 walk in to a ready meal.
+=======
+                Book a table, pre-order your favourite dishes and walk in to a
+                ready meal.
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
               </p>
             </div>
 
             <div className="ht-footer-column">
               <h3>Explore</h3>
 
+<<<<<<< HEAD
               <button onClick={() => go('home')}>
                 Home
               </button>
@@ -1501,6 +2237,14 @@ export function Home({ go, reviews = [], user = null }) {
               <button onClick={() => go('book')}>
                 Book a table
               </button>
+=======
+              <button onClick={() => go('home')}>Home</button>
+              <button onClick={() => go('restaurants')}>
+                Restaurants
+              </button>
+              <button onClick={() => go('menu')}>Menu</button>
+              <button onClick={() => go('book')}>Book a table</button>
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
             </div>
 
             <div className="ht-footer-column">
@@ -1518,6 +2262,7 @@ export function Home({ go, reviews = [], user = null }) {
                 Partner with us
               </button>
             </div>
+<<<<<<< HEAD
 
           </div>
 
@@ -1533,3 +2278,15 @@ export function Home({ go, reviews = [], user = null }) {
 }
 
 export default Home;
+=======
+          </div>
+
+          <div className="ht-footer-bottom">
+            <span>&copy; 2026 HungryTo</span>
+          </div>
+        </div>
+      </footer>
+    </main>
+  );
+}
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d

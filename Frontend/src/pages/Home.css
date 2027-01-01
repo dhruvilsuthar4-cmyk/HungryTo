@@ -3631,6 +3631,7 @@
   .ht-home .ht-mood-card { min-height: 138px; border-radius: 14px; }
   .ht-mood-icon { font-size: 34px; }
 }
+<<<<<<< HEAD
 
 
 /* =========================================
@@ -4364,3 +4365,5 @@
     scroll-behavior: auto !important;
   }
 }
+=======
+>>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
