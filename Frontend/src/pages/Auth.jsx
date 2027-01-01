@@ -1,3 +1,4 @@
+import React, { useState } from 'react';
 
 import {
   checkEmail,
@@ -13,7 +14,6 @@ import {
   apiSignUp
 } from '../security/auth.js';
 
-import React, { useState } from 'react';
 import { AUTH_PHOTOS } from '../data/images.js';
 import { Field } from '../components/Field.jsx';
 
@@ -105,12 +105,13 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
 
       if (AUTH_MODE === 'api') {
         return runApi(
-          () => apiSignUp({
-            name: f.name.trim(),
-            email,
-            phone: f.phone,
-            password: f.password
-          }),
+          () =>
+            apiSignUp({
+              name: f.name.trim(),
+              email,
+              phone: f.phone,
+              password: f.password
+            }),
           false
         );
       }
@@ -138,10 +139,11 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
 
     if (AUTH_MODE === 'api') {
       return runApi(
-        () => apiSignIn({
-          email,
-          password: f.password
-        }),
+        () =>
+          apiSignIn({
+            email,
+            password: f.password
+          }),
         true
       );
     }
@@ -214,16 +216,12 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
               overflow: 'hidden'
             }}
           >
-<<<<<<< HEAD
-          
-=======
             <img
               className="logo-img"
               src="/hungryto-logo.png"
               alt="HungryTo logo"
               style={{ height: 56, width: 'auto' }}
             />
->>>>>>> 60f7c1664ac4f7a2c0ab1371f42ddc019114f87d
 
             <h2
               style={{
@@ -254,7 +252,6 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
           {/* RIGHT AUTH FORM */}
           <div className="auth-form glass">
 
-            {/* LOGIN / REGISTER */}
             <div className="chips" style={{ marginBottom: 28 }}>
               <button
                 type="button"
@@ -273,7 +270,7 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
               </button>
             </div>
 
-            {/* CUSTOMER / ADMIN ONLY */}
+            {/* CUSTOMER / ADMIN */}
             {mode === 'login' && (
               <div className="chips" style={{ marginBottom: 20 }}>
                 {[
@@ -292,7 +289,6 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
               </div>
             )}
 
-            {/* REGISTER MESSAGE */}
             {mode === 'register' && (
               <p className="muted" style={{ marginBottom: 16 }}>
                 Restaurant registration is available through Partner with us.
@@ -301,7 +297,6 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
 
             <form onSubmit={submit}>
 
-              {/* NAME */}
               {mode === 'register' && (
                 <Field
                   label="Full name"
@@ -313,7 +308,6 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
                 />
               )}
 
-              {/* EMAIL */}
               <Field
                 label="Email"
                 type="email"
@@ -324,7 +318,6 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
                 onChange={set('email')}
               />
 
-              {/* PHONE */}
               {mode === 'register' && (
                 <Field
                   label="Mobile number"
@@ -338,7 +331,6 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
                 />
               )}
 
-              {/* PASSWORD */}
               {mode !== 'forgot' && (
                 <Field
                   label="Password"
@@ -359,7 +351,6 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
                 />
               )}
 
-              {/* CONFIRM PASSWORD */}
               {mode === 'register' && (
                 <Field
                   label="Confirm password"
@@ -372,7 +363,6 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
                 />
               )}
 
-              {/* FORGOT PASSWORD */}
               {mode === 'login' && (
                 <div style={{ textAlign: 'right', marginBottom: 12 }}>
                   <button
@@ -385,9 +375,9 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
                 </div>
               )}
 
-              {/* ERROR */}
               {err && (
                 <p
+                  role="alert"
                   style={{
                     color: '#c0392b',
                     fontSize: 14,
@@ -398,9 +388,9 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
                 </p>
               )}
 
-              {/* SUCCESS */}
               {success && (
                 <p
+                  role="status"
                   style={{
                     color: '#237a43',
                     fontSize: 14,
@@ -411,7 +401,6 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
                 </p>
               )}
 
-              {/* SUBMIT BUTTON */}
               <button
                 type="submit"
                 className="btn btn-o"
@@ -438,7 +427,6 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
                       : 'Create account'}
               </button>
 
-              {/* BACK TO LOGIN */}
               {mode === 'forgot' && (
                 <button
                   type="button"
@@ -452,7 +440,6 @@ export function Auth({ start, go, users, setUsers, onAuth }) {
 
             </form>
 
-            {/* ADMIN DEMO INFORMATION */}
             {mode === 'login' && role === 'admin' && (
               <p
                 className="muted"
