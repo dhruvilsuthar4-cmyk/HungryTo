@@ -4313,10 +4313,11 @@ p { text-wrap: pretty; }
 @media (max-width: 760px) {
 
   .nav {
-    width: 100%;
-    position: relative;
-    z-index: 1000;
-  }
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
 
   .nav-in {
     width: 100%;
@@ -5415,4 +5416,23 @@ p { text-wrap: pretty; }
 .ht-navbar a:hover,
 .ht-header a:hover {
   background-color: inherit;
+}
+
+/* ===== Header scroll karne par upar hi rahe ===== */
+html,
+body {
+  overflow-x: clip !important;
+}
+
+/* Landing page aur admin page ka header */
+.nav {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000;
+}
+
+/* Customer page ka header */
+.cn-top {
+  position: sticky !important;
+  top: 0 !important;
 }

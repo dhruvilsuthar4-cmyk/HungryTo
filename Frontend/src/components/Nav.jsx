@@ -106,7 +106,7 @@ export function Nav({ page, go, user, logout }) {
             }}
           >
             <img
-              src="/Logo on black.png"
+              src="/HungryTo_logo_light_transparent.png"
               alt="HungryTo"
               style={logoStyle}
             />
