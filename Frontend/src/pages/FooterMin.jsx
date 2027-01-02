@@ -34,7 +34,7 @@ export function FooterMin({ go }) {
 
           <div className="footer-brand">
             <img
-              src="./Logo on black.png"
+              src="./HungryTo_logo_light_transparent.png"
               alt="HungryTo"
               className="footer-logo"
               onError={(e) => {

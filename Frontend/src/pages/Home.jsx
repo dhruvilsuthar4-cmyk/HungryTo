@@ -1467,7 +1467,7 @@ export function Home({ go, reviews = [], user = null }) {
 
             <div className="ht-footer-brand">
               <img
-                src="/Logo on black.png"
+                src="/HungryTo_logo_light_transparent.png"
                 alt="HungryTo"
                 loading="lazy"
               />

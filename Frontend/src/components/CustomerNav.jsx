@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './CustomerNav.css';
 
-const LOGO = '/hungryto-logo-black.webp';
+const LOGO = '/Logo on white.png';
 
 const PATHS = {
   home: 'M3 11l9-8 9 8M5 10v11h14V10',
