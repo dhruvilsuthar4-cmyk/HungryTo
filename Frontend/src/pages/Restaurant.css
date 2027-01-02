@@ -1,13 +1,15 @@
 
 /* =========================================
-   HUNGRYTO - RESTAURANT PAGE
-   SORT + FILTER RESPONSIVE DESIGN
+   HUNGRYTO - RESTAURANTS PAGE
+   CLEAN RESPONSIVE STYLING
 ========================================= */
 
 .restaurants-page {
   width: 100%;
   overflow: visible;
 }
+
+/* SEARCH BAR */
 
 .restaurant-search {
   display: flex;
@@ -16,7 +18,7 @@
   width: 100%;
   max-width: 900px;
   min-height: 65px;
-  margin: 25px 0;
+  margin: 25px 0 18px;
   padding: 12px 22px;
   background: #fff;
   border: 1px solid #eee8e1;
@@ -39,6 +41,10 @@
   font-size: 14px;
 }
 
+.restaurant-search input::placeholder {
+  color: #999;
+}
+
 .restaurant-search-clear {
   border: 0;
   background: transparent;
@@ -47,7 +53,145 @@
   cursor: pointer;
 }
 
-/* SORT AND FILTER BUTTONS */
+/* =========================================
+   QUICK FILTERS
+========================================= */
+
+.restaurant-quick-section {
+  width: 100%;
+  margin: 0 0 22px;
+}
+
+.restaurant-quick-heading,
+.restaurant-cuisine-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: #292929;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: .3px;
+}
+
+.restaurant-quick-heading button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ed701e;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.restaurant-quick-scroll,
+.restaurant-cuisine-scroll {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 3px 1px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #d5d0ca transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.restaurant-quick-scroll::-webkit-scrollbar,
+.restaurant-cuisine-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+
+.restaurant-quick-scroll::-webkit-scrollbar-thumb,
+.restaurant-cuisine-scroll::-webkit-scrollbar-thumb {
+  background: #d5d0ca;
+  border-radius: 10px;
+}
+
+.restaurant-quick-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 15px;
+  border: 1px solid #e7e1da;
+  border-radius: 30px;
+  background: #fff;
+  color: #333;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background .2s ease,
+    border-color .2s ease,
+    color .2s ease,
+    transform .2s ease;
+}
+
+.restaurant-quick-chip:hover {
+  border-color: #f36b18;
+  color: #ed701e;
+  transform: translateY(-1px);
+}
+
+.restaurant-quick-chip.selected {
+  border-color: #f36b18;
+  background: #fff0e6;
+  color: #d9570a;
+}
+
+.quick-check {
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #f36b18;
+  color: #fff;
+  font-size: 10px;
+}
+
+/* =========================================
+   CUISINE CATEGORIES
+========================================= */
+
+.restaurant-cuisine-section {
+  width: 100%;
+  margin-bottom: 22px;
+}
+
+.restaurant-cuisine-chip {
+  flex: 0 0 auto;
+  min-height: 37px;
+  padding: 0 15px;
+  border: 1px solid #e7e1da;
+  border-radius: 7px;
+  background: #fff;
+  color: #555;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.restaurant-cuisine-chip:hover {
+  border-color: #f36b18;
+  color: #ed701e;
+}
+
+.restaurant-cuisine-chip.selected {
+  border-color: #f36b18;
+  background: #171717;
+  color: #fff;
+}
+
+/* =========================================
+   SORT AND FILTER BUTTONS
+========================================= */
 
 .restaurant-controls {
   display: grid;
@@ -127,7 +271,9 @@
   font-size: 11px;
 }
 
-/* BLACK DROPDOWN PANELS */
+/* =========================================
+   DROPDOWN PANELS
+========================================= */
 
 .restaurant-popover {
   position: absolute;
@@ -152,6 +298,7 @@
     opacity: 0;
     transform: translateY(-7px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -291,7 +438,9 @@
   background: #dc570b;
 }
 
-/* RESULTS */
+/* =========================================
+   RESULTS
+========================================= */
 
 .restaurant-results-bar {
   display: flex;
@@ -329,7 +478,9 @@
   font-size: 13px;
 }
 
-/* TABLET */
+/* =========================================
+   TABLET
+========================================= */
 
 @media (max-width: 768px) {
   .restaurant-controls {
@@ -345,14 +496,37 @@
   .restaurant-control-btn small {
     display: none;
   }
+
+  .restaurant-quick-chip {
+    min-height: 39px;
+    padding: 0 13px;
+  }
 }
 
-/* MOBILE */
+/* =========================================
+   MOBILE
+========================================= */
 
 @media (max-width: 480px) {
   .restaurant-search {
     min-height: 58px;
     padding: 10px 14px;
+  }
+
+  .restaurant-quick-section {
+    margin-bottom: 17px;
+  }
+
+  .restaurant-quick-chip {
+    min-height: 37px;
+    padding: 0 12px;
+    font-size: 11px;
+  }
+
+  .restaurant-cuisine-chip {
+    min-height: 35px;
+    padding: 0 12px;
+    font-size: 11px;
   }
 
   .restaurant-controls {

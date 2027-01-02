@@ -11,10 +11,6 @@ import { FOOD, RESTS } from '../data/restaurants.js';
 import { RestaurantCard } from '../components/RestaurantCard.jsx';
 import './Home.css';
 
-// ==========================================
-// HUNGRYTO HOME PAGE
-// ==========================================
-
 const heroAdImages = [
   '/hero/Top view frame with delicious food and black background _ Premium Photo.jpg',
   '/hero/AI generated Indian platter thali - Indian food set.jpg',
@@ -59,68 +55,20 @@ const cuisines = [
 ];
 
 const moods = [
-  {
-    name: 'Near Me',
-    image: '/small div/near-me.jpg',
-    description: 'Places around you',
-  },
-  {
-    name: 'Family Dining',
-    image: '/small div/family-dining.jpg',
-    description: 'Good times together',
-  },
-  {
-    name: 'Top Buffets',
-    image: '/small div/top-buffets.jpg',
-    description: 'A little of everything',
-  },
-  {
-    name: 'Indian Food',
-    image: '/small div/indian-food.jpg',
-    description: 'Desi favourites',
-  },
-  {
-    name: 'Top Cafés',
-    image: '/small div/top-cafes.jpg',
-    description: 'Coffee and more',
-  },
-  {
-    name: 'Rooftop Places',
-    image: '/small div/rooftop-places.jpg',
-    description: 'Dine with a view',
-  },
-  {
-    name: 'Quick Bites',
-    image: '/small div/quick-bites.jpg',
-    description: 'Something delicious',
-  },
+  { name: 'Near Me', image: '/small div/near-me.jpg', description: 'Places around you' },
+  { name: 'Family Dining', image: '/small div/family-dining.jpg', description: 'Good times together' },
+  { name: 'Top Buffets', image: '/small div/top-buffets.jpg', description: 'A little of everything' },
+  { name: 'Indian Food', image: '/small div/indian-food.jpg', description: 'Desi favourites' },
+  { name: 'Top Cafés', image: '/small div/top-cafes.jpg', description: 'Coffee and more' },
+  { name: 'Rooftop Places', image: '/small div/rooftop-places.jpg', description: 'Dine with a view' },
+  { name: 'Quick Bites', image: '/small div/quick-bites.jpg', description: 'Something delicious' },
 ];
 
 const benefits = [
-  {
-    icon: '01',
-    title: 'No standing around',
-    description:
-      'Pick a slot, walk in, sit down. Your table is already yours.',
-  },
-  {
-    icon: '02',
-    title: 'The table you like',
-    description:
-      'Choose a window, booth or private corner.',
-  },
-  {
-    icon: '03',
-    title: 'Food that is ready',
-    description:
-      'Order while booking so the kitchen can prepare ahead.',
-  },
-  {
-    icon: '04',
-    title: 'One place for plans',
-    description:
-      'Manage reservations, changes and pre-orders in one place.',
-  },
+  { icon: '01', title: 'No standing around', description: 'Pick a slot, walk in, sit down. Your table is already yours.' },
+  { icon: '02', title: 'The table you like', description: 'Choose a window, booth or private corner.' },
+  { icon: '03', title: 'Food that is ready', description: 'Order while booking so the kitchen can prepare ahead.' },
+  { icon: '04', title: 'One place for plans', description: 'Manage reservations, changes and pre-orders in one place.' },
 ];
 
 const steps = [
@@ -131,33 +79,17 @@ const steps = [
 ];
 
 const faqs = [
-  {
-    q: 'What is HungryTo?',
-    a: 'HungryTo makes restaurant table reservations and food pre-orders simple.',
-  },
-  {
-    q: 'Can I order food while booking?',
-    a: 'Yes. You can select dishes from the restaurant menu while booking.',
-  },
-  {
-    q: 'Can I choose my own table?',
-    a: 'You can choose from the tables available for your selected date and time.',
-  },
-  {
-    q: 'How can a restaurant join HungryTo?',
-    a: 'Use Partner with us to register your restaurant and manage your business.',
-  },
+  { q: 'What is HungryTo?', a: 'HungryTo makes restaurant table reservations and food pre-orders simple.' },
+  { q: 'Can I order food while booking?', a: 'Yes. You can select dishes from the restaurant menu while booking.' },
+  { q: 'Can I choose my own table?', a: 'You can choose from the tables available for your selected date and time.' },
+  { q: 'How can a restaurant join HungryTo?', a: 'Use Partner with us to register your restaurant and manage your business.' },
 ];
 
 const cuisineCategory = {
   'Maharashtrian Chaat': 'Maharashtrian Chaat',
-  'Himachali': 'Himachali Tandoor & Kebab',
+  Himachali: 'Himachali Tandoor & Kebab',
   'Gujarati Thali': 'Gujarati Thali',
 };
-
-// ==========================================
-// RESTAURANT IMAGE HELPER
-// ==========================================
 
 function getRestaurantImage(restaurant, index = 0) {
   return (
@@ -168,16 +100,10 @@ function getRestaurantImage(restaurant, index = 0) {
     restaurant.banner ||
     restaurant.photo ||
     restaurant.thumbnail ||
-    (Array.isArray(restaurant.images)
-      ? restaurant.images[0]
-      : '') ||
+    (Array.isArray(restaurant.images) ? restaurant.images[0] : '') ||
     fallbackImages[index % fallbackImages.length]
   );
 }
-
-// ==========================================
-// FEATURED RESTAURANT ADVERTISEMENT
-// ==========================================
 
 function FeaturedRestaurantAds({ restaurants, go }) {
   const [active, setActive] = useState(0);
@@ -197,15 +123,10 @@ function FeaturedRestaurantAds({ restaurants, go }) {
 
   if (!featured.length) return null;
 
-  const next = () => {
-    setActive((current) => (current + 1) % featured.length);
-  };
+  const next = () => setActive((current) => (current + 1) % featured.length);
 
   const previous = () => {
-    setActive(
-      (current) =>
-        (current - 1 + featured.length) % featured.length,
-    );
+    setActive((current) => (current - 1 + featured.length) % featured.length);
   };
 
   const toggleFavorite = (id) => {
@@ -215,6 +136,21 @@ function FeaturedRestaurantAds({ restaurants, go }) {
         : [...current, id],
     );
   };
+
+  const sliderArrow = (side) => ({
+    position: 'absolute',
+    top: '45%',
+    [side]: 15,
+    zIndex: 20,
+    width: 43,
+    height: 43,
+    borderRadius: '50%',
+    border: '1px solid #ffffff66',
+    background: '#0009',
+    color: '#fff',
+    fontSize: 30,
+    cursor: 'pointer',
+  });
 
   return (
     <section
@@ -226,12 +162,7 @@ function FeaturedRestaurantAds({ restaurants, go }) {
         overflow: 'hidden',
       }}
     >
-      <div
-        style={{
-          width: 'min(94%, 1250px)',
-          margin: 'auto',
-        }}
-      >
+      <div style={{ width: 'min(94%, 1250px)', margin: 'auto' }}>
         <div
           style={{
             display: 'flex',
@@ -264,7 +195,7 @@ function FeaturedRestaurantAds({ restaurants, go }) {
               Featured <em style={{ color: '#ff7115' }}>this week.</em>
             </h2>
 
-            <p style={{ color: '#aaa', fontSize: 13 }}>
+            <p style={{ color: '#ffffff', fontSize: 13 }}>
               Explore handpicked restaurants and exclusive experiences.
             </p>
           </div>
@@ -284,8 +215,6 @@ function FeaturedRestaurantAds({ restaurants, go }) {
           </button>
         </div>
 
-        {/* ADVERTISEMENT SLIDER */}
-
         <div
           style={{
             position: 'relative',
@@ -294,9 +223,7 @@ function FeaturedRestaurantAds({ restaurants, go }) {
           }}
         >
           {featured.map((r, index) => {
-            const offset =
-              (index - active + featured.length) % featured.length;
-
+            const offset = (index - active + featured.length) % featured.length;
             const visible = offset < 3;
             const id = r.id || r.name || index;
 
@@ -312,10 +239,7 @@ function FeaturedRestaurantAds({ restaurants, go }) {
                   zIndex: featured.length - offset,
                   visibility: visible ? 'visible' : 'hidden',
                   pointerEvents: offset === 0 ? 'auto' : 'none',
-                  transform: `
-                    translateX(${offset * 30}px)
-                    scale(${1 - offset * 0.045})
-                  `,
+                  transform: `translateX(${offset * 30}px) scale(${1 - offset * 0.045})`,
                   transition: 'transform .5s ease',
                 }}
               >
@@ -332,8 +256,7 @@ function FeaturedRestaurantAds({ restaurants, go }) {
                   }}
                   onError={(e) => {
                     e.currentTarget.onerror = null;
-                    e.currentTarget.src =
-                      fallbackImages[index % fallbackImages.length];
+                    e.currentTarget.src = fallbackImages[index % fallbackImages.length];
                   }}
                 />
 
@@ -367,14 +290,7 @@ function FeaturedRestaurantAds({ restaurants, go }) {
                   {favorites.includes(id) ? '♥' : '♡'}
                 </button>
 
-                <div
-                  style={{
-                    position: 'absolute',
-                    left: 30,
-                    right: 30,
-                    bottom: 28,
-                  }}
-                >
+                <div style={{ position: 'absolute', left: 30, right: 30, bottom: 28 }}>
                   <span
                     style={{
                       display: 'inline-block',
@@ -460,8 +376,6 @@ function FeaturedRestaurantAds({ restaurants, go }) {
           </button>
         </div>
 
-        {/* PAGINATION */}
-
         <div
           style={{
             display: 'flex',
@@ -471,13 +385,24 @@ function FeaturedRestaurantAds({ restaurants, go }) {
             marginTop: 24,
           }}
         >
-          <button type="button" onClick={previous} style={pageArrow}>
+          <button
+            type="button"
+            onClick={previous}
+            style={{
+              background: 'transparent',
+              color: '#fff',
+              border: 0,
+              fontSize: 24,
+              cursor: 'pointer',
+            }}
+          >
             ‹
           </button>
 
           <span
             style={{
-              background: '#242424',
+              background: '#000000',
+              color: '#fff',
               borderRadius: 30,
               padding: '7px 18px',
             }}
@@ -485,7 +410,17 @@ function FeaturedRestaurantAds({ restaurants, go }) {
             {active + 1} / {featured.length}
           </span>
 
-          <button type="button" onClick={next} style={pageArrow}>
+          <button
+            type="button"
+            onClick={next}
+            style={{
+              background: 'transparent',
+              color: '#fff',
+              border: 0,
+              fontSize: 24,
+              cursor: 'pointer',
+            }}
+          >
             ›
           </button>
         </div>
@@ -494,50 +429,18 @@ function FeaturedRestaurantAds({ restaurants, go }) {
   );
 }
 
-const sliderArrow = (side) => ({
-  position: 'absolute',
-  top: '45%',
-  [side]: 15,
-  zIndex: 20,
-  width: 43,
-  height: 43,
-  borderRadius: '50%',
-  border: '1px solid #ffffff66',
-  background: '#0009',
-  color: '#fff',
-  fontSize: 30,
-  cursor: 'pointer',
-});
-
-const pageArrow = {
-  background: 'transparent',
-  color: '#fff',
-  border: 0,
-  fontSize: 24,
-  cursor: 'pointer',
-};
-
-// ==========================================
-// MAIN HOME COMPONENT
-// ==========================================
-
 export function Home({ go, reviews = [], user = null }) {
   const [heroSlide, setHeroSlide] = useState(0);
 
   const [restaurants] = useState(() => {
     try {
-      const saved = localStorage.getItem(
-        'hungryto:dashboard:restaurants',
-      );
+      const saved = localStorage.getItem('hungryto:dashboard:restaurants');
 
       if (saved) {
         const parsed = JSON.parse(saved);
 
         if (Array.isArray(parsed)) {
-          const approved = parsed.filter(
-            (r) => r.status === 'Approved',
-          );
-
+          const approved = parsed.filter((r) => r.status === 'Approved');
           if (approved.length) return approved;
         }
       }
@@ -548,8 +451,6 @@ export function Home({ go, reviews = [], user = null }) {
     return RESTS;
   });
 
-  // FILTER STATES
-
   const [search, setSearch] = useState('');
   const [activeCuisine, setActiveCuisine] = useState('All');
   const [sortBy, setSortBy] = useState('recommended');
@@ -559,38 +460,26 @@ export function Home({ go, reviews = [], user = null }) {
 
   const [sortOpen, setSortOpen] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
-  const [openFaq, setOpenFaq] = useState(
-    () => faqs.map(() => true),
-  );
+  const [openFaq, setOpenFaq] = useState(() => faqs.map(() => true));
 
   const root = useRef(null);
 
-  const showCustomerSections = user?.role === 'customer';
-
-  // HERO SLIDESHOW
+  // Customer sections visible only after customer login.
+  const showCustomerSections = Boolean(user);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setHeroSlide(
-        (previous) => (previous + 1) % heroAdImages.length,
-      );
+      setHeroSlide((previous) => (previous + 1) % heroAdImages.length);
     }, 4000);
 
     return () => clearInterval(interval);
   }, []);
 
-  // SCROLL REVEAL
-
   useLayoutEffect(() => {
     const el = root.current;
-
     if (!el) return;
 
-    if (
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      return;
-    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     el.classList.add('reveal-ready');
 
@@ -609,14 +498,12 @@ export function Home({ go, reviews = [], user = null }) {
       },
     );
 
-    el.querySelectorAll('[data-reveal]').forEach((element) => {
-      observer.observe(element);
-    });
+    el.querySelectorAll('[data-reveal]').forEach((element) =>
+      observer.observe(element),
+    );
 
     return () => observer.disconnect();
   }, []);
-
-  // FILTER AND SORT
 
   const filteredRestaurants = restaurants
     .filter((r) => {
@@ -634,11 +521,9 @@ export function Home({ go, reviews = [], user = null }) {
         .join(' ')
         .toLowerCase();
 
-      const matchesSearch =
-        !term || searchable.includes(term);
+      const matchesSearch = !term || searchable.includes(term);
 
-      const selectedCategory =
-        cuisineCategory[activeCuisine] || activeCuisine;
+      const selectedCategory = cuisineCategory[activeCuisine] || activeCuisine;
 
       const matchesCuisine =
         activeCuisine === 'All' ||
@@ -659,17 +544,14 @@ export function Home({ go, reviews = [], user = null }) {
       const matchesPrice =
         priceFilter === 'all' ||
         (price > 0 &&
-          (
-            (priceFilter === 'budget' && price <= 500) ||
+          ((priceFilter === 'budget' && price <= 500) ||
             (priceFilter === 'mid' && price > 500 && price <= 1000) ||
-            (priceFilter === 'premium' && price > 1000)
-          ));
+            (priceFilter === 'premium' && price > 1000)));
 
       const rating = Number(r.rating || 0);
 
       const matchesRating =
-        ratingFilter === 'all' ||
-        rating >= Number(ratingFilter);
+        ratingFilter === 'all' || rating >= Number(ratingFilter);
 
       return (
         matchesSearch &&
@@ -680,24 +562,13 @@ export function Home({ go, reviews = [], user = null }) {
       );
     })
     .sort((a, b) => {
-      if (sortBy === 'az') {
-        return a.name.localeCompare(b.name);
-      }
-
-      if (sortBy === 'rating') {
+      if (sortBy === 'az') return a.name.localeCompare(b.name);
+      if (sortBy === 'rating')
         return Number(b.rating || 0) - Number(a.rating || 0);
-      }
-
-      if (sortBy === 'price-low') {
-        return Number(a.priceForTwo || 0) -
-          Number(b.priceForTwo || 0);
-      }
-
-      if (sortBy === 'price-high') {
-        return Number(b.priceForTwo || 0) -
-          Number(a.priceForTwo || 0);
-      }
-
+      if (sortBy === 'price-low')
+        return Number(a.priceForTwo || 0) - Number(b.priceForTwo || 0);
+      if (sortBy === 'price-high')
+        return Number(b.priceForTwo || 0) - Number(a.priceForTwo || 0);
       return 0;
     });
 
@@ -717,20 +588,12 @@ export function Home({ go, reviews = [], user = null }) {
     style: { '--d': `${index * 90}ms` },
   });
 
-  // ==========================================
-  // RENDER
-  // ==========================================
-
   return (
     <main className="ht-home" ref={root}>
-
-      {/* ======================================
-          HEADER
-      ====================================== */}
+      {/* HEADER */}
 
       <header className="ht-header">
         <div className="ht-container ht-header-inner">
-
           <button
             type="button"
             className="ht-header-logo"
@@ -742,7 +605,6 @@ export function Home({ go, reviews = [], user = null }) {
               src="/Logo on black.png"
               alt="HungryTo"
             />
-
             <img
               className="ht-logo-light"
               src="/Logo on white.png"
@@ -751,27 +613,14 @@ export function Home({ go, reviews = [], user = null }) {
           </button>
 
           <nav className="ht-header-nav">
-            <button
-              className="active"
-              onClick={() => go('home')}
-            >
+            <button className="active" onClick={() => go('home')}>
               Home
             </button>
-
-            <button onClick={() => go('restaurants')}>
-              Restaurants
-            </button>
-
-            <button onClick={() => go('menu')}>
-              Menu
-            </button>
-
-            <button onClick={() => go('book')}>
-              Book a Table
-            </button>
+            <button onClick={() => go('restaurants')}>Restaurants</button>
+            <button onClick={() => go('menu')}>Menu</button>
+            <button onClick={() => go('book')}>Book a Table</button>
           </nav>
 
-          {/* RESERVE BUTTON */}
           <button
             type="button"
             className="ht-btn ht-btn-orange ht-header-book"
@@ -779,11 +628,11 @@ export function Home({ go, reviews = [], user = null }) {
           >
             Reserve a Table <span>→</span>
           </button>
-
         </div>
       </header>
 
-      {/* ===== HERO ===== */}
+      {/* HERO */}
+
       <section className="ht-hero">
         <div
           className="ht-hero-image"
@@ -813,11 +662,9 @@ export function Home({ go, reviews = [], user = null }) {
             <span className="ht-line">
               <span>Dine well,</span>
             </span>
-
             <span className="ht-line">
               <span>without the</span>
             </span>
-
             <span className="ht-line">
               <em>waiting.</em>
             </span>
@@ -851,329 +698,298 @@ export function Home({ go, reviews = [], user = null }) {
         </div>
       </section>
 
-      {/* ======================================
-          MOOD CATEGORIES
-      ====================================== */}
+      {/* LOGIN ONLY: MOOD AND FEATURED ADS */}
 
-      <section className="ht-mood-section">
-        <div className="ht-container">
+      {showCustomerSections && (
+        <>
+          <section className="ht-mood-section">
+            <div className="ht-container">
+              <div className="ht-mood-heading">
+                <div>
+                  <span className="ht-eyebrow">Find your vibe</span>
+                  <h2>What's your mood today?</h2>
+                </div>
 
-          <div className="ht-mood-heading">
-            <div>
-              <span className="ht-eyebrow">Find your vibe</span>
-              <h2>What's your mood today?</h2>
-            </div>
-
-            <button
-              className="ht-mood-see-all"
-              onClick={() => go('restaurants')}
-            >
-              Explore all →
-            </button>
-          </div>
-
-          <div className="ht-mood-grid">
-            {moods.map((item) => (
-              <button
-                type="button"
-                className="ht-mood-card"
-                key={item.name}
-                onClick={() => go('restaurants')}
-              >
-                <span className="ht-mood-icon">
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    loading="lazy"
-                  />
-                </span>
-
-                <span className="ht-mood-name">
-                  {item.name}
-                </span>
-
-                <span className="ht-mood-description">
-                  {item.description}
-                </span>
-
-                <span className="ht-mood-arrow">↗</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ======================================
-          FEATURED RESTAURANT ADS
-      ====================================== */}
-
-      <FeaturedRestaurantAds
-        restaurants={restaurants}
-        go={go}
-      />
-
-      {/* ======================================
-          RESTAURANT DISCOVERY
-      ====================================== */}
-
-      <section
-        className="ht-section ht-discover"
-        id="restaurants"
-      >
-        <div className="ht-container">
-
-          <div className="ht-section-heading" {...rv()}>
-            <div>
-              <span className="ht-eyebrow">Restaurants</span>
-
-              <h2>
-                Where shall we <em>eat tonight?</em>
-              </h2>
-
-              <p>
-                Discover restaurants, explore cuisines and reserve your table.
-              </p>
-            </div>
-
-            <button
-              className="ht-text-link"
-              onClick={() => go('restaurants')}
-            >
-              See all →
-            </button>
-          </div>
-
-          {/* SEARCH */}
-
-          <div className="ht-search-toolbar" {...rv(1)}>
-            <div className="ht-search-box">
-              <span className="ht-search-icon">⌕</span>
-
-              <input
-                type="search"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search by restaurant, cuisine or area"
-              />
-
-              <button onClick={() => go('restaurants')}>
-                Search
-              </button>
-            </div>
-
-            <div className="ht-landing-controls">
-
-              {/* SORT */}
-
-              <div className="ht-landing-control-wrap">
                 <button
-                  className="ht-landing-control-btn ht-icon-control"
-                  onClick={() => {
-                    setSortOpen(!sortOpen);
-                    setFilterOpen(false);
-                  }}
-                  aria-expanded={sortOpen}
+                  className="ht-mood-see-all"
+                  onClick={() => go('restaurants')}
                 >
-                  ⇅
+                  Explore all →
                 </button>
-
-                {sortOpen && (
-                  <div className="ht-landing-popover">
-                    <div className="ht-popover-heading">
-                      <strong>Sort restaurants</strong>
-
-                      <button onClick={() => setSortOpen(false)}>
-                        ×
-                      </button>
-                    </div>
-
-                    {[
-                      ['recommended', 'Recommended'],
-                      ['az', 'Name: A–Z'],
-                      ['rating', 'Rating: High to Low'],
-                      ['price-low', 'Price: Low to High'],
-                      ['price-high', 'Price: High to Low'],
-                    ].map(([value, label]) => (
-                      <label
-                        className="ht-sort-option"
-                        key={value}
-                      >
-                        <input
-                          type="radio"
-                          name="restaurant-sort"
-                          checked={sortBy === value}
-                          onChange={() => {
-                            setSortBy(value);
-                            setSortOpen(false);
-                          }}
-                        />
-                        {label}
-                      </label>
-                    ))}
-                  </div>
-                )}
               </div>
 
-              {/* FILTER */}
-
-              <div className="ht-landing-control-wrap">
-                <button
-                  className="ht-landing-control-btn ht-icon-control"
-                  onClick={() => {
-                    setFilterOpen(!filterOpen);
-                    setSortOpen(false);
-                  }}
-                  aria-expanded={filterOpen}
-                >
-                  ☷
-                </button>
-
-                {filterOpen && (
-                  <div className="ht-landing-popover">
-                    <div className="ht-popover-heading">
-                      <strong>Filter restaurants</strong>
-
-                      <button onClick={() => setFilterOpen(false)}>
-                        ×
-                      </button>
-                    </div>
-
-                    <label className="ht-home-filter-field">
-                      <span>Location / Area</span>
-
-                      <input
-                        value={locationFilter}
-                        onChange={(e) =>
-                          setLocationFilter(e.target.value)
-                        }
-                        placeholder="Enter area"
+              <div className="ht-mood-grid">
+                {moods.map((item) => (
+                  <button
+                    type="button"
+                    className="ht-mood-card"
+                    key={item.name}
+                    onClick={() => go('restaurants')}
+                  >
+                    <span className="ht-mood-icon">
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        loading="lazy"
                       />
-                    </label>
-
-                    <label className="ht-home-filter-field">
-                      <span>Cuisine</span>
-
-                      <select
-                        value={activeCuisine}
-                        onChange={(e) =>
-                          setActiveCuisine(e.target.value)
-                        }
-                      >
-                        <option value="All">All cuisines</option>
-                        {cuisines.map((c) => (
-                          <option key={c.name} value={c.name}>
-                            {c.name}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-
-                    <label className="ht-home-filter-field">
-                      <span>Price for two</span>
-
-                      <select
-                        value={priceFilter}
-                        onChange={(e) =>
-                          setPriceFilter(e.target.value)
-                        }
-                      >
-                        <option value="all">Any price</option>
-                        <option value="budget">Up to ₹500</option>
-                        <option value="mid">₹501–₹1,000</option>
-                        <option value="premium">Above ₹1,000</option>
-                      </select>
-                    </label>
-
-                    <label className="ht-home-filter-field">
-                      <span>Minimum rating</span>
-
-                      <select
-                        value={ratingFilter}
-                        onChange={(e) =>
-                          setRatingFilter(e.target.value)
-                        }
-                      >
-                        <option value="all">Any rating</option>
-                        <option value="3">3.0+</option>
-                        <option value="4">4.0+</option>
-                        <option value="4.5">4.5+</option>
-                      </select>
-                    </label>
-
-                    <div className="ht-home-filter-actions">
-                      <button
-                        className="ht-home-reset"
-                        onClick={resetAll}
-                      >
-                        Reset
-                      </button>
-
-                      <button
-                        className="ht-popover-apply"
-                        onClick={() => setFilterOpen(false)}
-                      >
-                        Apply filters
-                      </button>
-                    </div>
-                  </div>
-                )}
+                    </span>
+                    <span className="ht-mood-name">{item.name}</span>
+                    <span className="ht-mood-description">
+                      {item.description}
+                    </span>
+                    <span className="ht-mood-arrow">↗</span>
+                  </button>
+                ))}
               </div>
             </div>
-          </div>
+          </section>
 
-          {/* RESULTS */}
+          <FeaturedRestaurantAds restaurants={restaurants} go={go} />
+        </>
+      )}
 
-          <div className="ht-home-results">
-            <span>
-              Showing <strong>{filteredRestaurants.length}</strong> restaurants
-            </span>
+      {/* RESTAURANT DISCOVERY - LOGIN ONLY */}
 
-            <button onClick={resetAll}>
-              Reset all
-            </button>
-          </div>
-
-          <div
-            className="ht-restaurant-grid"
-            id="ht-restaurant-grid"
-          >
-            {filteredRestaurants.slice(0, 3).map((r, index) => (
-              <div key={r.id || index} {...rv(index)}>
-                <RestaurantCard r={r} go={go} />
+      {showCustomerSections && (
+        <section
+          className="ht-section ht-discover"
+          id="restaurants"
+        >
+          <div className="ht-container">
+            <div className="ht-section-heading" {...rv()}>
+              <div>
+                <span className="ht-eyebrow">Restaurants</span>
+                <h2>
+                  Where shall we <em>eat tonight?</em>
+                </h2>
+                <p>
+                  Discover restaurants, explore cuisines and reserve your
+                  table.
+                </p>
               </div>
-            ))}
-          </div>
 
-          {filteredRestaurants.length === 0 && (
-            <div className="ht-empty">
-              Nothing matches your search.
-
-              <button onClick={resetAll}>
-                Reset filters
-              </button>
-            </div>
-          )}
-
-          {filteredRestaurants.length > 3 && (
-            <div className="ht-home-see-all">
               <button
-                className="ht-btn ht-btn-dark"
+                className="ht-text-link"
                 onClick={() => go('restaurants')}
               >
-                View all restaurants →
+                See all →
               </button>
             </div>
-          )}
-        </div>
-      </section>
 
-      {/* ======================================
-          CUISINES
-      ====================================== */}
+            {/* SEARCH */}
+
+            <div className="ht-search-toolbar" {...rv(1)}>
+              <div className="ht-search-box">
+                <span className="ht-search-icon">⌕</span>
+
+                <input
+                  type="search"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search by restaurant, cuisine or area"
+                />
+
+                <button onClick={() => go('restaurants')}>Search</button>
+              </div>
+
+              <div className="ht-landing-controls">
+                {/* SORT */}
+
+                <div className="ht-landing-control-wrap">
+                  <button
+                    className="ht-landing-control-btn ht-icon-control"
+                    onClick={() => {
+                      setSortOpen(!sortOpen);
+                      setFilterOpen(false);
+                    }}
+                    aria-expanded={sortOpen}
+                  >
+                    ⇅
+                  </button>
+
+                  {sortOpen && (
+                    <div className="ht-landing-popover">
+                      <div className="ht-popover-heading">
+                        <strong>Sort restaurants</strong>
+                        <button onClick={() => setSortOpen(false)}>
+                          ×
+                        </button>
+                      </div>
+
+                      {[
+                        ['recommended', 'Recommended'],
+                        ['az', 'Name: A–Z'],
+                        ['rating', 'Rating: High to Low'],
+                        ['price-low', 'Price: Low to High'],
+                        ['price-high', 'Price: High to Low'],
+                      ].map(([value, label]) => (
+                        <label className="ht-sort-option" key={value}>
+                          <input
+                            type="radio"
+                            name="restaurant-sort"
+                            checked={sortBy === value}
+                            onChange={() => {
+                              setSortBy(value);
+                              setSortOpen(false);
+                            }}
+                          />
+                          {label}
+                        </label>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* FILTER */}
+
+                <div className="ht-landing-control-wrap">
+                  <button
+                    className="ht-landing-control-btn ht-icon-control"
+                    onClick={() => {
+                      setFilterOpen(!filterOpen);
+                      setSortOpen(false);
+                    }}
+                    aria-expanded={filterOpen}
+                  >
+                    ☷
+                  </button>
+
+                  {filterOpen && (
+                    <div className="ht-landing-popover">
+                      <div className="ht-popover-heading">
+                        <strong>Filter restaurants</strong>
+                        <button onClick={() => setFilterOpen(false)}>
+                          ×
+                        </button>
+                      </div>
+
+                      <label className="ht-home-filter-field">
+                        <span>Location / Area</span>
+                        <input
+                          value={locationFilter}
+                          onChange={(e) =>
+                            setLocationFilter(e.target.value)
+                          }
+                          placeholder="Enter area"
+                        />
+                      </label>
+
+                      <label className="ht-home-filter-field">
+                        <span>Cuisine</span>
+                        <select
+                          value={activeCuisine}
+                          onChange={(e) =>
+                            setActiveCuisine(e.target.value)
+                          }
+                        >
+                          <option value="All">All cuisines</option>
+                          {cuisines.map((c) => (
+                            <option key={c.name} value={c.name}>
+                              {c.name}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+
+                      <label className="ht-home-filter-field">
+                        <span>Price for two</span>
+                        <select
+                          value={priceFilter}
+                          onChange={(e) =>
+                            setPriceFilter(e.target.value)
+                          }
+                        >
+                          <option value="all">Any price</option>
+                          <option value="budget">Up to ₹500</option>
+                          <option value="mid">₹501–₹1,000</option>
+                          <option value="premium">Above ₹1,000</option>
+                        </select>
+                      </label>
+
+                      <label className="ht-home-filter-field">
+                        <span>Minimum rating</span>
+                        <select
+                          value={ratingFilter}
+                          onChange={(e) =>
+                            setRatingFilter(e.target.value)
+                          }
+                        >
+                          <option value="all">Any rating</option>
+                          <option value="3">3.0+</option>
+                          <option value="4">4.0+</option>
+                          <option value="4.5">4.5+</option>
+                        </select>
+                      </label>
+
+                      <div className="ht-home-filter-actions">
+                        <button
+                          className="ht-home-reset"
+                          onClick={resetAll}
+                        >
+                          Reset
+                        </button>
+
+                        <button
+                          className="ht-popover-apply"
+                          onClick={() => setFilterOpen(false)}
+                        >
+                          Apply filters
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* RESULTS */}
+
+            <div className="ht-home-results">
+              <span>
+                Showing <strong>{filteredRestaurants.length}</strong>{' '}
+                restaurants
+              </span>
+              <button onClick={resetAll}>Reset all</button>
+            </div>
+
+            {/* RESTAURANT CARDS */}
+
+            <div
+              className="ht-restaurant-grid"
+              id="ht-restaurant-grid"
+            >
+              {filteredRestaurants.slice(0, 3).map((r, index) => (
+                <div key={r.id || index} {...rv(index)}>
+                  <RestaurantCard r={r} go={go} />
+                </div>
+              ))}
+            </div>
+
+            {filteredRestaurants.length === 0 && (
+              <div className="ht-empty">
+                Nothing matches your search.
+                <button onClick={resetAll}>Reset filters</button>
+              </div>
+            )}
+
+            {filteredRestaurants.length > 3 && (
+              <div className="ht-home-see-all">
+                <button
+                  className="ht-btn ht-btn-dark"
+                  onClick={() => go('restaurants')}
+                >
+                  View all restaurants →
+                </button>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* CUISINES */}
 
       <section className="ht-section ht-cuisines">
         <div className="ht-container">
-
           <div className="ht-section-heading" {...rv()}>
             <div className="ht-cuisine-heading">
               <h2>
@@ -1191,7 +1007,6 @@ export function Home({ go, reviews = [], user = null }) {
                 onClick={() => {
                   setSearch('');
                   setActiveCuisine(c.name);
-
                   document
                     .getElementById('restaurants')
                     ?.scrollIntoView({ behavior: 'smooth' });
@@ -1203,14 +1018,11 @@ export function Home({ go, reviews = [], user = null }) {
                   alt={c.name}
                   loading="lazy"
                 />
-
                 <span className="ht-cuisine-shade" />
-
                 <span className="ht-cuisine-copy">
                   <strong>{c.name}</strong>
                   <small>{c.subtitle}</small>
                 </span>
-
                 <span className="ht-cuisine-arrow">↗</span>
               </button>
             ))}
@@ -1218,22 +1030,18 @@ export function Home({ go, reviews = [], user = null }) {
         </div>
       </section>
 
-      {/* ======================================
-          CUSTOMER DISHES AND REVIEWS
-      ====================================== */}
+      {/* CUSTOMER DISHES AND REVIEWS */}
 
       {showCustomerSections && (
         <section className="ht-section cu">
           <div className="ht-container">
-
             <h2>Dishes from our menus</h2>
 
             <div className="cu-grid">
               {FOOD.filter(
                 (dish, index) =>
-                  FOOD.findIndex(
-                    (item) => item.rid === dish.rid,
-                  ) === index,
+                  FOOD.findIndex((item) => item.rid === dish.rid) ===
+                  index,
               )
                 .slice(0, 6)
                 .map((dish) => (
@@ -1245,12 +1053,9 @@ export function Home({ go, reviews = [], user = null }) {
                   >
                     <strong>{dish.name}</strong>
                     <br />
-
                     <span className="muted">
-                      {restaurants.find(
-                        (r) => r.id === dish.rid,
-                      )?.name}
-                      {' '}₹{dish.price}
+                      {restaurants.find((r) => r.id === dish.rid)?.name}{' '}
+                      ₹{dish.price}
                     </span>
                   </button>
                 ))}
@@ -1261,10 +1066,7 @@ export function Home({ go, reviews = [], user = null }) {
             {reviews.length ? (
               <div className="cu-grid">
                 {reviews.slice(0, 3).map((review, index) => (
-                  <div
-                    className="cu-card"
-                    key={review.bid || index}
-                  >
+                  <div className="cu-card" key={review.bid || index}>
                     <b>{review.rating} ★</b>
                     <p>{review.comment}</p>
                     <span className="muted">{review.name}</span>
@@ -1273,23 +1075,20 @@ export function Home({ go, reviews = [], user = null }) {
               </div>
             ) : (
               <p className="muted">
-                No reviews yet. You can leave one after a completed booking.
+                No reviews yet. You can leave one after a completed
+                booking.
               </p>
             )}
           </div>
         </section>
       )}
 
-      {/* ======================================
-          HOW IT WORKS
-      ====================================== */}
+      {/* HOW IT WORKS */}
 
       <section className="ht-section ht-how">
         <div className="ht-container">
-
           <div className="ht-center-heading" {...rv()}>
             <span className="ht-eyebrow">How it works</span>
-
             <h2>
               From booking to <em>first bite.</em>
             </h2>
@@ -1297,11 +1096,7 @@ export function Home({ go, reviews = [], user = null }) {
 
           <div className="ht-steps-grid">
             {steps.map(([number, title, description], index) => (
-              <div
-                className="ht-step"
-                key={number}
-                {...rv(index)}
-              >
+              <div className="ht-step" key={number} {...rv(index)}>
                 <span className="ht-step-number">{number}</span>
                 <div className="ht-step-line" />
                 <h3>{title}</h3>
@@ -1321,25 +1116,19 @@ export function Home({ go, reviews = [], user = null }) {
         </div>
       </section>
 
-      {/* ======================================
-          BENEFITS
-      ====================================== */}
+      {/* BENEFITS */}
 
       <section className="ht-section ht-benefits">
         <div className="ht-container ht-benefit-layout">
-
           <div className="ht-benefit-intro" {...rv()}>
             <span className="ht-eyebrow">Why HungryTo</span>
-
             <h2>
               Less waiting. <em>More dinner.</em>
             </h2>
-
             <p>
               A good meal starts before you reach the door. We keep the
               booking and ordering in one place.
             </p>
-
             <button
               className="ht-btn ht-btn-orange"
               onClick={() => go('restaurants')}
@@ -1355,7 +1144,6 @@ export function Home({ go, reviews = [], user = null }) {
                   <span className="ht-benefit-icon">
                     {benefit.icon}
                   </span>
-
                   <h3>{benefit.title}</h3>
                   <p>{benefit.description}</p>
                 </Tilt>
@@ -1365,21 +1153,20 @@ export function Home({ go, reviews = [], user = null }) {
         </div>
       </section>
 
-      {/* ======================================
-          RESTAURANT PARTNERS
-      ====================================== */}
+      {/* RESTAURANT PARTNERS */}
 
       <section className="ht-partner-section">
-        <div className="ht-container ht-partner-content" {...rv()}>
+        <div
+          className="ht-container ht-partner-content"
+          {...rv()}
+        >
           <div>
             <span className="ht-eyebrow ht-eyebrow-light">
               For restaurant owners
             </span>
-
             <h2>
               Run a restaurant? <em>Let's fill your tables.</em>
             </h2>
-
             <p>
               List your restaurant, manage reservations and receive
               pre-orders from one simple dashboard.
@@ -1395,23 +1182,16 @@ export function Home({ go, reviews = [], user = null }) {
         </div>
       </section>
 
-      {/* ======================================
-          FAQ
-      ====================================== */}
+      {/* FAQ */}
 
       <section className="ht-section ht-faq-section">
         <div className="ht-container ht-faq-layout">
-
           <div className="ht-faq-heading">
             <span className="ht-eyebrow">Questions</span>
-
             <h2>
               Good to <em>know.</em>
             </h2>
-
-            <p>
-              A few quick answers before your first reservation.
-            </p>
+            <p>A few quick answers before your first reservation.</p>
           </div>
 
           <div className="ht-faq-list">
@@ -1456,15 +1236,11 @@ export function Home({ go, reviews = [], user = null }) {
         </div>
       </section>
 
-      {/* ======================================
-          FOOTER
-      ====================================== */}
+      {/* FOOTER */}
 
       <footer className="ht-footer">
         <div className="ht-container">
-
           <div className="ht-footer-main">
-
             <div className="ht-footer-brand">
               <img
                 src="/HungryTo_logo_light_transparent.png"
@@ -1480,49 +1256,31 @@ export function Home({ go, reviews = [], user = null }) {
 
             <div className="ht-footer-column">
               <h3>Explore</h3>
-
-              <button onClick={() => go('home')}>
-                Home
-              </button>
-
+              <button onClick={() => go('home')}>Home</button>
               <button onClick={() => go('restaurants')}>
                 Restaurants
               </button>
-
-              <button onClick={() => go('menu')}>
-                Menu
-              </button>
-
-              <button onClick={() => go('book')}>
-                Book a table
-              </button>
+              <button onClick={() => go('menu')}>Menu</button>
+              <button onClick={() => go('book')}>Book a table</button>
             </div>
 
             <div className="ht-footer-column">
               <h3>Account</h3>
-
               <button onClick={() => go('bookings')}>
                 My bookings
               </button>
-
-              <button onClick={() => go('dash')}>
-                Dashboard
-              </button>
-
+              <button onClick={() => go('dash')}>Dashboard</button>
               <button onClick={() => go('partner')}>
                 Partner with us
               </button>
             </div>
-
           </div>
 
           <div className="ht-footer-bottom">
             <span>© 2026 HungryTo</span>
           </div>
-
         </div>
       </footer>
-
     </main>
   );
 }
